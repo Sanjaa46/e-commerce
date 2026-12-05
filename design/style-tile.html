@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАЛ Style Tile</title>
+<meta name="description" content="The visual direction of ТАЛ, the Voicollo test storefront: palette, type, components and the stitch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --felt: #F3EDE3; --fleece: #FBF8F2; --ink: #1B1A24; --stone: #6B655B; --line: #DCD3C4;
+  --camel: #B8875A; --camel-deep: #8A5A2E; --oyu: #1D6F6C; --ochre: #D08B2C; --madder: #A3372A; --moss: #4F6B3A;
+  --on-accent: #FFFFFF;
+  --sky-1: #E9D9C2; --sky-2: #F3E6D3; --hill-far: #C9B49A; --hill-mid: #B8875A; --hill-near: #6E5235;
+  --display: "Cormorant Garamond", "Times New Roman", serif;
+  --ui: "Onest", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.10 0 0 0 0 0.14 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --felt: #15141B; --fleece: #1F1E27; --ink: #F1EBDF; --stone: #A8A296; --line: #33313D;
+    --camel: #CFA174; --camel-deep: #E0B88C; --oyu: #5DBDB7; --ochre: #E3A24B; --madder: #EC8A74; --moss: #9DBA7F;
+    --on-accent: #15141B; --sky-1: #1D1C27; --sky-2: #2A2633; --hill-far: #34303D; --hill-mid: #4A3C33; --hill-near: #0E0D12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --felt: #15141B; --fleece: #1F1E27; --ink: #F1EBDF; --stone: #A8A296; --line: #33313D;
+  --camel: #CFA174; --camel-deep: #E0B88C; --oyu: #5DBDB7; --ochre: #E3A24B; --madder: #EC8A74; --moss: #9DBA7F;
+  --on-accent: #15141B; --sky-1: #1D1C27; --sky-2: #2A2633; --hill-far: #34303D; --hill-mid: #4A3C33; --hill-near: #0E0D12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--felt); color: var(--ink); font: 400 16px/1.6 var(--ui);
+  font-feature-settings: "tnum" 0; position: relative; overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; background-image: var(--grain);
+  opacity: .045; mix-blend-mode: multiply; z-index: 0;
+}
+:root[data-theme="dark"] body::before { mix-blend-mode: screen; opacity: .05; }
+main, header.top, footer { position: relative; z-index: 1; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 767px) { .wrap { padding: 0 16px; } }
+a { color: var(--oyu); }
+
+/* — header — */
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.mark { display: flex; align-items: baseline; gap: 14px; }
+.mark b { font: 500 34px/1 var(--display); letter-spacing: .18em; }
+.mark span { font: 600 11px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+@media (max-width: 479px) { .mark span { display: none; } }
+.ribbon { font: 500 11px/1 var(--mono); letter-spacing: .12em; color: var(--ink); background: var(--ochre); padding: 6px 9px; border-radius: 2px; }
+.theme-btn {
+  font: 500 13px/1 var(--ui); color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 9px 14px; cursor: pointer; min-height: 44px;
+}
+.theme-btn:focus-visible, button:focus-visible, .chip:focus-visible, input:focus-visible { outline: 2px solid var(--oyu); outline-offset: 2px; }
+
+/* — hero with horizon — */
+.hero { position: relative; height: clamp(560px, 52vw, 600px); overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .copy { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hero .copy .wrap { height: 100%; position: relative; }
+.eyebrow { font: 600 12px/1.4 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--camel-deep); }
+.hero .eyebrow { position: absolute; top: 40px; }
+.hero h1 {
+  position: absolute; bottom: 38%; margin: 0; font: 300 clamp(52px, 8.4vw, 112px)/.95 var(--display);
+  letter-spacing: -.02em; transform: translateY(6px);
+}
+.hero h1 .w { display: inline-block; opacity: 0; transform: translateY(40%); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+.hero h1 .w:nth-child(2) { animation-delay: .06s; }
+.hero h1 em { font-style: italic; font-weight: 300; color: var(--camel-deep); }
+.horizon { position: absolute; left: 0; right: 0; bottom: 38%; height: 1px; background: var(--ink); transform-origin: left; transform: scaleX(0); animation: extend 1.1s .35s cubic-bezier(.2,.7,.2,1) forwards; opacity: .75; }
+.hero .sub {
+  position: absolute; left: 24px; bottom: 28px; max-width: 440px; margin: 0; padding: 20px 22px 22px;
+  background: var(--fleece); border: 1px solid var(--line); color: var(--ink); font-size: 16px;
+  box-shadow: 0 12px 40px -12px rgb(27 26 36 / .25);
+}
+.hero .sub .btn { margin-top: 16px; }
+@media (max-width: 767px) { .hero .sub { left: 16px; right: 16px; bottom: 16px; max-width: none; } .hero h1 { bottom: 41%; } .horizon { bottom: 41%; } }
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes extend { to { transform: scaleX(1); } }
+
+/* — sections — */
+section.block { padding: 72px 0 24px; }
+.title { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+.title h2 { margin: 6px 0 0; font: 400 clamp(30px, 3.4vw, 44px)/1.1 var(--display); letter-spacing: -.01em; }
+.title p { margin: 0; color: var(--stone); max-width: 52ch; font-size: 14px; }
+.stitch { display: block; width: 168px; height: 10px; color: var(--camel); margin-top: 10px; }
+.stitch .sew { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sew .9s .2s ease-out forwards; }
+@keyframes sew { to { stroke-dashoffset: 0; } }
+
+/* — palette — */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sw { background: var(--fleece); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+.sw i { display: block; height: 84px; border-bottom: 1px solid var(--line); }
+.sw div { padding: 10px 12px 12px; font-size: 13px; line-height: 1.35; }
+.sw code { font: 400 12px/1.4 var(--mono); color: var(--stone); display: block; }
+.sw small { color: var(--stone); font-size: 12px; }
+
+/* — type — */
+.type { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+@media (max-width: 899px) { .type { grid-template-columns: minmax(0, 1fr); } }
+.specimen { border-top: 1px solid var(--line); padding: 18px 0; }
+.specimen label { font: 500 11px/1 var(--mono); color: var(--stone); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 10px; }
+.d1 { font: 300 clamp(44px, 6vw, 84px)/.95 var(--display); letter-spacing: -.02em; margin: 0; }
+.d2 { font: 400 clamp(32px, 4vw, 52px)/1.05 var(--display); margin: 0; }
+.d2 em { color: var(--camel-deep); }
+.body-copy { max-width: 62ch; margin: 0; }
+.glyphs { font: 400 28px/1.3 var(--display); letter-spacing: .04em; }
+.glyphs span { font-family: var(--ui); font-size: 22px; margin-left: 16px; }
+.mono { font: 400 13px/1.5 var(--mono); }
+.price { font: 500 22px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.price s { color: var(--stone); font-weight: 400; font-size: 15px; margin-left: 10px; }
+.price.sale { color: var(--madder); }
+
+/* — components — */
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 899px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--fleece); border: 1px solid var(--line); border-radius: 2px; padding: 24px; }
+.panel h3 { margin: 0 0 16px; font: 600 13px/1.3 var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  font: 500 15px/1 var(--ui); border-radius: 2px; border: 1px solid transparent; cursor: pointer; text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: var(--felt); }
+.btn-ink:hover { background: color-mix(in oklab, var(--ink) 86%, var(--camel)); }
+.btn-oyu { background: var(--oyu); color: var(--on-accent); }
+.btn-oyu:hover { background: color-mix(in oklab, var(--oyu) 85%, var(--ink)); }
+.btn-line { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink); padding: 0 6px; position: relative; }
+.btn-ghost::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 12px; height: 1px; background: repeating-linear-gradient(90deg, var(--camel) 0 6px, transparent 6px 10px); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.btn-ghost:hover::after { transform: scaleX(1); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.chip {
+  min-width: 48px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); background: var(--fleece);
+  color: var(--ink); border-radius: 2px; font: 500 14px/1 var(--ui); cursor: pointer; position: relative;
+}
+.chip.on { border-color: transparent; outline: 1.5px dashed var(--camel-deep); outline-offset: -4px; }
+.chip.out { color: var(--stone); background: repeating-linear-gradient(135deg, transparent 0 7px, color-mix(in oklab, var(--line) 70%, transparent) 7px 8px); text-decoration: line-through; cursor: not-allowed; }
+.swatch { width: 32px; height: 32px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); padding: 0; cursor: pointer; }
+.swatch.on { box-shadow: 0 0 0 3px var(--fleece), 0 0 0 4.5px var(--ink); }
+.badge { font: 600 11px/1 var(--ui); letter-spacing: .08em; text-transform: uppercase; padding: 7px 9px; border-radius: 2px; }
+.b-new { background: var(--ochre); color: #1B1A24; }
+.b-sale { background: var(--madder); color: var(--on-accent); }
+.b-low { background: var(--fleece); color: var(--camel-deep); border: 1px solid var(--camel); }
+.b-out { background: var(--ink); color: var(--felt); }
+.field { display: grid; gap: 6px; margin-bottom: 14px; max-width: 360px; }
+.field label { font: 500 13px/1.3 var(--ui); }
+.field input { min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 2px; background: var(--felt); color: var(--ink); font: 400 15px/1 var(--ui); }
+.field.err input { border-color: var(--madder); }
+.field .msg { font-size: 13px; color: var(--madder); }
+.progress { margin-top: 6px; }
+.progress .bar { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress .bar i { display: block; height: 100%; width: 84%; background: var(--moss); }
+.progress p { margin: 0 0 8px; font-size: 14px; }
+.steps { display: flex; align-items: center; gap: 0; margin: 6px 0 4px; }
+.steps .node { display: grid; justify-items: center; gap: 8px; font-size: 13px; color: var(--stone); min-width: 92px; }
+.steps .node i { width: 14px; height: 14px; border-radius: 999px; border: 1.5px solid var(--stone); background: var(--fleece); }
+.steps .node.done i { background: var(--oyu); border-color: var(--oyu); }
+.steps .node.now { color: var(--ink); font-weight: 600; }
+.steps .node.now i { border-color: var(--oyu); box-shadow: 0 0 0 4px color-mix(in oklab, var(--oyu) 22%, transparent); }
+.steps svg { flex: 1 1 0; width: 100%; height: 10px; margin-top: -24px; min-width: 16px; }
+@media (max-width: 479px) { .steps .node { min-width: 72px; } .panel { padding: 20px 16px; } }
+
+/* — product cards — */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 1023px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.card { text-decoration: none; color: inherit; display: block; }
+.card .img { aspect-ratio: 4 / 5; border-radius: 2px; position: relative; overflow: hidden; background: var(--fleece); }
+.card .img .knit { position: absolute; inset: 0; transition: transform .4s ease, opacity .4s ease; }
+.card .img .knit.b { opacity: 0; }
+.card:hover .img .knit.a { opacity: 0; transform: scale(1.03); }
+.card:hover .img .knit.b { opacity: 1; transform: scale(1.03); }
+.card .img .badge { position: absolute; top: 12px; left: 12px; }
+.card h4 { margin: 14px 0 4px; font: 500 15px/1.35 var(--ui); }
+.card .meta { display: flex; gap: 6px; margin-top: 8px; }
+.card .meta i { width: 12px; height: 12px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); }
+.k-camel { background:
+  radial-gradient(120% 90% at 50% 110%, color-mix(in oklab, #000 18%, transparent), transparent 60%),
+  repeating-linear-gradient(60deg, rgba(255,255,255,.08) 0 3px, transparent 3px 7px),
+  repeating-linear-gradient(-60deg, rgba(0,0,0,.07) 0 3px, transparent 3px 7px),
+  linear-gradient(160deg, #C79A6B, #A97A4E); }
+.k-camel-b { background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 9px), radial-gradient(60% 50% at 50% 45%, #D2A97C, #9E6F45); }
+.k-grey { background:
+  repeating-linear-gradient(60deg, rgba(255,255,255,.1) 0 3px, transparent 3px 7px),
+  repeating-linear-gradient(-60deg, rgba(0,0,0,.06) 0 3px, transparent 3px 7px),
+  linear-gradient(170deg, #ABA69E, #85807A); }
+.k-grey-b { background: repeating-linear-gradient(0deg, rgba(0,0,0,.08) 0 2px, transparent 2px 8px), linear-gradient(170deg, #B7B2AB, #8C8781); }
+.k-oyu { background:
+  repeating-linear-gradient(60deg, rgba(255,255,255,.08) 0 3px, transparent 3px 7px),
+  repeating-linear-gradient(-60deg, rgba(0,0,0,.08) 0 3px, transparent 3px 7px),
+  linear-gradient(165deg, #2A7F7B, #175A58); }
+.k-oyu-b { background: repeating-linear-gradient(90deg, rgba(255,255,255,.07) 0 2px, transparent 2px 9px), linear-gradient(165deg, #2F8783, #1A5F5D); }
+.k-felt { background:
+  radial-gradient(circle at 30% 35%, rgba(255,255,255,.25), transparent 40%),
+  var(--grain), linear-gradient(150deg, #E7DCCB, #CDBDA6); background-size: auto, 160px, auto; }
+.k-felt-b { background: var(--grain), linear-gradient(150deg, #D8CBB6, #B9A78E); background-size: 160px, auto; }
+.card .img .fold { position: absolute; left: 18%; right: 18%; top: 22%; bottom: 18%; border-radius: 3px; box-shadow: 0 18px 30px -18px rgba(0,0,0,.45); background: inherit; filter: brightness(1.04); }
+
+/* — motifs — */
+.motifs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 899px) { .motifs { grid-template-columns: minmax(0, 1fr); } }
+.motif { background: var(--fleece); border: 1px solid var(--line); border-radius: 2px; padding: 28px 24px; min-height: 210px; display: grid; align-content: space-between; gap: 18px; }
+.motif p { margin: 0; color: var(--stone); font-size: 14px; }
+.motif h4 { margin: 0; font: 500 22px/1.2 var(--display); }
+.olzii { width: 96px; height: 96px; }
+.olzii .band { stroke: var(--camel-deep); stroke-width: 7; }
+.olzii .core { stroke: var(--fleece); stroke-width: 3; }
+.olzii.spin { animation: turn 14s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.grainbox { height: 84px; border-radius: 2px; background: var(--grain), var(--felt); background-size: 160px; border: 1px solid var(--line); }
+
+.night { display: none; }
+:root[data-theme="dark"] .day { display: none; } :root[data-theme="dark"] .night { display: inline; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .day { display: none; } :root:not([data-theme="light"]) .night { display: inline; } }
+footer { border-top: 1px solid var(--line); margin-top: 72px; padding: 28px 0 48px; color: var(--stone); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hero h1 .w { opacity: 1; transform: none; }
+  .horizon { transform: none; }
+  .stitch .sew { stroke-dashoffset: 0; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="stitch-path" d="M2 5 C 22 3.6, 42 6.4, 62 4.8 S 102 3.4, 122 5.6 S 152 6.2, 166 4.6"/>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark"><b>ТАЛ</b><span>Монгол ноолуур ба эсгий · Style tile v0.1</span></div>
+    <div class="row" style="margin:0">
+      <span class="ribbon">ТУРШИЛТ</span>
+      <button class="theme-btn" id="theme" type="button" aria-pressed="false">Шөнийн тал</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero" role="img" aria-label="Steppe horizon at dusk with the headline sitting on the horizon">
+    <svg class="land" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--sky-2)"/><stop offset="1" stop-color="var(--sky-1)"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="560" fill="url(#sky)"/>
+      <circle cx="1120" cy="300" r="64" fill="var(--camel)" opacity=".35"/>
+      <path d="M0 330 C 160 300, 260 318, 420 296 S 700 280, 860 304 S 1160 290, 1440 312 L1440 560 L0 560Z" fill="var(--hill-far)"/>
+      <path d="M0 347 C 220 338, 380 352, 560 344 S 900 336, 1080 350 S 1300 346, 1440 344 L1440 560 L0 560Z" fill="var(--hill-mid)" opacity=".9"/>
+      <path d="M0 420 C 240 396, 520 430, 760 410 S 1180 400, 1440 426 L1440 560 L0 560Z" fill="var(--hill-near)"/>
+    </svg>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="copy">
+      <div class="wrap">
+        <p class="eyebrow">Өвлийн цуглуулга 2026</p>
+        <h1><span class="w">Өвлийн</span> <span class="w"><em>ноолуур</em></span></h1>
+        <p class="sub">Нүүдлийн дулаан, хотын хэмнэл. Говийн ямааны ноолуураар Улаанбаатарт гараар сүлжсэн.<br>
+          <a class="btn btn-ink" href="#cards">Цуглуулга үзэх</a></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="title">
+        <div><span class="eyebrow">Өнгө · Colour</span><h2><span class="day">Өдрийн тал</span><span class="night">Шөнийн тал</span></h2>
+          <svg class="stitch" viewBox="0 0 168 10" aria-hidden="true"><mask id="m1"><use href="#stitch-path" stroke="#fff" stroke-width="4" fill="none" class="sew" pathLength="1"/></mask><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round" mask="url(#m1)"/></svg></div>
+        <p>Felt and fleece carry 70% of every page, ink 20%, accents 10%. Camel is the brand; oyu does the work. Camel and ochre are fills only — never text on felt. Contrast on felt: day | night.</p>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:var(--felt)"></i><div>Felt<code>--felt</code><small>page</small></div></div>
+        <div class="sw"><i style="background:var(--fleece)"></i><div>Fleece<code>--fleece</code><small>cards, inputs</small></div></div>
+        <div class="sw"><i style="background:var(--ink)"></i><div>Ink<code>--ink</code><small>text · 14.8 | 15.4 : 1</small></div></div>
+        <div class="sw"><i style="background:var(--stone)"></i><div>Stone<code>--stone</code><small>secondary · 5.0 | 7.2 : 1</small></div></div>
+        <div class="sw"><i style="background:var(--camel)"></i><div>Camel<code>--camel</code><small>brand fill</small></div></div>
+        <div class="sw"><i style="background:var(--camel-deep)"></i><div>Camel deep<code>--camel-deep</code><small>brand text · 5.0 | 9.9 : 1</small></div></div>
+        <div class="sw"><i style="background:var(--oyu)"></i><div>Оюу<code>--oyu</code><small>actions · 5.1 | 8.2 : 1</small></div></div>
+        <div class="sw"><i style="background:var(--ochre)"></i><div>Ochre<code>--ochre</code><small>«Шинэ» fill</small></div></div>
+        <div class="sw"><i style="background:var(--madder)"></i><div>Madder<code>--madder</code><small>sale, errors · 5.8 | 7.4 : 1</small></div></div>
+        <div class="sw"><i style="background:var(--moss)"></i><div>Moss<code>--moss</code><small>success · 5.2 | 8.5 : 1</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="title">
+        <div><span class="eyebrow">Үсэг · Type</span><h2>Cormorant, Onest, Plex Mono</h2>
+          <svg class="stitch" viewBox="0 0 168 10" aria-hidden="true"><mask id="m2"><use href="#stitch-path" stroke="#fff" stroke-width="4" fill="none" class="sew" pathLength="1"/></mask><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round" mask="url(#m2)"/></svg></div>
+        <p>All three faces load latin, cyrillic and cyrillic-ext — the last one carries Ө ө Ү ү.</p>
+      </div>
+      <div class="type">
+        <div>
+          <div class="specimen"><label>Display · Cormorant Garamond 300</label><p class="d1">Нүүдлийн дулаан</p></div>
+          <div class="specimen"><label>H2 · Cormorant Garamond 400 + italic</label><p class="d2">Эсгий ба <em>оёдол</em></p></div>
+          <div class="specimen"><label>Body · Onest 400, 16/1.6</label>
+            <p class="body-copy">Говийн ямааны өвлийн ноолуурыг хаврын самнуураар авч, Улаанбаатарын цехэд 12 гейжээр сүлжив. Өдөр тутам өмсөхөд зөөлөн, үрэлтэнд тэсвэртэй. Хүйтэн усаар гараар угааж, хэвтээ байдлаар хатаана.</p></div>
+        </div>
+        <div>
+          <div class="specimen"><label>Mongolian glyph check</label><p class="glyphs">Ө ө Ү ү Ё ё Й й<span>Ө ө Ү ү · Өглөө</span></p></div>
+          <div class="specimen"><label>Eyebrow · Onest 600, 12px, .14em</label><p class="eyebrow" style="margin:0">Шинэ ирсэн</p></div>
+          <div class="specimen"><label>Price · Onest 500, tabular</label>
+            <p class="price" style="margin:0 0 6px">389,000₮</p>
+            <p class="price sale" style="margin:0">299,000₮<s>389,000₮</s></p></div>
+          <div class="specimen"><label>Code · IBM Plex Mono</label><p class="mono" style="margin:0">TAL-W-SW-003-CAM-M · TAL-10023 · BK-1042</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="cards">
+    <div class="wrap">
+      <div class="title">
+        <div><span class="eyebrow">Бүтээгдэхүүн · Product cards</span><h2>Шинэ ирсэн</h2>
+          <svg class="stitch" viewBox="0 0 168 10" aria-hidden="true"><mask id="m3"><use href="#stitch-path" stroke="#fff" stroke-width="4" fill="none" class="sew" pathLength="1"/></mask><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round" mask="url(#m3)"/></svg></div>
+        <p>4:5 images, the second image on hover. Knit textures stand in for photography here.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#cards">
+          <div class="img"><div class="knit a k-camel"></div><div class="knit b k-camel-b"></div><span class="badge b-new">Шинэ</span></div>
+          <h4>Говийн ноолууран цамц</h4><div class="price" style="font-size:16px">389,000₮</div>
+          <div class="meta"><i style="background:#B8875A"></i><i style="background:#F4F1EA"></i><i style="background:#1E1E22"></i></div>
+        </a>
+        <a class="card" href="#cards">
+          <div class="img"><div class="knit a k-grey"></div><div class="knit b k-grey-b"></div><span class="badge b-sale">−20%</span></div>
+          <h4>Ноолууран кардиган «Хангай»</h4><div class="price sale" style="font-size:16px">279,000₮<s>349,000₮</s></div>
+          <div class="meta"><i style="background:#9A968F"></i><i style="background:#2E4A6B"></i></div>
+        </a>
+        <a class="card" href="#cards">
+          <div class="img"><div class="knit a k-oyu"></div><div class="knit b k-oyu-b"></div><span class="badge b-low">Цөөн үлдсэн</span></div>
+          <h4>Ороолт «Оюу»</h4><div class="price" style="font-size:16px">189,000₮</div>
+          <div class="meta"><i style="background:#1D6F6C"></i><i style="background:#D9A7A0"></i></div>
+        </a>
+        <a class="card" href="#cards">
+          <div class="img"><div class="knit a k-felt"><div class="fold"></div></div><div class="knit b k-felt-b"></div><span class="badge b-out">Дууссан</span></div>
+          <h4>Эсгий шаахай</h4><div class="price" style="font-size:16px">59,000₮</div>
+          <div class="meta"><i style="background:#CDBDA6"></i><i style="background:#9A968F"></i><i style="background:#9E2F2A"></i></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="title">
+        <div><span class="eyebrow">Элементүүд · Components</span><h2>Тайван худалдан авалт</h2>
+          <svg class="stitch" viewBox="0 0 168 10" aria-hidden="true"><mask id="m4"><use href="#stitch-path" stroke="#fff" stroke-width="4" fill="none" class="sew" pathLength="1"/></mask><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round" mask="url(#m4)"/></svg></div>
+        <p>Drama in browsing, calm in buying: the checkout parts are conventional, generous and quiet.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Товч · Buttons</h3>
+          <div class="row">
+            <button class="btn btn-ink" type="button">Сагсанд нэмэх</button>
+            <button class="btn btn-oyu" type="button">Захиалга баталгаажуулах</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-line" type="button">Цаг захиалах</button>
+            <button class="btn btn-ghost" type="button">Стилисттэй зөвлөх</button>
+            <button class="btn btn-ink" type="button" disabled>Дууссан</button>
+          </div>
+          <h3 style="margin-top:24px">Хэмжээ, өнгө · Variants</h3>
+          <div class="row" role="group" aria-label="Хэмжээ">
+            <button class="chip" type="button">XS</button><button class="chip" type="button">S</button>
+            <button class="chip on" type="button" aria-pressed="true">M</button>
+            <button class="chip out" type="button" disabled>L</button><button class="chip" type="button">XL</button>
+          </div>
+          <div class="row" role="group" aria-label="Өнгө">
+            <button class="swatch on" style="background:#B8875A" type="button" aria-label="Тэмээн"></button>
+            <button class="swatch" style="background:#F4F1EA" type="button" aria-label="Цагаан"></button>
+            <button class="swatch" style="background:#9A968F" type="button" aria-label="Саарал"></button>
+            <button class="swatch" style="background:#1E1E22" type="button" aria-label="Хар"></button>
+            <span style="font-size:14px;color:var(--stone)">Өнгө: Тэмээн</span>
+          </div>
+          <div class="row">
+            <span class="badge b-new">Шинэ</span><span class="badge b-sale">−20%</span>
+            <span class="badge b-low">Цөөн үлдсэн</span><span class="badge b-out">Дууссан</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Төлбөр · Checkout</h3>
+          <div class="steps" aria-label="Захиалгын алхам">
+            <div class="node done"><i></i>Мэдээлэл</div>
+            <svg viewBox="0 0 168 10" preserveAspectRatio="none" aria-hidden="true"><use href="#stitch-path" stroke="var(--oyu)" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+            <div class="node now"><i></i>Хүргэлт</div>
+            <svg viewBox="0 0 168 10" preserveAspectRatio="none" aria-hidden="true"><use href="#stitch-path" stroke="var(--line)" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+            <div class="node"><i></i>Төлбөр</div>
+          </div>
+          <div class="field" style="margin-top:22px"><label for="phone">Утас</label><input id="phone" value="9900 0012" inputmode="numeric"></div>
+          <div class="field err"><label for="khoroo">Хороо</label><input id="khoroo" value="" aria-invalid="true" aria-describedby="khoroo-msg"><span class="msg" id="khoroo-msg">Хорооны дугаараа оруулна уу.</span></div>
+          <div class="progress" aria-live="polite">
+            <p>Үнэгүй хүргэлт хүртэл <strong>23,000₮</strong></p>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="title">
+        <div><span class="eyebrow">Хээ угалз · Motifs</span><h2>Оёдол, хэвтээ шугам, өлзий</h2>
+          <svg class="stitch" viewBox="0 0 168 10" aria-hidden="true"><mask id="m5"><use href="#stitch-path" stroke="#fff" stroke-width="4" fill="none" class="sew" pathLength="1"/></mask><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round" mask="url(#m5)"/></svg></div>
+        <p>Used sparingly. The stitch is the signature; the knot is for loading and empty states.</p>
+      </div>
+      <div class="motifs">
+        <div class="motif">
+          <svg viewBox="0 0 168 10" style="width:100%;height:14px;color:var(--camel)" aria-hidden="true"><use href="#stitch-path" stroke="currentColor" stroke-width="1.6" fill="none" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+          <div><h4>Оёдол — the stitch</h4><p>Sews itself under titles, links the checkout steps, outlines the selected size, edges the cart drawer.</p></div>
+        </div>
+        <div class="motif">
+          <svg class="olzii spin" viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <defs>
+              <g id="knot">
+                <rect x="30" y="30" width="40" height="40"/>
+                <path d="M30 43.3h40M30 56.7h40M43.3 30v40M56.7 30v40"/>
+                <path d="M30 37 A 9 9 0 1 1 37 30 M63 30 A 9 9 0 1 1 70 37 M70 63 A 9 9 0 1 1 63 70 M37 70 A 9 9 0 1 1 30 63"/>
+              </g>
+            </defs>
+            <g transform="rotate(45 50 50)"><use href="#knot" class="band"/><use href="#knot" class="core"/></g>
+          </svg>
+          <div><h4>Өлзий хээ — the knot</h4><p>One geometric stroke. The loading mark (turning slowly), empty states and rare section ornaments.</p></div>
+        </div>
+        <div class="motif">
+          <div class="grainbox" aria-hidden="true"></div>
+          <div><h4>Эсгий — felt grain</h4><p>A 4% noise over cream surfaces, so the background reads as felt, not flat beige.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ТАЛ is a mock brand: the Voicollo test storefront. No real shop, products or people.</span>
+    <span>Style tile · 2026-12-05 · docs/02-design-direction.md</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById("theme");
+  const dark = () => root.dataset.theme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  const label = () => { btn.textContent = dark() ? "Өдрийн тал" : "Шөнийн тал"; btn.setAttribute("aria-pressed", String(dark())); };
+  btn.addEventListener("click", () => { root.dataset.theme = dark() ? "light" : "dark"; label(); });
+  label();
+})();
+</script>
+</body>
+</html>
