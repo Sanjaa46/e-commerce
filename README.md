@@ -21,6 +21,18 @@ stock are mock, the data is seeded and can be reset in one click.
 | [04 · Mock data](docs/04-mock-data.md) | The data model, the seeded catalog, customers, orders, stores, services, delivery areas and deliberate edge cases |
 | [05 · Test playbook](docs/05-test-playbook.md) | Feature-by-feature scenarios with steps and expected results, and how to run a full pass |
 | [Style tile](design/style-tile.html) | A one-page visual reference: palette, type, buttons, product card, the stitch (open it in a browser) |
+| [Build prompt](docs/BUILD-PROMPT.md) | The prompt that builds the site from this plan, milestone by milestone |
+
+## Building the site
+
+1. Start a new session with this repository attached.
+2. Open [docs/BUILD-PROMPT.md](docs/BUILD-PROMPT.md), fill in its `<project_settings>` block (the shop's domain and
+   Voicollo's API address can be "decide later"), and paste the whole file as the first message.
+3. The session reads the plan, builds M0 → M5 and keeps `docs/PROGRESS.md` current. To continue in a later
+   session, say: "Continue building ТАЛ from docs/PROGRESS.md."
+
+Secrets (widget key, identity secret, API key, webhook secret) never go into the chat: they go into `.env` or the
+site's `/lab` page.
 
 ## At a glance
 
