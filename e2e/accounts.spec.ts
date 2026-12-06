@@ -4,6 +4,12 @@ import { expectAccessible, labLogin } from "./helpers";
 /** A fictional number outside the fixtures' 9900 0001–0099, unique per run. */
 const freshPhone = () => `99001${String(Date.now()).slice(-3)}`;
 
+async function loginAs(page: Page, persona: string) {
+  await page.goto("/login");
+  await page.locator(".persona", { hasText: persona }).click();
+  await expect(page).toHaveURL(/\/account$/);
+}
+
 async function latestOutboxLink(page: Page, to: string): Promise<string> {
   await labLogin(page);
   await page.goto("/lab/outbox");
@@ -142,6 +148,36 @@ test.describe("accounts (M2)", () => {
     await expect(page.locator(".outbox-item[data-kind=password_reset]", { hasText: "9900 0034" })).toContainText(
       "/reset-password/",
     );
+  });
+
+  test("the account area shows the customer's own orders, in full", async ({ page }) => {
+    await loginAs(page, "Батболд Ганбаатар");
+    await expect(page.locator(".account-points")).toContainText("2,450");
+    await expect(page.locator(".order-list li")).toHaveCount(3);
+    await expectAccessible(page);
+    await page.goto("/account/orders");
+    await expect(page.locator(".order-list li")).toHaveCount(6);
+    await expect(page.locator(".account-nav-link[aria-current=page]")).toHaveText("Захиалгууд");
+    await page.locator(".order-row", { hasText: "TAL-10023" }).click();
+    await expect(page.locator("h1")).toHaveText("Захиалга TAL-10023");
+    await expect(page.locator(".order-meta .status-badge")).toHaveText("Илгээсэн");
+    await expect(page.locator(".timeline li").first()).toBeVisible();
+    await expect(page.locator(".order-view")).toContainText("Бэлгийн боодолтой");
+    await expect(page.locator(".order-view")).toContainText("9900 0090");
+    await expect(page.getByRole("button", { name: "Захиалгын талаар асуух" })).toBeVisible();
+    await expectAccessible(page);
+    // Someone else's order, and a guest order, do not exist for Батболд.
+    for (const number of ["TAL-10004", "TAL-10002"]) {
+      const response = await page.goto(`/account/orders/${number}`);
+      expect(response?.status()).toBe(404);
+    }
+  });
+
+  test("account pages send a logged-out visitor to /login and back", async ({ page }) => {
+    await page.goto("/account/orders/TAL-10023");
+    await expect(page).toHaveURL(/\/login\?next=%2Faccount%2Forders%2FTAL-10023$/);
+    await page.locator(".persona", { hasText: "Батболд Ганбаатар" }).click();
+    await expect(page).toHaveURL(/\/account\/orders\/TAL-10023$/);
   });
 
   test("auth writes refuse cross-site requests", async ({ request }) => {

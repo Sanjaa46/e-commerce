@@ -519,9 +519,87 @@
   "account": {
     "title": "My account",
     "hello": "Hello, {name}",
-    "points": "Loyalty points: {points}",
     "logout": "Log out",
     "welcome": "Your account is ready. Welcome!",
-    "resetDone": "Your password has been changed."
+    "resetDone": "Your password has been changed.",
+    "nav": {
+      "label": "Account menu",
+      "overview": "Overview",
+      "orders": "Orders",
+      "addresses": "Addresses",
+      "profile": "Profile",
+      "wishlist": "Wishlist",
+      "logout": "Log out"
+    },
+    "points": {
+      "title": "Loyalty points",
+      "value": "{points} points · worth {value}",
+      "note": "You earn 1 point per 1,000₮; 1 point = 10₮. Points last 2 years."
+    },
+    "recent": "Recent orders",
+    "allOrders": "See all orders",
+    "noOrders": "You have no orders yet.",
+    "shopNow": "Start shopping",
+    "orders": {
+      "title": "Orders",
+      "items": "{count, plural, one {# item} other {# items}}"
+    }
+  },
+  "order": {
+    "title": "Order {number}",
+    "back": "All orders",
+    "placedOn": "Placed {date}",
+    "progress": "Progress",
+    "items": "Items",
+    "qty": "× {qty}",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "deliveryFee": "Delivery",
+    "free": "Free",
+    "total": "Total",
+    "delivery": "Delivery",
+    "pickup": "Pickup from the shop",
+    "courier": "By courier",
+    "khoroo": "khoroo {khoroo}",
+    "eta": "Expected: {date}",
+    "delayed": "running late",
+    "courierPhone": "Courier: {phone}",
+    "payment": "Payment",
+    "payBy": "Please pay by {date}",
+    "ask": "Ask about this order",
+    "status": {
+      "awaiting_payment": "Awaiting payment",
+      "paid": "Paid",
+      "packing": "Packing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "returned": "Returned"
+    },
+    "method": {
+      "qpay": "QPay",
+      "card": "Card",
+      "transfer": "Bank transfer",
+      "cod": "Cash on delivery"
+    },
+    "paymentStatus": {
+      "pending": "Payment pending",
+      "paid": "Paid",
+      "failed": "Payment failed",
+      "refunded": "Refunded"
+    },
+    "event": {
+      "placed": "Order placed",
+      "awaiting_payment": "Awaiting payment",
+      "paid": "Paid",
+      "payment_failed": "Payment failed",
+      "receipt_uploaded": "Receipt received",
+      "packing": "Packing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "returned": "Returned",
+      "refunded": "Refunded"
+    }
   }
 }
