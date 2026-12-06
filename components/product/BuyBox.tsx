@@ -5,8 +5,9 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import { openVoicollo } from "@/components/voicollo/bridge";
-import { deliveryFeeFor, deliveryWindow, type AreaRule, type DeliveryRules } from "@/lib/delivery/quote";
-import { formatDate, formatMnt, ubIsoDate } from "@/lib/i18n/format";
+import { deliveryFeeFor, type AreaRule, type DeliveryRules } from "@/lib/delivery/quote";
+import { deliveryWhen } from "@/lib/delivery/when";
+import { formatMnt } from "@/lib/i18n/format";
 
 export type BuyVariant = {
   id: number;
@@ -126,23 +127,7 @@ export function BuyBox(props: BuyBoxProps) {
   const area = props.delivery.areas.find((a) => a.id === areaId) ?? props.delivery.areas[0];
   const deliveryText = useMemo(() => {
     if (!area) return "";
-    const now = new Date();
-    const win = deliveryWindow(area, now, props.delivery.rules, props.delivery.closed);
-    const today = ubIsoDate(now);
-    const tomorrow = ubIsoDate(new Date(now.getTime() + 86_400_000));
-    const day = (iso: string) =>
-      iso === today
-        ? t("today")
-        : iso === tomorrow
-          ? t("tomorrow")
-          : t("on", { date: formatDate(new Date(`${iso}T12:00:00+08:00`)) });
-    const when =
-      win.from === win.to
-        ? day(win.from)
-        : t("between", {
-            from: formatDate(new Date(`${win.from}T12:00:00+08:00`)),
-            to: formatDate(new Date(`${win.to}T12:00:00+08:00`)),
-          });
+    const when = deliveryWhen(area, props.delivery.rules, props.delivery.closed, (key, values) => t(key, values));
     if (area.type === "pickup") return t("pickup", { when });
     const fee = deliveryFeeFor(area, price * qty);
     return t("deliver", { fee: fee === 0 ? t("free") : formatMnt(fee), when });

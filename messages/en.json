@@ -523,6 +523,18 @@
       "subject": "Your password reset link",
       "body": "Hello {name},\n\nOpen this link to choose a new password. It works for {minutes} minutes:\n{link}\n\nIf you didn't ask for this, you can ignore this e-mail.\n\nТАЛ — a test shop",
       "sms": "ТАЛ: reset your password at {link}"
+    },
+    "order": {
+      "subject": "We have your order {number}",
+      "body": "Hello {name},\n\nWe have received your order {number}. Total: {total}.",
+      "pay": {
+        "qpay": "Please pay with QPay by {deadline}.",
+        "card": "Please pay by card by {deadline}.",
+        "transfer": "Bank transfer: Test Bank, account 5000 123 456, to ТАЛ LLC, reference {number}, amount {total}. Please pay by {deadline}.",
+        "cod": "Pay the courier in cash on delivery."
+      },
+      "footer": "See your order here: {link}\n\nТАЛ — a test shop",
+      "sms": "ТАЛ: order {number} received. Total {total}."
     }
   },
   "account": {
@@ -656,6 +668,138 @@
       "cancelled": "Cancelled",
       "returned": "Returned",
       "refunded": "Refunded"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "empty": "Your bag is empty. Choose something first.",
+    "browse": "Browse the shop",
+    "stepsLabel": "Checkout steps",
+    "steps": {
+      "contact": "Details",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "review": "Confirm"
+    },
+    "haveAccount": "Have an account?",
+    "logIn": "Log in",
+    "fields": {
+      "phone": "Phone number",
+      "phoneHint": "The courier calls this number.",
+      "name": "Name",
+      "email": "E-mail (optional)",
+      "emailForGift": "E-mail (the gift card goes here)",
+      "createAccount": "Create an account, so your details are filled in next time",
+      "password": "Password",
+      "passwordHint": "At least 8 characters, with a letter and a digit."
+    },
+    "continue": "Continue",
+    "back": "Back",
+    "place": "Place order · {total}",
+    "delivery": {
+      "how": "How to receive it",
+      "delivery": "Deliver",
+      "pickup": "Pick up",
+      "pickupFrom": "Which shop?",
+      "savedAddresses": "Saved addresses",
+      "address": "Address",
+      "newAddress": "New address",
+      "area": "District or province",
+      "khoroo": "Khoroo",
+      "khorooShort": "khoroo {khoroo}",
+      "building": "Address",
+      "buildingHint": "Block, street, building number",
+      "door": "Entrance, flat",
+      "note": "Note for the courier",
+      "noteHint": "Door code, when to call, and so on",
+      "giftNote": "Gift cards arrive by e-mail. Delivery is free."
+    },
+    "payment": {
+      "how": "How to pay",
+      "qpay": "QPay",
+      "qpayNote": "Scan a QR code with your bank app",
+      "card": "Card",
+      "cardNote": "Visa, Mastercard, UnionPay",
+      "transfer": "Bank transfer",
+      "transferNote": "Within 24 hours, with the order number as the reference",
+      "cod": "Cash on delivery",
+      "codNote": "Pay the courier in cash",
+      "codUnavailable": "Only for delivery within Ulaanbaatar's districts"
+    },
+    "review": {
+      "contact": "Contact",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "note": "Note with your order (optional)",
+      "terms": "By placing the order you accept the terms of service.",
+      "termsLink": "Read the terms"
+    },
+    "summary": {
+      "title": "Your order ({count})",
+      "qty": "× {qty}",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "delivery": "Delivery",
+      "free": "Free",
+      "total": "Total"
+    },
+    "errors": {
+      "summary": "Please fix the following:",
+      "unknown": "Something went wrong. Please try again.",
+      "network": "The connection dropped. Please try again.",
+      "invalid": "That value isn't valid.",
+      "required": "Please fill this in.",
+      "too_short": "That is too short.",
+      "needs_letter_and_digit": "Include at least one letter and one digit.",
+      "name_required": "Please enter your name.",
+      "name_too_short": "Please enter your full name.",
+      "phone_required": "Please enter your phone number.",
+      "phone_invalid": "Enter an 8-digit phone number.",
+      "email_invalid": "That e-mail address doesn't look right.",
+      "email_required_for_gift": "Gift cards are sent by e-mail: please enter yours.",
+      "password_too_short": "Use at least 8 characters.",
+      "phone_taken_login": "This number already has an account. Please log in to order.",
+      "email_taken_login": "This e-mail already has an account. Please log in to order.",
+      "building_required": "Please enter the address.",
+      "building_too_short": "Please give the full address.",
+      "areaId_required": "Choose a district or province.",
+      "pickupId_required": "Choose a shop.",
+      "addressId_invalid": "That address was not found. Please choose again.",
+      "payment_cod_unavailable": "Cash on delivery is only for delivery within Ulaanbaatar's districts.",
+      "form_empty_cart": "Your bag is empty.",
+      "form_out_of_stock": "Something in your bag has sold out. Please check your bag.",
+      "form_invalid": "Please check your details and send again.",
+      "form_unknown": "Something went wrong. Please try again.",
+      "form_network": "The connection dropped. Please try again.",
+      "promo_first_order_only": "This code is for a first order only. Remove it to continue.",
+      "promo_expired": "The promo code has expired.",
+      "promo_exhausted": "The promo code has been used up.",
+      "promo_min_total": "The promo code doesn't apply to this total.",
+      "promo_not_found": "The promo code was not found.",
+      "promo_not_started": "The promo code isn't active yet."
+    }
+  },
+  "result": {
+    "title": "Order result",
+    "pay": "Pay now",
+    "retry": "Pay another way",
+    "inAccount": "See it in your account",
+    "track": "Track your order",
+    "paid": {
+      "title": "Thank you! Payment received",
+      "body": "We have started preparing your order. You will get a text when it ships."
+    },
+    "pending": {
+      "title": "Your order is waiting for payment",
+      "body": "We will prepare it as soon as the payment arrives."
+    },
+    "cod": {
+      "title": "Your order is confirmed",
+      "body": "Pay the courier in cash on delivery. The courier calls before arriving."
+    },
+    "failed": {
+      "title": "The payment did not go through",
+      "body": "No money was taken. Please try another card or another way to pay."
     }
   }
 }

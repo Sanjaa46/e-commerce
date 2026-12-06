@@ -4,9 +4,9 @@ import { Minus, Plus, Trash } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
 import { formatMnt } from "@/lib/i18n/format";
 import { useCart } from "./CartContext";
+import { PromoField } from "./PromoField";
 
 function withLang(href: string, locale: string) {
   return locale === "en" ? `${href}${href.includes("?") ? "&" : "?"}lang=en` : href;
@@ -16,8 +16,6 @@ function withLang(href: string, locale: string) {
 export function CartContents({ locale, variant }: { locale: string; variant: "drawer" | "page" }) {
   const t = useTranslations("cart");
   const cart = useCart();
-  const [code, setCode] = useState("");
-  const [promoError, setPromoError] = useState<string | null>(null);
 
   if (cart.lines.length === 0) {
     return (
@@ -30,23 +28,6 @@ export function CartContents({ locale, variant }: { locale: string; variant: "dr
       </div>
     );
   }
-
-  const submitPromo = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!code.trim()) return;
-    const result = await cart.applyPromo(code);
-    if (result.ok) {
-      setPromoError(null);
-      setCode("");
-    } else {
-      setPromoError(result.error);
-    }
-  };
-
-  const promoMessage = (reason: string, minTotal?: number) =>
-    t.has(`promoErrors.${reason}`)
-      ? t(`promoErrors.${reason}`, { amount: formatMnt(minTotal ?? 0) })
-      : t("promoErrors.invalid");
 
   const progress = Math.min(100, Math.round((cart.valueMnt / cart.freeDeliveryFromMnt) * 100));
 
@@ -134,49 +115,7 @@ export function CartContents({ locale, variant }: { locale: string; variant: "dr
           </div>
         </div>
 
-        {cart.promo?.ok ? (
-          <div className="promo-applied">
-            <p>
-              {t("promoApplied", { code: cart.promo.code })}
-              {cart.promo.conditions.includes("first_order_only") ? (
-                <span className="t-small lab-muted"> · {t("firstOrderNote")}</span>
-              ) : null}
-            </p>
-            <button type="button" className="btn btn-quiet btn-sm" onClick={() => cart.removePromo()}>
-              {t("promoRemove")}
-            </button>
-          </div>
-        ) : (
-          <form className="promo-form" onSubmit={submitPromo} noValidate>
-            <label htmlFor={`promo-${variant}`} className="label">
-              {t("promo")}
-            </label>
-            <div className="promo-row">
-              <input
-                id={`promo-${variant}`}
-                className="input"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                autoComplete="off"
-                autoCapitalize="characters"
-                aria-invalid={promoError || (cart.promo && !cart.promo.ok) ? true : undefined}
-                aria-describedby={promoError || (cart.promo && !cart.promo.ok) ? `promo-${variant}-msg` : undefined}
-              />
-              <button type="submit" className="btn btn-line" disabled={cart.busy}>
-                {t("promoApply")}
-              </button>
-            </div>
-            {promoError ? (
-              <p id={`promo-${variant}-msg`} className="field-msg" role="alert">
-                {promoMessage(promoError)}
-              </p>
-            ) : cart.promo && !cart.promo.ok ? (
-              <p id={`promo-${variant}-msg`} className="field-msg">
-                «{cart.promo.code}» — {promoMessage(cart.promo.reason, cart.promo.minTotalMnt)}
-              </p>
-            ) : null}
-          </form>
-        )}
+        <PromoField id={`promo-${variant}`} />
 
         <dl className="cart-totals">
           <div>

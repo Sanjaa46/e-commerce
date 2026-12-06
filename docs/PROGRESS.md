@@ -195,8 +195,9 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - [x] Account area: `/account` (points, latest orders), `/account/orders[/number]` (timeline, tracking,
       «Захиалгын талаар асуух»), `/account/addresses`, `/account/profile` (password change ends other sessions),
       `/account/wishlist` with ♡ on the product page (D-037)
-- [ ] `/checkout`: contact → delivery → payment → review, as a guest or logged in; promo codes; the shared delivery
-      quote
+- [x] `/checkout`: contact → delivery → payment → review, as a guest or logged in (saved addresses, «Бүртгэл
+      үүсгэх»); promo codes re-checked at placement; the shared delivery quote; cash on delivery only in Ulaanbaatar;
+      gift cards by e-mail; one-transaction order creation; `/checkout/result/[number]` (D-039, D-040)
 - [ ] `/checkout/pay/[number]` mock gateway: QPay QR with «Төлсөн болгох» in /lab; cards 4242 4242 4242 4242
       succeeds, 4000 0000 0000 0002 is declined, 4000 0000 0000 3220 asks for 3-D Secure (OTP 123456),
       4000 0000 0000 9995 stays pending; bank transfer with a receipt upload; cash on delivery in Ulaanbaatar

@@ -4071,3 +4071,324 @@
     margin: 6px 0 0;
   }
 }
+
+/* Checkout (docs/02 §10.5) — calm in buying */
+@layer components {
+  .checkout-page {
+    padding-block: 24px 64px;
+  }
+  .checkout {
+    display: grid;
+    gap: 32px;
+    margin-top: 8px;
+  }
+  @media (min-width: 1024px) {
+    .checkout {
+      grid-template-columns: minmax(0, 640px) minmax(320px, 400px);
+      justify-content: space-between;
+      align-items: start;
+    }
+  }
+  .checkout-main {
+    min-width: 0;
+  }
+
+  /* The stitched progress line: each connector sews in as its step is reached */
+  .progress-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 20px 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+  .progress-step {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .progress-step::before,
+  .progress-step::after {
+    content: "";
+    position: absolute;
+    top: 21px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background-repeat: no-repeat;
+  }
+  .progress-step::before {
+    background-image: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px);
+  }
+  .progress-step::after {
+    background-image: repeating-linear-gradient(90deg, var(--oyu) 0 6px, transparent 6px 10px);
+    background-size: 0% 2px;
+    transition: background-size 0.5s var(--ease-tal);
+  }
+  .progress-step:first-child::before,
+  .progress-step:first-child::after {
+    display: none;
+  }
+  .progress-step[data-done] + .progress-step::after {
+    background-size: 100% 2px;
+  }
+  .progress-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 6px;
+    min-height: 44px;
+    padding: 12px 4px 0;
+    border: 0;
+    background: none;
+    color: var(--stone);
+    font: 400 13px/1.3 var(--font-ui-stack);
+    text-align: center;
+  }
+  button.progress-node {
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button.progress-node:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .progress-dot {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--felt);
+  }
+  .progress-step[data-done] .progress-dot {
+    border-color: var(--oyu);
+    background: var(--oyu);
+  }
+  .progress-step[aria-current="step"] .progress-dot {
+    border-color: var(--oyu);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--oyu) 25%, transparent);
+  }
+  .progress-step[aria-current="step"] .progress-node {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* With JavaScript one step shows at a time; without it, all of them, as one form */
+  html.js .checkout-step:not([data-active]),
+  html.js [data-shown="false"] {
+    display: none;
+  }
+  html:not(.js) .step-nav button[type="button"] {
+    display: none;
+  }
+  html:not(.js) .checkout-step + .checkout-step {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .checkout-form {
+    display: grid;
+  }
+  .checkout-step {
+    display: grid;
+    gap: 16px;
+  }
+  .checkout-step > h2 {
+    margin: 0;
+  }
+  .checkout-step > h2:focus {
+    outline: none;
+  }
+  .checkout-step p {
+    margin: 0;
+  }
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .step-nav .btn-ink {
+    margin-inline-start: auto;
+  }
+  .checkout .form-alert {
+    margin-bottom: 20px;
+  }
+  .form-alert ul {
+    margin: 6px 0 0;
+    padding-inline-start: 1.2em;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .choice input,
+  .option-card input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--oyu);
+  }
+  .choice[data-checked],
+  .option-card[data-checked] {
+    border-color: var(--oyu);
+    box-shadow: inset 0 0 0 1px var(--oyu);
+  }
+  .option-list {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .option-list > legend {
+    margin-bottom: 8px;
+  }
+  .option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+    cursor: pointer;
+  }
+  .option-card input {
+    margin: 2px 0 0;
+  }
+  .option-card[data-disabled] {
+    cursor: not-allowed;
+    background: transparent;
+  }
+  .option-card[data-disabled] .option-title {
+    color: var(--stone);
+  }
+  .option-title {
+    display: block;
+    font-weight: 500;
+  }
+  .option-note {
+    display: block;
+    font-size: 14px;
+    color: var(--stone);
+  }
+  .address-fields {
+    display: grid;
+    gap: 16px;
+  }
+  .delivery-quote {
+    font-weight: 500;
+  }
+  .review-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+  }
+  .review-list div {
+    display: grid;
+    gap: 2px;
+  }
+  .review-list dt {
+    font-size: 13px;
+    color: var(--stone);
+  }
+  .review-list dd {
+    margin: 0;
+  }
+
+  .checkout-summary {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  .checkout-summary > h2 {
+    margin: 0;
+  }
+  .summary-lines {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .summary-line {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+  }
+  .summary-img {
+    position: relative;
+    width: 56px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--felt);
+  }
+  .summary-qty {
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    min-width: 20px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--felt);
+    font: 500 11px/1.2 var(--font-ui-stack);
+    text-align: center;
+  }
+  .summary-text p,
+  .summary-price {
+    margin: 0;
+  }
+  .summary-name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .summary-price {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-step::after {
+    transition: none;
+  }
+}
+
+@layer components {
+  .result-page {
+    padding-block: 32px 64px;
+    max-width: 860px;
+  }
+  .result-head {
+    margin-bottom: 32px;
+  }
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+  }
+}

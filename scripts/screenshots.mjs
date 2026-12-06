@@ -58,6 +58,7 @@ const PAGES = [
   { name: "journal", path: "/journal/noolooryn-zereglel" },
   { name: "stores", path: "/stores" },
   { name: "about-en", path: "/about?lang=en" },
+  { name: "checkout", path: "/checkout", before: fillBag },
   { name: "login", path: "/login" },
   { name: "signup", path: "/signup" },
 ].filter((p) => !only || only.split(",").includes(p.name));
