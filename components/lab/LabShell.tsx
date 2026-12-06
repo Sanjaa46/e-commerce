@@ -1,0 +1,48 @@
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+
+/** The console frame: a quiet sidebar (docs/02 §10.10) and the page. */
+export async function LabShell({ active, children }: { active: "overview" | "glyphs"; children: ReactNode }) {
+  const t = await getTranslations("lab");
+  const items = [
+    { key: "overview", href: "/lab", label: t("nav.overview") },
+    { key: "glyphs", href: "/lab/glyphs", label: t("nav.glyphs") },
+  ] as const;
+  return (
+    <div className="lab">
+      <aside className="lab-side">
+        <p className="lab-brand">
+          <span className="wordmark-mark" aria-hidden="true">
+            ТАЛ
+          </span>
+          <span className="ribbon">{t("console").toUpperCase()}</span>
+        </p>
+        <nav aria-label={t("nav.label")}>
+          <ul className="lab-nav">
+            {items.map((item) => (
+              <li key={item.key}>
+                <Link href={item.href} className="lab-nav-link" aria-current={item.key === active ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="lab-side-foot">
+          <Link href="/" className="link-quiet">
+            {t("nav.store")}
+          </Link>
+          <form action="/api/lab/logout" method="post">
+            <button type="submit" className="btn btn-sm btn-quiet">
+              {t("nav.logout")}
+            </button>
+          </form>
+        </div>
+      </aside>
+      <main id="main" className="lab-main">
+        {children}
+      </main>
+    </div>
+  );
+}

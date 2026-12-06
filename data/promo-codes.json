@@ -1,0 +1,58 @@
+[
+  {
+    "code": "WELCOME10",
+    "kind": "percent",
+    "value": 10,
+    "first_order_only": true,
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31",
+    "description": { "mn": "Анхны захиалгад 10% хөнгөлөлт.", "en": "10% off your first order." }
+  },
+  {
+    "code": "TAL20",
+    "kind": "percent",
+    "value": 20,
+    "min_total_mnt": 200000,
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31",
+    "description": { "mn": "200,000₮-с дээш захиалгад 20% хөнгөлөлт.", "en": "20% off orders from 200,000₮." }
+  },
+  {
+    "code": "FREESHIP",
+    "kind": "free_delivery",
+    "value": 0,
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31",
+    "description": { "mn": "Хүргэлт үнэгүй.", "en": "Free delivery." }
+  },
+  {
+    "code": "GIFT50K",
+    "kind": "amount",
+    "value": 50000,
+    "min_total_mnt": 300000,
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31",
+    "description": { "mn": "300,000₮-с дээш захиалгад 50,000₮ хөнгөлөлт.", "en": "50,000₮ off orders from 300,000₮." }
+  },
+  {
+    "code": "WINTER2025",
+    "kind": "percent",
+    "value": 15,
+    "valid_from": "2025-11-01",
+    "valid_to": "2026-03-01",
+    "description": {
+      "mn": "2025 оны өвлийн хямдрал. 2026.03.01-нд дууссан.",
+      "en": "Winter 2025 sale. Ended on 2026.03.01."
+    }
+  },
+  {
+    "code": "LIMITED",
+    "kind": "percent",
+    "value": 25,
+    "max_uses": 50,
+    "used": 50,
+    "valid_from": "2026-01-01",
+    "valid_to": "2027-12-31",
+    "description": { "mn": "Эхний 50 захиалгад 25% хөнгөлөлт.", "en": "25% off for the first 50 orders." }
+  }
+]

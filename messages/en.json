@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "siteName": "ТАЛ",
+    "title": "ТАЛ — Mongolian cashmere & felt",
+    "description": "Gobi goat cashmere, camel wool and hand-pressed felt: knitwear, coats and homeware made in Ulaanbaatar. A test shop."
+  },
+  "shell": {
+    "skip": "Skip to main content",
+    "announcement": "Free delivery from 150,000₮",
+    "testShop": "Test shop",
+    "ribbon": "ТУРШИЛТ",
+    "ribbonNote": "A test shop for Voicollo. Nothing is really sold.",
+    "tagline": "Mongolian cashmere & felt",
+    "home": "ТАЛ — home",
+    "nav": {
+      "label": "Main menu",
+      "women": "Women",
+      "men": "Men",
+      "kids": "Kids",
+      "home": "Home",
+      "accessories": "Accessories",
+      "services": "Services"
+    },
+    "search": "Search",
+    "account": "My account",
+    "bag": "Bag",
+    "bagCount": "{count, plural, =0 {Your bag is empty} one {# item in your bag} other {# items in your bag}}",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "theme": {
+      "toDark": "Night steppe",
+      "toLight": "Day steppe",
+      "toDarkLabel": "Switch to the night colours",
+      "toLightLabel": "Switch to the day colours",
+      "legend": "Colours",
+      "system": "System",
+      "light": "Day",
+      "dark": "Night"
+    },
+    "language": {
+      "label": "Language",
+      "current": "English",
+      "other": "Монгол",
+      "otherLabel": "Монгол хэл рүү шилжих"
+    }
+  },
+  "footer": {
+    "shop": "Shop",
+    "giftCards": "Gift cards",
+    "sale": "Sale",
+    "new": "New in",
+    "help": "Help",
+    "faq": "FAQ",
+    "delivery": "Delivery",
+    "returns": "Returns",
+    "payment": "Payment",
+    "sizing": "Choosing a size",
+    "care": "Care",
+    "track": "Track an order",
+    "company": "ТАЛ",
+    "about": "About us",
+    "stores": "Stores",
+    "services": "Services",
+    "journal": "Journal",
+    "contact": "Contact",
+    "visit": "Flagship store",
+    "visitAddress": "15 Peace Avenue, Sükhbaatar district",
+    "visitHours": "Mon–Sat 10:00–20:00 · Sun 11:00–18:00",
+    "phone": "Phone",
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "copyright": "© {year} ТАЛ LLC",
+    "mock": "ТАЛ is a test shop for Voicollo. Products, people and orders are fictional; no real payment is ever taken."
+  },
+  "home": {
+    "heroEyebrow": "Winter collection 2026",
+    "heroTitleA": "Winter",
+    "heroTitleB": "cashmere",
+    "heroSub": "Nomad warmth, city rhythm. Gobi goat cashmere, knitted in Ulaanbaatar.",
+    "heroCta": "See the collection",
+    "heroImage": "The steppe horizon at dusk"
+  },
+  "notFound": {
+    "eyebrow": "404",
+    "title": "We couldn't find this page",
+    "body": "The address may have changed, or the item has sold out. Start from the home page, or ask us in the chat.",
+    "home": "Home page",
+    "catalog": "All products",
+    "chat": "Ask in the chat"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Please try again."
+  },
+  "lab": {
+    "title": "Test console",
+    "console": "Test",
+    "nav": {
+      "label": "Console menu",
+      "overview": "Overview",
+      "glyphs": "Glyph check",
+      "store": "To the shop",
+      "logout": "Log out"
+    },
+    "login": {
+      "title": "Log in to the test console",
+      "body": "/lab and /admin are protected by LAB_PASSCODE.",
+      "passcode": "Passcode",
+      "submit": "Log in",
+      "error": "Wrong passcode. Please try again."
+    },
+    "overview": {
+      "title": "Overview",
+      "widget": "Voicollo widget",
+      "mode": "Mode",
+      "modeAuto": "With a key (auto)",
+      "modeStub": "Local stub",
+      "modeOff": "Off",
+      "corner": "Corner",
+      "cornerRight": "Right",
+      "cornerLeft": "Left",
+      "save": "Save",
+      "rendered": "Shown on storefront pages",
+      "notRendered": "Not shown on storefront pages",
+      "reason": {
+        "no_key": "No widget key. Set VOICOLLO_WIDGET_KEY in .env (or paste it here from M3 on).",
+        "no_api_url": "VOICOLLO_API_URL is not set.",
+        "bad_api_url": "VOICOLLO_API_URL must be an https:// address.",
+        "off": "Switched off here."
+      },
+      "src": "Script",
+      "key": "data-key",
+      "apiUrl": "API URL",
+      "notSet": "not set",
+      "set": "set",
+      "context": "Last context sent",
+      "contextNone": "Nothing sent yet. Open any storefront page.",
+      "widgetReady": "widget ready",
+      "widgetMissing": "no widget",
+      "secrets": "Secrets",
+      "secretsNote": "Values are never shown — only whether each one is set.",
+      "data": "Data",
+      "products": "Products",
+      "variants": "Variants",
+      "orders": "Orders",
+      "customers": "Customers",
+      "resetAt": "Last reset",
+      "never": "never",
+      "reset": "Reset the data",
+      "resetLogs": "Also clear the logs and the Voicollo mirrors",
+      "resetNote": "Restores products, orders and customers to the fixtures. Console settings stay.",
+      "resetDone": "Data restored: {products} products, {variants} variants, {orders} orders.",
+      "saved": "Saved."
+    },
+    "glyphs": {
+      "title": "Glyph check",
+      "body": "Checks that Mongolian Ө ө Ү ү and the ₮ sign render in all three faces. The test reads the fonts Chrome used through CSS.getPlatformFontsForNode.",
+      "display": "Cormorant Garamond — headings",
+      "displayItalic": "Cormorant Garamond Italic — emphasis",
+      "ui": "Onest — body text",
+      "mono": "IBM Plex Mono — codes",
+      "sample": "Өглөөний үүрээр Өвөрхангайн үүлс хөдөлнө"
+    }
+  }
+}

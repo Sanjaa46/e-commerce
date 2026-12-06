@@ -1,0 +1,12 @@
+{
+  "CAM": { "mn": "Тэмээн", "en": "Camel", "hex": "#B8875A" },
+  "WHT": { "mn": "Цагаан", "en": "Ivory", "hex": "#F4F1EA" },
+  "GRY": { "mn": "Саарал", "en": "Grey", "hex": "#9A968F" },
+  "BLK": { "mn": "Хар", "en": "Black", "hex": "#1E1E22" },
+  "BLU": { "mn": "Цэнхэр", "en": "Blue", "hex": "#2E4A6B" },
+  "TRQ": { "mn": "Оюу", "en": "Turquoise", "hex": "#1D6F6C" },
+  "RED": { "mn": "Улаан", "en": "Red", "hex": "#9E2F2A" },
+  "GRN": { "mn": "Ногоон", "en": "Green", "hex": "#4F6B3A" },
+  "PNK": { "mn": "Ягаан", "en": "Pink", "hex": "#D9A7A0" },
+  "YLW": { "mn": "Шар", "en": "Yellow", "hex": "#D9B45A" }
+}

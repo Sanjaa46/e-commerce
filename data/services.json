@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "khuviin-stailing",
+    "name": { "mn": "Хувийн стайлинг", "en": "Personal styling" },
+    "summary": {
+      "mn": "Стилисттэй хамт өнгө, хэмжээ, хослолоо сонгоно.",
+      "en": "Choose colours, sizes and combinations with a stylist."
+    },
+    "description": {
+      "mn": "Манай стилист таны өдөр тутмын хэв маяг, дуртай өнгө, биеийн хэмжээг асууж, дэлгүүрийн цуглуулгаас 6–8 хувцас бэлдэж өгнө. Худалдан авах үүрэггүй. Өөрийн хувцсаа авчирвал хослол санал болгоно.",
+      "en": "Our stylist asks about your everyday style, favourite colours and measurements, then prepares six to eight pieces from the collection for you. There is no obligation to buy. Bring a piece from your wardrobe and we will suggest what goes with it."
+    },
+    "minutes": 45,
+    "pause_minutes": 15,
+    "price_mnt": 0,
+    "staff": ["saraa", "temuulen"],
+    "stores": ["tuv-delguur", "zaisan"],
+    "sort": 1
+  },
+  {
+    "slug": "khemjeegeer-ookh",
+    "name": { "mn": "Хэмжээгээр оёх (хэмжээ авах)", "en": "Made to measure (fitting)" },
+    "summary": {
+      "mn": "Пальто, даашинзыг таны хэмжээгээр оёулахын өмнөх хэмжилт.",
+      "en": "The fitting before we tailor a coat or dress to your measurements."
+    },
+    "description": {
+      "mn": "Оёдлын мастер таны 14 хэмжээг авч, даавуу, товч, доторлогоог хамт сонгоно. Хэмжээ авах төлбөр 50,000₮ бөгөөд захиалга өгвөл нийт үнээс хасагдана. Бэлэн болох хугацаа 3–4 долоо хоног.",
+      "en": "Our tailor takes fourteen measurements and helps you choose the cloth, buttons and lining. The fitting costs 50,000₮ and is deducted from the price if you place the order. Pieces are ready in three to four weeks."
+    },
+    "minutes": 60,
+    "pause_minutes": 15,
+    "price_mnt": 50000,
+    "staff": ["oyunaa"],
+    "stores": ["tuv-delguur"],
+    "sort": 2
+  },
+  {
+    "slug": "arkhilgaa-zasvar",
+    "name": { "mn": "Ноолуурын арчилгаа, засвар", "en": "Cashmere care & repair" },
+    "summary": {
+      "mn": "Үрчлээ, бөөгнөрөл арилгаж, цоорхой, задарсан оёдлыг засна.",
+      "en": "We remove pilling, steam out creases and mend holes and seams."
+    },
+    "description": {
+      "mn": "Ноолууран эдлэлийг гараар угааж, бөөгнөрлийг самнан, жижиг цоорхойг ижил өнгийн утсаар нөхнө. 30 минутын үзлэгээр засварын хугацаа, үнийг хэлнэ. Ихэнх засвар 3 хоногт бэлэн болно.",
+      "en": "We hand-wash cashmere, comb away pilling and darn small holes with matching yarn. A thirty-minute check tells you the time and price of the repair. Most repairs are ready in three days."
+    },
+    "minutes": 30,
+    "pause_minutes": 10,
+    "price_mnt": 20000,
+    "staff": ["bolormaa", "oyunaa"],
+    "stores": ["tuv-delguur"],
+    "sort": 3
+  },
+  {
+    "slug": "monogramm",
+    "name": { "mn": "Монограмм хатгамал", "en": "Monogram embroidery" },
+    "summary": {
+      "mn": "Ороолт, цамц, хөнжилд нэрийн үсгээ гар хатгамлаар.",
+      "en": "Your initials hand-embroidered on a scarf, sweater or blanket."
+    },
+    "description": {
+      "mn": "Гурав хүртэлх үсэг, кирилл эсвэл латин үсгээр, 6 өнгийн утаснаас сонгоно. Бэлэг болгох бол хатгамлыг өдөртөө хийж өгнө.",
+      "en": "Up to three letters, in Cyrillic or Latin, in one of six thread colours. For gifts we embroider the same day."
+    },
+    "minutes": 20,
+    "pause_minutes": 5,
+    "price_mnt": 15000,
+    "staff": ["bolormaa"],
+    "stores": ["tuv-delguur"],
+    "sort": 4
+  }
+]

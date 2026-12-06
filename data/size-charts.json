@@ -1,0 +1,104 @@
+{
+  "women": {
+    "title": { "mn": "Эмэгтэй хувцасны хэмжээ", "en": "Women's sizes" },
+    "columns": ["bust_cm", "waist_cm", "hips_cm", "height_cm", "weight_kg"],
+    "rows": [
+      {
+        "size": "XS",
+        "bust_cm": [78, 82],
+        "waist_cm": [60, 64],
+        "hips_cm": [84, 88],
+        "height_cm": [150, 160],
+        "weight_kg": [40, 48]
+      },
+      {
+        "size": "S",
+        "bust_cm": [82, 86],
+        "waist_cm": [64, 68],
+        "hips_cm": [88, 92],
+        "height_cm": [155, 165],
+        "weight_kg": [48, 56]
+      },
+      {
+        "size": "M",
+        "bust_cm": [86, 90],
+        "waist_cm": [68, 72],
+        "hips_cm": [92, 96],
+        "height_cm": [160, 170],
+        "weight_kg": [56, 64]
+      },
+      {
+        "size": "L",
+        "bust_cm": [90, 96],
+        "waist_cm": [72, 78],
+        "hips_cm": [96, 102],
+        "height_cm": [165, 175],
+        "weight_kg": [64, 73]
+      },
+      {
+        "size": "XL",
+        "bust_cm": [96, 102],
+        "waist_cm": [78, 84],
+        "hips_cm": [102, 108],
+        "height_cm": [168, 180],
+        "weight_kg": [73, 84]
+      }
+    ]
+  },
+  "men": {
+    "title": { "mn": "Эрэгтэй хувцасны хэмжээ", "en": "Men's sizes" },
+    "columns": ["chest_cm", "waist_cm", "height_cm", "weight_kg"],
+    "rows": [
+      { "size": "S", "chest_cm": [88, 94], "waist_cm": [74, 80], "height_cm": [165, 172], "weight_kg": [55, 65] },
+      { "size": "M", "chest_cm": [94, 100], "waist_cm": [80, 86], "height_cm": [170, 177], "weight_kg": [65, 75] },
+      { "size": "L", "chest_cm": [100, 106], "waist_cm": [86, 92], "height_cm": [175, 182], "weight_kg": [75, 85] },
+      { "size": "XL", "chest_cm": [106, 112], "waist_cm": [92, 98], "height_cm": [180, 187], "weight_kg": [85, 97] },
+      { "size": "XXL", "chest_cm": [112, 120], "waist_cm": [98, 106], "height_cm": [185, 195], "weight_kg": [97, 112] }
+    ]
+  },
+  "kids": {
+    "title": { "mn": "Хүүхдийн хэмжээ", "en": "Kids' sizes" },
+    "columns": ["height_cm", "chest_cm"],
+    "rows": [
+      { "size": "2–3 нас", "size_en": "2–3 years", "height_cm": [92, 98], "chest_cm": [52, 54] },
+      { "size": "4–5 нас", "size_en": "4–5 years", "height_cm": [104, 110], "chest_cm": [56, 58] },
+      { "size": "6–7 нас", "size_en": "6–7 years", "height_cm": [116, 122], "chest_cm": [60, 62] },
+      { "size": "8–9 нас", "size_en": "8–9 years", "height_cm": [128, 134], "chest_cm": [64, 67] }
+    ]
+  },
+  "socks": {
+    "title": { "mn": "Оймсны хэмжээ", "en": "Sock sizes" },
+    "columns": ["shoe_eu", "foot_cm"],
+    "rows": [
+      { "size": "36–38", "shoe_eu": [36, 38], "foot_cm": [22.5, 24.5] },
+      { "size": "39–41", "shoe_eu": [39, 41], "foot_cm": [24.5, 26.5] },
+      { "size": "42–44", "shoe_eu": [42, 44], "foot_cm": [26.5, 28.5] }
+    ]
+  },
+  "slippers": {
+    "title": { "mn": "Шаахайн хэмжээ", "en": "Slipper sizes" },
+    "columns": ["foot_cm"],
+    "rows": [
+      { "size": "36", "foot_cm": [22.5, 23.0] },
+      { "size": "37", "foot_cm": [23.0, 23.7] },
+      { "size": "38", "foot_cm": [23.7, 24.3] },
+      { "size": "39", "foot_cm": [24.3, 25.0] },
+      { "size": "40", "foot_cm": [25.0, 25.7] },
+      { "size": "41", "foot_cm": [25.7, 26.3] },
+      { "size": "42", "foot_cm": [26.3, 27.0] },
+      { "size": "43", "foot_cm": [27.0, 27.7] },
+      { "size": "44", "foot_cm": [27.7, 28.3] },
+      { "size": "45", "foot_cm": [28.3, 29.0] },
+      { "size": "46", "foot_cm": [29.0, 29.7] }
+    ]
+  },
+  "how_to_measure": {
+    "mn": "Цээжийг хамгийн өргөн хэсгээр, бэлхүүсийг хамгийн нарийн хэсгээр, ташааг хамгийн өргөн хэсгээр нь хэмжинэ. Хоёр хэмжээний дунд байвал чөлөөтэй өмсөх бол томыг, биед таарсан өмсөх бол жижгийг нь сонгоно.",
+    "en": "Measure the bust or chest at its fullest, the waist at its narrowest and the hips at their widest. Between two sizes, take the larger for a relaxed fit or the smaller for a closer fit."
+  },
+  "advice": {
+    "_comment": "get_size_advice: weight decides the size; a height above that size's range moves it up one; fit 'relaxed' moves it up one more, 'slim' keeps it.",
+    "relaxed_words": ["чөлөөтэй", "сул", "томхон", "relaxed", "loose", "oversized"],
+    "slim_words": ["нарийн", "биед наалдсан", "таарсан", "slim", "fitted", "tight"]
+  }
+}

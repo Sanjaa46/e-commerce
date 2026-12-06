@@ -1,0 +1,158 @@
+{
+  "rules": {
+    "days": [1, 2, 3, 4, 5, 6],
+    "same_day_cutoff": "14:00",
+    "note": {
+      "mn": "Даваа–Бямба гарагт хүргэнэ. Төв дүүрэгт 14:00-оос өмнө захиалбал өдөртөө.",
+      "en": "We deliver Monday to Saturday. Order before 14:00 for same-day delivery in the central districts."
+    }
+  },
+  "areas": [
+    {
+      "id": "sukhbaatar",
+      "name": "Сүхбаатар",
+      "name_en": "Sükhbaatar",
+      "type": "district",
+      "fee_mnt": 5000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Өдөртөө (14:00 хүртэл)", "en": "Same day (order by 14:00)" },
+      "eta": "same_day",
+      "aliases": ["1-р хороолол", "Төв талбай"],
+      "cod": true
+    },
+    {
+      "id": "chingeltei",
+      "name": "Чингэлтэй",
+      "name_en": "Chingeltei",
+      "type": "district",
+      "fee_mnt": 5000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Өдөртөө", "en": "Same day" },
+      "eta": "same_day",
+      "aliases": ["Дэнжийн мянга"],
+      "cod": true
+    },
+    {
+      "id": "bayanzurkh",
+      "name": "Баянзүрх",
+      "name_en": "Bayanzürkh",
+      "type": "district",
+      "fee_mnt": 5000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Маргааш", "en": "Next day" },
+      "eta": "days:1",
+      "aliases": ["13-р хороолол", "Улиастай", "Амгалан"],
+      "cod": true
+    },
+    {
+      "id": "khan-uul",
+      "name": "Хан-Уул",
+      "name_en": "Khan-Uul",
+      "type": "district",
+      "fee_mnt": 5000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Маргааш", "en": "Next day" },
+      "eta": "days:1",
+      "aliases": ["Яармаг", "Зайсан"],
+      "cod": true
+    },
+    {
+      "id": "bayangol",
+      "name": "Баянгол",
+      "name_en": "Bayangol",
+      "type": "district",
+      "fee_mnt": 5000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Маргааш", "en": "Next day" },
+      "eta": "days:1",
+      "aliases": ["10-р хороолол", "3-4 хороолол"],
+      "cod": true
+    },
+    {
+      "id": "songinokhairkhan",
+      "name": "Сонгинохайрхан",
+      "name_en": "Songinokhairkhan",
+      "type": "district",
+      "fee_mnt": 7000,
+      "free_from_mnt": 150000,
+      "note": { "mn": "Маргааш", "en": "Next day" },
+      "eta": "days:1",
+      "aliases": ["Толгойт", "21-р хороолол"],
+      "cod": true
+    },
+    {
+      "id": "nalaikh",
+      "name": "Налайх",
+      "name_en": "Nalaikh",
+      "type": "district",
+      "fee_mnt": 12000,
+      "free_from_mnt": 300000,
+      "note": { "mn": "2 хоног", "en": "2 days" },
+      "eta": "days:2",
+      "aliases": [],
+      "cod": true
+    },
+    {
+      "id": "darkhan-uul",
+      "name": "Дархан-Уул",
+      "name_en": "Darkhan-Uul",
+      "type": "aimag",
+      "fee_mnt": 15000,
+      "free_from_mnt": 300000,
+      "note": { "mn": "2–3 хоног, автобусаар", "en": "2–3 days, by bus" },
+      "eta": "days:2-3",
+      "aliases": ["Дархан"],
+      "cod": false
+    },
+    {
+      "id": "orkhon",
+      "name": "Орхон",
+      "name_en": "Orkhon",
+      "type": "aimag",
+      "fee_mnt": 15000,
+      "free_from_mnt": 300000,
+      "note": { "mn": "2–3 хоног", "en": "2–3 days" },
+      "eta": "days:2-3",
+      "aliases": ["Эрдэнэт"],
+      "cod": false
+    },
+    {
+      "id": "umnugovi",
+      "name": "Өмнөговь",
+      "name_en": "Ömnögovi",
+      "type": "aimag",
+      "fee_mnt": 20000,
+      "free_from_mnt": null,
+      "note": { "mn": "3–5 хоног", "en": "3–5 days" },
+      "eta": "days:3-5",
+      "aliases": ["Даланзадгад"],
+      "cod": false
+    },
+    {
+      "id": "pickup-tuv",
+      "name": "ТАЛ Төв дэлгүүр",
+      "name_en": "ТАЛ Flagship Store",
+      "type": "pickup",
+      "fee_mnt": 0,
+      "free_from_mnt": null,
+      "note": { "mn": "Энхтайваны өргөн чөлөө 15", "en": "15 Peace Avenue" },
+      "eta": "pickup",
+      "aliases": ["Төв дэлгүүр"],
+      "cod": false,
+      "store": "tuv-delguur"
+    },
+    {
+      "id": "pickup-zaisan",
+      "name": "ТАЛ Зайсан",
+      "name_en": "ТАЛ Zaisan",
+      "type": "pickup",
+      "fee_mnt": 0,
+      "free_from_mnt": null,
+      "note": { "mn": "Зайсан, Их Монгол гудамж 7", "en": "Zaisan, 7 Ikh Mongol Street" },
+      "eta": "pickup",
+      "aliases": [],
+      "cod": false,
+      "store": "zaisan"
+    }
+  ]
+}

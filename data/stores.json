@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "tuv-delguur",
+    "name": { "mn": "ТАЛ Төв дэлгүүр", "en": "ТАЛ Flagship Store" },
+    "address": {
+      "mn": "Энхтайваны өргөн чөлөө 15, Сүхбаатар дүүрэг, Улаанбаатар",
+      "en": "15 Peace Avenue, Sükhbaatar district, Ulaanbaatar"
+    },
+    "district": "Сүхбаатар",
+    "phone": "99000081",
+    "hours": [
+      { "days": [1, 2, 3, 4, 5, 6], "open": "10:00", "close": "20:00" },
+      { "days": [0], "open": "11:00", "close": "18:00" }
+    ],
+    "is_pickup": true,
+    "services": ["khuviin-stailing", "khemjeegeer-ookh", "arkhilgaa-zasvar", "monogramm"],
+    "note": {
+      "mn": "Гол дэлгүүр. Бүх үйлчилгээг урьдчилан цаг захиалж авна. Захиалгаа 2 цагийн дараанаас очиж авах боломжтой.",
+      "en": "Our flagship. Every service is by appointment. Online orders are ready for pickup two hours after you order."
+    },
+    "sort": 1
+  },
+  {
+    "slug": "zaisan",
+    "name": { "mn": "ТАЛ Зайсан", "en": "ТАЛ Zaisan" },
+    "address": {
+      "mn": "Их Монгол гудамж 7, Хан-Уул дүүрэг, Улаанбаатар",
+      "en": "7 Ikh Mongol Street, Khan-Uul district, Ulaanbaatar"
+    },
+    "district": "Хан-Уул",
+    "phone": "99000082",
+    "hours": [{ "days": [0, 1, 2, 3, 4, 5, 6], "open": "11:00", "close": "20:00" }],
+    "is_pickup": true,
+    "services": ["khuviin-stailing"],
+    "note": {
+      "mn": "Зөвхөн хувийн стайлингийн үйлчилгээтэй. Онлайн захиалгаа очиж авах цэг.",
+      "en": "Personal styling only. A pickup point for online orders."
+    },
+    "sort": 2
+  },
+  {
+    "slug": "darkhan",
+    "name": { "mn": "ТАЛ Дархан", "en": "ТАЛ Darkhan" },
+    "address": {
+      "mn": "Дархан хот, 3-р баг, Худалдааны төв, 2 давхар",
+      "en": "Shopping Centre, 2nd floor, 3rd bag, Darkhan"
+    },
+    "district": "Дархан-Уул",
+    "phone": "99000083",
+    "hours": [
+      { "days": [1, 2, 3, 4, 5], "open": "10:00", "close": "19:00" },
+      { "days": [6], "open": "10:00", "close": "16:00" }
+    ],
+    "is_pickup": false,
+    "services": [],
+    "note": {
+      "mn": "Үйлчилгээ үзүүлдэггүй, онлайн захиалга хүлээлгэн өгдөггүй.",
+      "en": "No services, and not a pickup point for online orders."
+    },
+    "sort": 3
+  }
+]

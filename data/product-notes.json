@@ -1,0 +1,54 @@
+{
+  "care": {
+    "cashmere-knit": {
+      "mn": "30°C хүртэлх хүйтэн усанд ноолуурын шампуниар гараар угаана. Мушгиж шахахгүй, алчуурт ороон усыг нь шингээнэ. Хэвтээ байдлаар сүүдэрт хатаана. Өлгөж хадгалахгүй — эвхээд хуурай газар хийнэ. Бөөгнөрлийг ноолуурын самаар зөөлөн самнана.",
+      "en": "Hand wash in cool water up to 30°C with a cashmere shampoo. Do not wring; roll it in a towel to draw out the water. Dry flat, out of direct sun. Fold rather than hang. Comb away any pilling gently with a cashmere comb."
+    },
+    "blend-knit": {
+      "mn": "30°C-т ноосны горимоор машинд эсвэл гараар угаана. Хэвтээ байдлаар хатаана. Хатаагч машинд хийхгүй. Индүүдэх бол чийгтэй даавуу дээгүүр бага халуунаар.",
+      "en": "Wash on a wool cycle or by hand at 30°C. Dry flat; never tumble dry. If you iron, use a low setting through a damp cloth."
+    },
+    "kids-knit": {
+      "mn": "30°C-т ноосны горимоор машинд угааж болно. Эргүүлж угааж, хэвтээ байдлаар хатаана. Хатаагч машинд хийхгүй.",
+      "en": "Machine washable at 30°C on a wool cycle. Wash inside out and dry flat. Never tumble dry."
+    },
+    "wool-coat": {
+      "mn": "Хими цэвэрлэгээнд өгнө. Өмссөний дараа зөөлөн сойзоор тоосыг нь гөвж, өргөн мөртэй өлгүүрт өлгөнө. Борооны дараа өрөөний температурт хатаана; халаагуурын дэргэд хатаахгүй.",
+      "en": "Dry clean only. Brush off dust with a soft brush after wearing and hang on a broad-shouldered hanger. After rain, dry at room temperature, away from radiators."
+    },
+    "blanket": {
+      "mn": "30°C-т гараар угааж эсвэл хими цэвэрлэгээнд өгнө. Хэвтээ байдлаар хатаана. Хадгалахдаа хөвөн даавуун уутанд хийж, лаванда эсвэл хуш модоор эрвээхэйнээс хамгаална.",
+      "en": "Hand wash at 30°C or dry clean. Dry flat. Store in a cotton bag with lavender or cedar to keep moths away."
+    },
+    "felt": {
+      "mn": "Тоосыг сэгсэрч эсвэл сойзоор цэвэрлэнэ. Толбыг хүйтэн усанд норгосон даавуугаар дарж арилгана; үрэхгүй. Усанд дэвтээхгүй. Нарны шууд гэрэлд удаан байлгахгүй.",
+      "en": "Shake or brush off dust. Blot stains with a cloth dampened in cold water; do not rub. Never soak. Keep out of long, direct sunlight."
+    },
+    "socks": {
+      "mn": "30°C-т ноосны горимоор машинд угааж болно. Хатаагч машинд хийхгүй, халаагуур дээр хатаахгүй.",
+      "en": "Machine washable at 30°C on a wool cycle. Do not tumble dry or dry on a radiator."
+    },
+    "gift-card": {
+      "mn": "Бэлгийн карт нэг жилийн хугацаатай. Дэлгүүр болон онлайнаар ашиглана; ашиглаагүй үлдэгдэл дараагийн худалдан авалтад шилжинэ. Бэлэн мөнгөөр солигдохгүй.",
+      "en": "Gift cards are valid for one year, in our stores and online; any unused balance carries over to your next purchase. Not exchangeable for cash."
+    },
+    "test": {
+      "mn": "Туршилтын бараа. Арчилгаа шаардлагагүй.",
+      "en": "Test item. No care needed."
+    }
+  },
+  "delivery": {
+    "standard": {
+      "mn": "Улаанбаатарын Сүхбаатар, Чингэлтэй дүүрэгт 14:00-оос өмнө захиалбал өдөртөө, бусад дүүрэгт маргааш хүргэнэ. 150,000₮-с дээш захиалга Улаанбаатарт үнэгүй хүргэгдэнэ. Аймаг руу 2–5 хоногт хүргэнэ. ТАЛ Төв дэлгүүр, ТАЛ Зайсанд очиж авбал үнэгүй.",
+      "en": "Order before 14:00 for same-day delivery in Sükhbaatar and Chingeltei; other Ulaanbaatar districts receive it the next day. Delivery in Ulaanbaatar is free from 150,000₮. Aimags take two to five days. Pickup at the ТАЛ Flagship Store or ТАЛ Zaisan is free."
+    },
+    "gift-card": {
+      "mn": "Цахим бэлгийн картыг төлбөр төлөгдсөнөөс хойш 1 цагийн дотор имэйлээр илгээнэ. Хэвлэмэл картыг эсгий дугтуйтай нь хүргэлтээр эсвэл дэлгүүрээс авна.",
+      "en": "E-gift cards arrive by e-mail within an hour of payment. Printed cards come in a felt envelope by delivery or from our stores."
+    },
+    "test": {
+      "mn": "Туршилтын бараа — хүргэгдэхгүй.",
+      "en": "Test item — never delivered."
+    }
+  }
+}

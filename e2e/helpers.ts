@@ -1,0 +1,29 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page } from "@playwright/test";
+import { LAB_PASSCODE } from "../playwright.config";
+
+export async function labLogin(page: Page) {
+  await page.goto("/lab/login?next=/lab");
+  await page.fill("#passcode", LAB_PASSCODE);
+  await Promise.all([page.waitForURL(/\/lab(\?|$)/), page.click("button[type=submit]")]);
+}
+
+/** WCAG 2.2 AA via axe: no serious or critical violations. */
+export async function expectAccessible(page: Page) {
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(blocking.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
+}
+
+/** Wait until the widget (the stub in tests) has announced itself and received context. */
+export async function voicolloState(page: Page) {
+  await page.waitForFunction(() => {
+    const w = window as unknown as { Voicollo?: { getState?: () => { context: unknown } } };
+    return Boolean(w.Voicollo?.getState?.().context);
+  });
+  return page.evaluate(() =>
+    (window as unknown as { Voicollo: { getState: () => { context: { cart_value: number } } } }).Voicollo.getState(),
+  );
+}

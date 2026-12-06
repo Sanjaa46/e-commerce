@@ -1,0 +1,342 @@
+{
+  "_comment": "28 site orders. Times are relative to the seed moment and resolved in Ulaanbaatar time. 'customer' is a persona key; guests carry their own contact. Lines name variant SKUs (or a product SKU when it has no variants).",
+  "orders": [
+    {
+      "number": "TAL-10001",
+      "placed": { "days_ago": 118, "at": "11:24" },
+      "status": "delivered",
+      "customer": "batbold",
+      "payment": "card",
+      "area": "bayanzurkh",
+      "lines": [{ "sku": "TAL-M-SW-001-GRY-L", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10002",
+      "placed": { "days_ago": 112, "at": "20:41" },
+      "status": "delivered",
+      "contact": { "name": "Номин Батсүх", "phone": "99000071", "email": "nomin@example.mn" },
+      "payment": "qpay",
+      "area": "sukhbaatar",
+      "address": { "khoroo": "8", "building": "Сөүлийн гудамж 21, 3-р байр", "door": "45 тоот" },
+      "lines": [
+        { "sku": "TAL-W-SW-001-CAM-S", "qty": 1 },
+        { "sku": "TAL-A-SC-001", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10003",
+      "placed": { "days_ago": 105, "at": "09:58" },
+      "status": "delivered",
+      "contact": { "name": "Энхжин Мөнх", "phone": "99000072" },
+      "payment": "transfer",
+      "area": "darkhan-uul",
+      "address": { "khoroo": "11-р баг", "building": "Мандал хотхон, 4-р байр", "door": "12 тоот" },
+      "lines": [{ "sku": "TAL-H-BL-002-150X200", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10004",
+      "placed": { "days_ago": 99, "at": "13:05" },
+      "status": "delivered",
+      "customer": "anna",
+      "payment": "card",
+      "area": "khan-uul",
+      "locale": "en",
+      "lines": [
+        { "sku": "TAL-W-CD-001-GRY-M", "qty": 1 },
+        { "sku": "TAL-A-HT-001-GRY", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10005",
+      "placed": { "days_ago": 93, "at": "18:30" },
+      "status": "delivered",
+      "customer": "batbold",
+      "payment": "qpay",
+      "area": "sukhbaatar",
+      "address_index": 1,
+      "lines": [
+        { "sku": "TAL-A-SK-002-42-44", "qty": 2 },
+        { "sku": "TAL-F-SL-001-GRY-42", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10006",
+      "placed": { "days_ago": 88, "at": "15:17" },
+      "status": "returned",
+      "customer": "ganaa",
+      "payment": "card",
+      "payment_status": "refunded",
+      "area": "chingeltei",
+      "lines": [{ "sku": "TAL-W-SW-006-GRN-S", "qty": 1 }],
+      "history_note": {
+        "mn": "Хэмжээ тохироогүй тул буцаасан. Төлбөрийг 3 ажлын өдөрт картанд буцааж шилжүүлсэн.",
+        "en": "Returned because the size did not fit. Refunded to the card within 3 working days."
+      }
+    },
+    {
+      "number": "TAL-10007",
+      "placed": { "days_ago": 80, "at": "10:02" },
+      "status": "delivered",
+      "contact": { "name": "Болд Дорж", "phone": "99000073" },
+      "payment": "cod",
+      "area": "songinokhairkhan",
+      "address": { "khoroo": "20", "building": "Баруун 4 зам, 9-р байр", "door": "31 тоот" },
+      "lines": [{ "sku": "TAL-M-SW-006-CAM-L", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10008",
+      "placed": { "days_ago": 76, "at": "21:48" },
+      "status": "cancelled",
+      "customer": "ganaa",
+      "payment": "transfer",
+      "payment_status": "failed",
+      "area": "chingeltei",
+      "lines": [{ "sku": "TAL-W-DR-001-BLK-S", "qty": 1 }],
+      "history_note": {
+        "mn": "Захиалагч цуцалсан: өөр өнгө сонгохоор шийдсэн.",
+        "en": "Cancelled by the customer, who decided on another colour."
+      }
+    },
+    {
+      "number": "TAL-10009",
+      "placed": { "days_ago": 70, "at": "12:36" },
+      "status": "delivered",
+      "customer": "temuulen",
+      "payment": "cod",
+      "area": "songinokhairkhan",
+      "lines": [
+        { "sku": "TAL-M-SW-002-GRY-M", "qty": 1 },
+        { "sku": "TAL-A-GL-001-BLK", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10010",
+      "placed": { "days_ago": 66, "at": "16:09" },
+      "status": "returned",
+      "contact": { "name": "Цэцэг Ганбат", "phone": "99000074", "email": "tsetseg@example.mn" },
+      "payment": "qpay",
+      "payment_status": "refunded",
+      "area": "bayangol",
+      "address": { "khoroo": "3", "building": "Энхтайваны өргөн чөлөө 44, 7-р байр", "door": "18 тоот" },
+      "lines": [{ "sku": "TAL-W-CT-003-GRY-S", "qty": 1 }],
+      "history_note": {
+        "mn": "Өнгө зурагныхаас өөр санагдсан тул буцаасан. Төлбөрийг QPay-ээр буцаасан.",
+        "en": "Returned because the colour looked different from the photo. Refunded through QPay."
+      }
+    },
+    {
+      "number": "TAL-10011",
+      "placed": { "days_ago": 63, "at": "10:47" },
+      "status": "delivered",
+      "customer": "batbold",
+      "payment": "card",
+      "area": "bayanzurkh",
+      "lines": [{ "sku": "TAL-H-BL-001-200X220", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10012",
+      "placed": { "days_ago": 50, "at": "19:20" },
+      "status": "cancelled",
+      "contact": { "name": "Оюун Бат", "phone": "99000075" },
+      "payment": "card",
+      "payment_status": "refunded",
+      "area": "sukhbaatar",
+      "address": { "khoroo": "1", "building": "Бага тойруу 12", "door": "6 тоот" },
+      "lines": [{ "sku": "TAL-W-CT-001-CAM-M", "qty": 1 }],
+      "history_note": {
+        "mn": "Бараа дууссан тул ТАЛ цуцалсан. Төлбөрийг бүрэн буцаасан.",
+        "en": "Cancelled by ТАЛ because the item sold out. Refunded in full."
+      }
+    },
+    {
+      "number": "TAL-10013",
+      "placed": { "days_ago": 38, "at": "14:55" },
+      "status": "delivered",
+      "customer": "batbold",
+      "payment": "qpay",
+      "area": "bayanzurkh",
+      "promo": "TAL20",
+      "lines": [{ "sku": "TAL-A-SC-003-CAM", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10014",
+      "placed": { "days_ago": 12, "at": "09:12" },
+      "status": "shipped",
+      "contact": { "name": "Ариунаа Нямдорж", "phone": "99000076" },
+      "payment": "card",
+      "area": "umnugovi",
+      "address": { "khoroo": "Даланзадгад, 4-р баг", "building": "Говийн гудамж 3", "door": "2 тоот" },
+      "lines": [
+        { "sku": "TAL-W-SW-007-CAM-M", "qty": 1 },
+        { "sku": "TAL-A-SK-001-36-38", "qty": 2 }
+      ],
+      "tracking": { "courier_phone": "99000091", "eta_days_from_seed": 2, "shipped_days_ago": 9, "delayed": true },
+      "history_note": {
+        "mn": "Цасан шуурганы улмаас Даланзадгад руу явах ачаа 2 хоног хоцорч байна.",
+        "en": "Snowstorms have delayed parcels to Dalanzadgad by 2 days."
+      }
+    },
+    {
+      "number": "TAL-10015",
+      "placed": { "days_ago": 11, "at": "17:40" },
+      "status": "shipped",
+      "contact": { "name": "Бат-Эрдэнэ Түмэн", "phone": "99000077" },
+      "payment": "qpay",
+      "area": "orkhon",
+      "address": { "khoroo": "Эрдэнэт, Баян-Өндөр сум, 5-р баг", "building": "Ленин гудамж 14", "door": "27 тоот" },
+      "lines": [{ "sku": "TAL-M-SW-003-BLK-XL", "qty": 1 }],
+      "tracking": { "courier_phone": "99000092", "eta_days_from_seed": 0, "shipped_days_ago": 2 }
+    },
+    {
+      "number": "TAL-10016",
+      "placed": { "days_ago": 10, "at": "11:03" },
+      "status": "shipped",
+      "contact": { "name": "Сэлэнгэ Даваа", "phone": "99000078" },
+      "payment": "transfer",
+      "area": "darkhan-uul",
+      "address": { "khoroo": "Дархан сум, 9-р баг", "building": "Найрамдал гудамж 6", "door": "40 тоот" },
+      "lines": [
+        { "sku": "TAL-K-SW-001-BLU-4-5Y", "qty": 2 },
+        { "sku": "TAL-K-ST-001-BLU-4-5Y", "qty": 1 }
+      ],
+      "tracking": { "courier_phone": "99000093", "eta_days_from_seed": 1, "shipped_days_ago": 1 }
+    },
+    {
+      "number": "TAL-10017",
+      "placed": { "days_ago": 9, "at": "20:15" },
+      "status": "shipped",
+      "contact": { "name": "Мөнхзул Энх", "phone": "99000079" },
+      "payment": "card",
+      "area": "nalaikh",
+      "promo": "FREESHIP",
+      "address": { "khoroo": "4", "building": "Нүүрсчний гудамж 8", "door": "11 тоот" },
+      "lines": [
+        { "sku": "TAL-A-GL-002-PNK", "qty": 1 },
+        { "sku": "TAL-A-HT-001-RED", "qty": 1 }
+      ],
+      "tracking": { "courier_phone": "99000090", "eta_days_from_seed": 1, "shipped_days_ago": 1 }
+    },
+    {
+      "number": "TAL-10018",
+      "placed": { "days_ago": 8, "at": "10:26" },
+      "status": "awaiting_payment",
+      "contact": { "name": "Төгөлдөр Ганзориг", "phone": "99000080", "email": "togoldor@example.mn" },
+      "payment": "transfer",
+      "area": "khan-uul",
+      "address": { "khoroo": "11", "building": "Зайсан, Их Монгол гудамж 30", "door": "502 тоот" },
+      "lines": [{ "sku": "TAL-M-SW-004-BLU-L", "qty": 1 }],
+      "payment_deadline_hours": 24
+    },
+    {
+      "number": "TAL-10019",
+      "placed": { "days_ago": 8, "at": "15:44" },
+      "status": "paid",
+      "contact": { "name": "Хулан Одбаяр", "phone": "99000084" },
+      "payment": "card",
+      "area": "bayangol",
+      "promo": "GIFT50K",
+      "address": { "khoroo": "16", "building": "Амарсанаагийн гудамж 9", "door": "73 тоот" },
+      "lines": [{ "sku": "TAL-W-CT-004-RED-M", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10020",
+      "placed": { "days_ago": 7, "at": "08:51" },
+      "status": "packing",
+      "customer": "temuulen",
+      "payment": "qpay",
+      "area": "songinokhairkhan",
+      "lines": [
+        { "sku": "TAL-M-VS-002-L", "qty": 1 },
+        { "sku": "TAL-A-SK-003-42-44", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10021",
+      "placed": { "days_ago": 7, "at": "12:20" },
+      "status": "paid",
+      "customer": "batbold",
+      "payment": "qpay",
+      "area": "bayanzurkh",
+      "lines": [{ "sku": "TAL-G-GC-001-200K", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10022",
+      "placed": { "days_ago": 7, "at": "13:38" },
+      "status": "packing",
+      "contact": { "name": "Ану Баяр", "phone": "99000085", "email": "anu@example.mn" },
+      "payment": "card",
+      "area": "chingeltei",
+      "address": { "khoroo": "5", "building": "Хүрээ хотхон, 2-р байр", "door": "88 тоот" },
+      "lines": [{ "sku": "TAL-H-RG-002-D120", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10023",
+      "placed": { "days_ago": 7, "at": "14:12" },
+      "status": "shipped",
+      "customer": "batbold",
+      "payment": "card",
+      "area": "bayanzurkh",
+      "lines": [{ "sku": "TAL-W-SW-003-CAM-M", "qty": 1 }],
+      "tracking": { "courier_phone": "99000090", "eta_days_from_seed": 1, "shipped_days_ago": 1 },
+      "history_note": {
+        "mn": "Бэлгийн боодолтой. Захиалагчийн хүссэнээр {eta}-нд хүргэнэ; хүргэгч очихоос 30 минутын өмнө залгана.",
+        "en": "Gift-wrapped. Delivering on {eta}, as the customer asked; the courier calls 30 minutes before arriving."
+      }
+    },
+    {
+      "number": "TAL-10024",
+      "placed": { "days_ago": 5, "at": "16:58" },
+      "status": "packing",
+      "contact": { "name": "Золбоо Сүхбат", "phone": "99000086" },
+      "payment": "cod",
+      "area": "sukhbaatar",
+      "address": { "khoroo": "6", "building": "Чингисийн өргөн чөлөө 5", "door": "14 тоот" },
+      "lines": [{ "sku": "TAL-F-SL-002-CAM-41", "qty": 2 }]
+    },
+    {
+      "number": "TAL-10025",
+      "placed": { "days_ago": 4, "at": "19:07" },
+      "status": "paid",
+      "customer": "anna",
+      "payment": "card",
+      "area": "khan-uul",
+      "locale": "en",
+      "lines": [
+        { "sku": "TAL-A-SC-005-GRN", "qty": 1 },
+        { "sku": "TAL-A-HT-001-CAM", "qty": 1 }
+      ]
+    },
+    {
+      "number": "TAL-10026",
+      "placed": { "days_ago": 3, "at": "11:30" },
+      "status": "paid",
+      "contact": { "name": "Батзаяа Нямаа", "phone": "99000087" },
+      "payment": "qpay",
+      "area": "bayanzurkh",
+      "promo": "WELCOME10",
+      "address": { "khoroo": "26", "building": "Нарны зам 62", "door": "9 тоот" },
+      "lines": [{ "sku": "TAL-W-CD-003-PNK-S", "qty": 1 }]
+    },
+    {
+      "number": "TAL-10027",
+      "placed": { "hours_ago": 20 },
+      "status": "awaiting_payment",
+      "customer": "munkherdene",
+      "payment": "transfer",
+      "area": "bayangol",
+      "lines": [{ "sku": "TAL-M-CT-003-GRY-L", "qty": 1 }],
+      "payment_deadline_hours": 24
+    },
+    {
+      "number": "TAL-10028",
+      "placed": { "hours_ago": 3 },
+      "status": "awaiting_payment",
+      "contact": { "name": "Энэрэл Батбаяр", "phone": "99000088" },
+      "payment": "transfer",
+      "area": "chingeltei",
+      "address": { "khoroo": "2", "building": "Жуулчны гудамж 17", "door": "3 тоот" },
+      "lines": [{ "sku": "TAL-H-PL-002-WHT", "qty": 2 }],
+      "payment_deadline_hours": 24
+    }
+  ]
+}

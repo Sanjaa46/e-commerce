@@ -1,0 +1,103 @@
+[
+  {
+    "slug": "emegtei",
+    "name": { "mn": "Эмэгтэй", "en": "Women" },
+    "description": {
+      "mn": "Говийн ноолуураар сүлжсэн цамц, кардиган, пальто, даашинз.",
+      "en": "Sweaters, cardigans, coats and dresses knitted from Gobi cashmere."
+    },
+    "sort": 10
+  },
+  {
+    "slug": "emegtei/tsamts",
+    "parent": "emegtei",
+    "name": { "mn": "Цамц", "en": "Sweaters" },
+    "description": {
+      "mn": "Өдөр тутам өмсөх нимгэнээс өвлийн зузаан сүлжмэл хүртэл.",
+      "en": "From everyday fine knits to thick winter cables."
+    },
+    "sort": 11
+  },
+  { "slug": "emegtei/kardigan", "parent": "emegtei", "name": { "mn": "Кардиган", "en": "Cardigans" }, "sort": 12 },
+  { "slug": "emegtei/palto", "parent": "emegtei", "name": { "mn": "Пальто", "en": "Coats" }, "sort": 13 },
+  { "slug": "emegtei/daashinz", "parent": "emegtei", "name": { "mn": "Даашинз", "en": "Dresses" }, "sort": 14 },
+  {
+    "slug": "eregtei",
+    "name": { "mn": "Эрэгтэй", "en": "Men" },
+    "description": {
+      "mn": "Хатуу өвөлд зориулсан ноолууран цамц, пальто, хантааз.",
+      "en": "Cashmere sweaters, coats and vests made for a hard winter."
+    },
+    "sort": 20
+  },
+  { "slug": "eregtei/tsamts", "parent": "eregtei", "name": { "mn": "Цамц", "en": "Sweaters" }, "sort": 21 },
+  { "slug": "eregtei/palto", "parent": "eregtei", "name": { "mn": "Пальто", "en": "Coats" }, "sort": 22 },
+  { "slug": "eregtei/khantaaz", "parent": "eregtei", "name": { "mn": "Хантааз", "en": "Vests" }, "sort": 23 },
+  {
+    "slug": "khuukhed",
+    "name": { "mn": "Хүүхэд", "en": "Kids" },
+    "description": {
+      "mn": "2–9 насны хүүхдэд зориулсан зөөлөн, угаахад тэсвэртэй сүлжмэл.",
+      "en": "Soft, washable knits for children aged 2 to 9."
+    },
+    "sort": 30
+  },
+  {
+    "slug": "ger-akhui",
+    "name": { "mn": "Гэр ахуй", "en": "Home" },
+    "description": {
+      "mn": "Хөнжил, дэр, гар хийцийн эсгий хивс.",
+      "en": "Blankets, cushions and hand-made felt rugs."
+    },
+    "sort": 40
+  },
+  { "slug": "ger-akhui/khunjil", "parent": "ger-akhui", "name": { "mn": "Хөнжил", "en": "Blankets" }, "sort": 41 },
+  { "slug": "ger-akhui/der", "parent": "ger-akhui", "name": { "mn": "Дэр", "en": "Cushions" }, "sort": 42 },
+  {
+    "slug": "ger-akhui/esgii-khivs",
+    "parent": "ger-akhui",
+    "name": { "mn": "Эсгий хивс", "en": "Felt rugs" },
+    "sort": 43
+  },
+  {
+    "slug": "dagaldakh",
+    "name": { "mn": "Дагалдах", "en": "Accessories" },
+    "description": { "mn": "Ороолт, малгай, бээлий, оймс.", "en": "Scarves, hats, gloves and socks." },
+    "sort": 50
+  },
+  { "slug": "dagaldakh/oroolt", "parent": "dagaldakh", "name": { "mn": "Ороолт", "en": "Scarves" }, "sort": 51 },
+  {
+    "slug": "dagaldakh/malgai-beelii",
+    "parent": "dagaldakh",
+    "name": { "mn": "Малгай, бээлий", "en": "Hats & gloves" },
+    "sort": 52
+  },
+  { "slug": "dagaldakh/oims", "parent": "dagaldakh", "name": { "mn": "Оймс", "en": "Socks" }, "sort": 53 },
+  {
+    "slug": "esgii",
+    "name": { "mn": "Эсгий", "en": "Felt" },
+    "description": {
+      "mn": "Монгол хонины ноосоор гараар дарсан эсгий эдлэл.",
+      "en": "Felt pieces hand-pressed from Mongolian sheep wool."
+    },
+    "sort": 60
+  },
+  { "slug": "esgii/shaakhai", "parent": "esgii", "name": { "mn": "Шаахай", "en": "Slippers" }, "sort": 61 },
+  {
+    "slug": "belgiin-kart",
+    "name": { "mn": "Бэлгийн карт", "en": "Gift cards" },
+    "description": {
+      "mn": "Нэг жилийн хугацаатай, дэлгүүр болон онлайнаар ашиглана.",
+      "en": "Valid for one year, in our stores and online."
+    },
+    "sort": 70
+  },
+  { "slug": "turshilt", "name": { "mn": "Туршилт", "en": "Test" }, "sort": 90, "hidden": true },
+  {
+    "slug": "turshilt/nuuts",
+    "parent": "turshilt",
+    "name": { "mn": "Нууц", "en": "Secret" },
+    "sort": 91,
+    "hidden": true
+  }
+]

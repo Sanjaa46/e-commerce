@@ -1,0 +1,27 @@
+# Copy to ./Caddyfile and replace the domain (it must point at this server).
+# Caddy obtains and renews the HTTPS certificate on its own.
+
+shop-test.example.mn {
+	encode zstd gzip
+
+	# The app trusts X-Forwarded-Proto for Secure cookies; Caddy sets it.
+	reverse_proxy app:3000 {
+		health_uri /api/health
+		health_interval 30s
+	}
+
+	# Webhooks and tools must answer quickly; keep request bodies small.
+	request_body /api/* {
+		max_size 2MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

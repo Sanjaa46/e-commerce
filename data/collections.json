@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "uvliin-tsugluulga-2026",
+    "tag": "winter-2026",
+    "sort": 1,
+    "cover": "TAL-W-SW-009",
+    "name": { "mn": "Өвлийн цуглуулга 2026", "en": "Winter Collection 2026" },
+    "description": {
+      "mn": "Хасах гучин хэмд зориулсан зузаан сүлжмэл, пальто, ороолт. Хоёр утастай ноолуур, тэмээний ноос, бүдүүн гогцоо хээ.",
+      "en": "Heavy knits, coats and scarves made for minus thirty: two-ply cashmere, camel wool and bold cables."
+    }
+  },
+  {
+    "slug": "esgii-ger",
+    "tag": "felt-home",
+    "sort": 2,
+    "cover": "TAL-H-RG-001",
+    "name": { "mn": "Эсгий гэр", "en": "Felt at Home" },
+    "description": {
+      "mn": "Гар аргаар дарсан эсгий хивс, дэр, шаахай, ноосон хөнжил. Нүүдэлчдийн гэрийн дулааныг хотын байшинд.",
+      "en": "Hand-pressed felt rugs, cushions, slippers and wool blankets: the warmth of a nomad's ger in a city home."
+    }
+  },
+  {
+    "slug": "tsagaan-sariin-beleg",
+    "tag": "gift",
+    "sort": 3,
+    "cover": "TAL-A-SC-002",
+    "name": { "mn": "Цагаан сарын бэлэг", "en": "Tsagaan Sar Gifts" },
+    "description": {
+      "mn": "Ахмадуудад, хүүхдүүдэд, хамт олондоо. Бүх бэлгийг үнэгүй боож өгнө; бэлгийн карт имэйлээр шууд очно.",
+      "en": "For elders, children and colleagues. Every gift is wrapped for free, and gift cards arrive by e-mail straight away."
+    }
+  },
+  {
+    "slug": "noolooryn-undes",
+    "tag": "essentials",
+    "sort": 4,
+    "cover": "TAL-W-SW-001",
+    "name": { "mn": "Ноолуурын үндэс", "en": "Cashmere Essentials" },
+    "description": {
+      "mn": "Жил бүр өмсөх сонгодог загварууд: дугуй захтай цамц, кардиган, ороолт, оймс.",
+      "en": "The classics you wear every year: crew necks, cardigans, scarves and socks."
+    }
+  }
+]

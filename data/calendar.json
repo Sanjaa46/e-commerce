@@ -1,0 +1,12 @@
+{
+  "note": "Shop-wide closed days (docs/03 §11.4, docs/04 §4). Цагаан сар 2027 dates are an assumption to verify (docs/DECISIONS.md).",
+  "closed": [
+    { "date": "2026-02-18", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } },
+    { "date": "2026-02-19", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } },
+    { "date": "2026-02-20", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } },
+    { "date": "2026-12-29", "reason": { "mn": "Тооллого", "en": "Stock count" } },
+    { "date": "2027-02-07", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } },
+    { "date": "2027-02-08", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } },
+    { "date": "2027-02-09", "reason": { "mn": "Цагаан сар", "en": "Tsagaan Sar (Lunar New Year)" } }
+  ]
+}

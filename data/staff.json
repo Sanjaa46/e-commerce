@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "saraa",
+    "name": "Сараа",
+    "role": { "mn": "Стилист", "en": "Stylist" },
+    "shifts": [
+      { "days": [1, 2, 3, 4, 5], "from": "10:00", "to": "13:00" },
+      { "days": [1, 2, 3, 4, 5], "from": "14:00", "to": "19:00" },
+      { "days": [6], "from": "11:00", "to": "17:00" }
+    ],
+    "days_off": []
+  },
+  {
+    "slug": "temuulen",
+    "name": "Тэмүүлэн",
+    "role": { "mn": "Стилист", "en": "Stylist" },
+    "shifts": [
+      { "days": [1, 2, 3, 4, 5], "from": "12:00", "to": "20:00" },
+      { "days": [6], "from": "11:00", "to": "17:00" }
+    ],
+    "days_off": []
+  },
+  {
+    "slug": "oyunaa",
+    "name": "Оюунаа",
+    "role": { "mn": "Оёдлын мастер", "en": "Tailor" },
+    "shifts": [{ "days": [1, 2, 3, 4, 5], "from": "10:00", "to": "18:00" }],
+    "days_off": ["2026-12-15"]
+  },
+  {
+    "slug": "bolormaa",
+    "name": "Болормаа",
+    "role": { "mn": "Арчилгаа, хатгамлын мастер", "en": "Care & embroidery specialist" },
+    "shifts": [
+      { "days": [1, 2, 3, 4, 5], "from": "10:00", "to": "14:00" },
+      { "days": [1, 2, 3, 4, 5], "from": "15:00", "to": "19:00" },
+      { "days": [6], "from": "10:00", "to": "15:00" }
+    ],
+    "days_off": []
+  }
+]

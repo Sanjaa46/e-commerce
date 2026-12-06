@@ -1,0 +1,37 @@
+# ТАЛ on one server: the app and Caddy (automatic HTTPS). See docs/DEPLOY.md.
+#   cp .env.example .env && cp Caddyfile.example Caddyfile   # then edit both
+#   docker compose up -d --build
+services:
+  app:
+    build: .
+    image: tal-storefront:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: file:/data/tal.db
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    volumes:
+      - tal-data:/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  tal-data:
+  caddy-data:
+  caddy-config:

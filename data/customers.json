@@ -1,0 +1,161 @@
+{
+  "password": "Tal-test-2026",
+  "customers": [
+    {
+      "id": "cust_01JE7Q9N0K2M6Y",
+      "persona": "batbold",
+      "name": "Батболд Ганбаатар",
+      "email": "batbold@example.mn",
+      "phone": "99000012",
+      "marketing_consent": true,
+      "loyalty_points": 2450,
+      "locale": "mn",
+      "created_days_ago": 410,
+      "summary": {
+        "mn": "Байнгын харилцагч, 6 захиалга, 2,450 оноо, маркетингийн зөвшөөрөлтэй",
+        "en": "Loyal: 6 orders, 2,450 points, consented to marketing"
+      },
+      "addresses": [
+        {
+          "label": "Гэр",
+          "area": "bayanzurkh",
+          "khoroo": "26",
+          "building": "13-р хороолол, 42-р байр",
+          "door": "2-р орц, 58 тоот",
+          "note": "Орцны код 1958",
+          "default": true
+        },
+        {
+          "label": "Ажил",
+          "area": "sukhbaatar",
+          "khoroo": "1",
+          "building": "Энхтайваны өргөн чөлөө 17/2, оффисын байр",
+          "door": "9 давхар",
+          "default": false
+        }
+      ],
+      "wishlist": ["TAL-W-CT-002", "TAL-A-SC-003", "TAL-H-BL-001"]
+    },
+    {
+      "id": "cust_01JE7QA3T8B1XR",
+      "persona": "saraa",
+      "name": "Сараа Дорж",
+      "email": "saraa@example.mn",
+      "phone": "99000023",
+      "marketing_consent": false,
+      "loyalty_points": 0,
+      "locale": "mn",
+      "created_days_ago": 2,
+      "summary": { "mn": "Шинэ, захиалгагүй", "en": "New, no orders" },
+      "addresses": [],
+      "wishlist": []
+    },
+    {
+      "id": "cust_01JE7QAF4N5D2K",
+      "persona": "temuulen",
+      "name": "Тэмүүлэн Бат",
+      "email": null,
+      "phone": "99000034",
+      "marketing_consent": false,
+      "loyalty_points": 310,
+      "locale": "mn",
+      "created_days_ago": 150,
+      "summary": { "mn": "Зөвхөн утастай, имэйлгүй", "en": "Phone only, no e-mail" },
+      "addresses": [
+        {
+          "label": "Гэр",
+          "area": "songinokhairkhan",
+          "khoroo": "21",
+          "building": "21-р хороолол, 7-р байр",
+          "door": "34 тоот",
+          "default": true
+        }
+      ],
+      "wishlist": []
+    },
+    {
+      "id": "cust_01JE7QAR9W3H7P",
+      "persona": "anna",
+      "name": "Anna Petersen",
+      "email": "anna@example.mn",
+      "phone": "99000045",
+      "marketing_consent": true,
+      "loyalty_points": 820,
+      "locale": "en",
+      "created_days_ago": 200,
+      "summary": { "mn": "Англи хэлтэй, Улаанбаатарт амьдардаг", "en": "English speaker living in Ulaanbaatar" },
+      "addresses": [
+        {
+          "label": "Home",
+          "area": "khan-uul",
+          "khoroo": "11",
+          "building": "Ikh Mongol St 18, block B",
+          "door": "Apt 1204",
+          "default": true
+        }
+      ],
+      "wishlist": ["TAL-W-SW-009"]
+    },
+    {
+      "id": "cust_01JE7QB1C6M8ZV",
+      "persona": "munkherdene",
+      "name": "Мөнх-Эрдэнэ Сүх",
+      "email": "munkherdene@example.mn",
+      "phone": "99000056",
+      "marketing_consent": false,
+      "loyalty_points": 0,
+      "locale": "mn",
+      "created_days_ago": 30,
+      "summary": { "mn": "Төлөгдөөгүй шилжүүлгийн захиалгатай", "en": "Has an unpaid bank-transfer order" },
+      "addresses": [
+        {
+          "label": "Гэр",
+          "area": "bayangol",
+          "khoroo": "3",
+          "building": "3-4 хороолол, 18-р байр",
+          "door": "1-р орц, 12 тоот",
+          "default": true
+        }
+      ],
+      "wishlist": []
+    },
+    {
+      "id": "cust_01JE7QBB2Q4T9F",
+      "persona": "ganaa",
+      "name": "Ганаа Цэнд",
+      "email": "ganaa@example.mn",
+      "phone": "99000067",
+      "marketing_consent": false,
+      "loyalty_points": 150,
+      "locale": "mn",
+      "created_days_ago": 120,
+      "summary": { "mn": "Цуцалсан захиалга, буцаалттай", "en": "Has a cancelled order and a return" },
+      "addresses": [
+        {
+          "label": "Гэр",
+          "area": "chingeltei",
+          "khoroo": "4",
+          "building": "Дэнжийн мянга, 5-р гудамж, 12",
+          "door": null,
+          "default": true
+        }
+      ],
+      "wishlist": []
+    },
+    {
+      "id": "cust_01JE7QBM7X0R3A",
+      "persona": "admin",
+      "name": "ТАЛ Админ",
+      "email": "admin@example.mn",
+      "phone": null,
+      "marketing_consent": false,
+      "loyalty_points": 0,
+      "locale": "mn",
+      "created_days_ago": 500,
+      "is_admin": true,
+      "summary": { "mn": "Туршилтын арын албаны хэрэглэгч", "en": "Mock back-office user" },
+      "addresses": [],
+      "wishlist": []
+    }
+  ]
+}

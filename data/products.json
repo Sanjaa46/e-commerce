@@ -1,0 +1,2723 @@
+[
+  {
+    "sku": "TAL-W-SW-001",
+    "slug": "noolooran-tsamts-classic",
+    "name": {
+      "mn": "Ноолууран цамц Classic",
+      "en": "Cashmere Sweater Classic"
+    },
+    "description": {
+      "mn": "ТАЛ-ын хамгийн их өмсөгддөг загвар: дугуй захтай, шулуун хэлбэртэй, 12 гейжийн нарийн сүлжмэл. 100% монгол ноолуур нь зөөлөн бөгөөд хөнгөн тул ажилдаа ч, амралтын өдөр ч тохирно. «Classic+»-оос нимгэн, хөнгөн.",
+      "en": "ТАЛ's most-worn design: crew neck, straight cut, a fine 12-gauge knit. 100% Mongolian cashmere, soft and light enough for the office and the weekend alike. Thinner and lighter than the Classic+."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 260,
+    "price_mnt": 249000,
+    "status": "active",
+    "featured": 70,
+    "tags": ["essentials", "bestseller"],
+    "created_days_ago": 300,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "WHT", "GRY", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-002",
+    "slug": "noolooran-tsamts-classic-plus",
+    "name": {
+      "mn": "Ноолууран цамц Classic+",
+      "en": "Cashmere Sweater Classic+"
+    },
+    "description": {
+      "mn": "Classic загварын зузаан хувилбар: хоёр утастай ноолуураар 7 гейжээр сүлжиж, ханцуй, энгэрийг уян хатуу хавчаартай болгосон. Өвлийн хүйтэнд ганцаараа өмсөхөд дулаан. «Classic»-оос 90 грамм илүү жинтэй.",
+      "en": "The heavier take on the Classic: two-ply cashmere knitted at 7 gauge, with firm ribbed cuffs and hem. Warm enough to wear on its own in winter. 90 grams heavier than the Classic."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур, хоёр утастай",
+      "en": "100% Mongolian goat cashmere, two-ply"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 350,
+    "price_mnt": 289000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["essentials", "winter-2026"],
+    "created_days_ago": 280,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "GRY", "BLU"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-003",
+    "slug": "goviin-noolooran-tsamts",
+    "name": {
+      "mn": "Говийн ноолууран цамц",
+      "en": "Gobi Cashmere Sweater"
+    },
+    "description": {
+      "mn": "100% монгол ноолуур, 12 гейж, дунд зузаан. Говийн ямааны өвлийн хөөврийг хаврын самнуураар авч, будаггүй байгалийн өнгөөр нь үлдээсэн тул тэмээн өнгө нь бүр зөөлөн. Дугуй захтай, бага зэрэг уртавтар. Гараар угаана.",
+      "en": "100% Mongolian cashmere, 12 gauge, mid-weight. Combed in spring from the winter undercoat of Gobi goats; the camel shade is the fibre's own undyed colour, which keeps it extra soft. Crew neck, slightly longer cut. Hand wash."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна; ташаа хүртэл урт",
+      "en": "Straight cut, true to size; hip length"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 290,
+    "price_mnt": 389000,
+    "compare_at_price_mnt": 459000,
+    "status": "active",
+    "featured": 95,
+    "tags": ["winter-2026", "bestseller", "gift"],
+    "created_days_ago": 40,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "WHT", "GRY", "BLK"]
+    },
+    "stock": {
+      "overrides": {
+        "CAM-M": 2,
+        "CAM-L": 0
+      }
+    },
+    "images": 5,
+    "reviews": 6
+  },
+  {
+    "sku": "TAL-W-SW-004",
+    "slug": "ergedeg-zakhtai-noolooran-tsamts",
+    "name": {
+      "mn": "Эргэдэг захтай ноолууран цамц",
+      "en": "Cashmere Turtleneck"
+    },
+    "description": {
+      "mn": "Хоёр давхар эргэдэг захтай, биед наалдсан загвар. 12 гейжийн нарийн сүлжмэл тул пиджак, пальтоны дотор бүдүүрэхгүй. Хүзүүг салхинаас хамгаална.",
+      "en": "A slim fit with a double-layer turtleneck. The fine 12-gauge knit sits smoothly under a blazer or coat and keeps the wind off your neck."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Биед наалдсан; чөлөөтэй өмсөх бол нэг хэмжээ томыг авна",
+      "en": "Slim fit; size up for a relaxed fit"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 270,
+    "price_mnt": 329000,
+    "status": "active",
+    "featured": 60,
+    "tags": ["winter-2026"],
+    "created_days_ago": 12,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["WHT", "BLK", "RED"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-005",
+    "slug": "nariin-suljmel-v-zakhtai-tsamts",
+    "name": {
+      "mn": "Нарийн сүлжмэл V захтай цамц",
+      "en": "Fine-knit V-neck Sweater"
+    },
+    "description": {
+      "mn": "Хөнгөн 14 гейжийн сүлжмэл, гүехэн V захтай. Цамцны дээгүүр ч, ганцаараа ч өмсөнө. Хавар, намарт тохиромжтой.",
+      "en": "A light 14-gauge knit with a shallow V-neck. Wear it over a shirt or on its own; made for spring and autumn."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "14",
+    "weight_g": 210,
+    "price_mnt": 219000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["essentials"],
+    "created_days_ago": 210,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "GRY", "PNK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-006",
+    "slug": "zadgai-noolooran-tsamts",
+    "name": {
+      "mn": "Задгай хэлбэрийн ноолууран цамц",
+      "en": "Relaxed Cashmere Sweater"
+    },
+    "description": {
+      "mn": "Мөрөө унжуулсан, өргөн ханцуйтай задгай загвар. 9 гейжийн дунд зузаан сүлжмэл нь ганцаараа ч дулаан. Хэмжээгээрээ авбал чөлөөтэй, нэг хэмжээ жижгийг авбал энгийн суудаг.",
+      "en": "A relaxed shape with dropped shoulders and wide sleeves. The mid-weight 9-gauge knit is warm on its own. Take your usual size for a loose fit, or one size down for a regular fit."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Чөлөөтэй загвар; энгийн суулгах бол нэг хэмжээ жижгийг авна",
+      "en": "Relaxed fit; size down for a regular fit"
+    },
+    "care": "cashmere-knit",
+    "gauge": "9",
+    "weight_g": 330,
+    "price_mnt": 359000,
+    "compare_at_price_mnt": 429000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["winter-2026"],
+    "created_days_ago": 150,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "GRN", "BLU"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-007",
+    "slug": "temeenii-noosn-tsamts",
+    "name": {
+      "mn": "Тэмээний ноосон цамц",
+      "en": "Camel Wool Sweater"
+    },
+    "description": {
+      "mn": "Хоёр бөхт тэмээний ноосыг ноолууртай хольж сүлжсэн тул ноолуураас бат бөх, хонины ноосноос зөөлөн. Тэмээн өнгө нь будаггүй, байгалийн.",
+      "en": "Bactrian camel wool blended with cashmere: harder-wearing than cashmere, softer than sheep wool. The camel colour is natural and undyed."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "70% тэмээний ноос, 30% ноолуур",
+      "en": "70% camel wool, 30% cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговийн хоёр бөхт тэмээний ноос; Улаанбаатарт сүлжсэн",
+      "en": "Bactrian camel wool from Ömnögovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "blend-knit",
+    "gauge": "9",
+    "weight_g": 340,
+    "price_mnt": 269000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["winter-2026"],
+    "created_days_ago": 190,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "WHT", "GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-008",
+    "slug": "bogino-khantsuitai-noolooran-tsamts",
+    "name": {
+      "mn": "Богино ханцуйтай ноолууран цамц",
+      "en": "Short-sleeve Cashmere Top"
+    },
+    "description": {
+      "mn": "Богино ханцуйтай, дугуй захтай хөнгөн цамц. 16 гейжийн нимгэн ноолуур нь зуны орой ч, кардиганы дотор ч тохирно.",
+      "en": "A light crew-neck top with short sleeves. The thin 16-gauge cashmere works on summer evenings or under a cardigan."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "16",
+    "weight_g": 150,
+    "price_mnt": 189000,
+    "status": "active",
+    "featured": 35,
+    "tags": [],
+    "created_days_ago": 20,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["WHT", "PNK", "YLW", "TRQ"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-SW-009",
+    "slug": "suljmel-kheetei-tsamts-uvul",
+    "name": {
+      "mn": "Сүлжмэл хээтэй цамц «Өвөл»",
+      "en": "Cable-knit Sweater «Övöl»"
+    },
+    "description": {
+      "mn": "Гараар сүлжсэн мэт бүдүүн гогцоо хээтэй, 5 гейжийн зузаан цамц. Хоёр утастай ноолуур нь хүйтэнд ч дулаан, гэвч хүнд биш. Энэ улирлын манай гол загвар.",
+      "en": "A thick 5-gauge sweater with bold cable patterns that look hand-knitted. Two-ply cashmere keeps it warm in the cold without weighing you down. The signature piece of the season."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур, хоёр утастай",
+      "en": "100% Mongolian goat cashmere, two-ply"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Бага зэрэг чөлөөтэй; хэмжээгээрээ авна",
+      "en": "Slightly relaxed; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "5",
+    "weight_g": 480,
+    "price_mnt": 459000,
+    "status": "active",
+    "featured": 90,
+    "tags": ["winter-2026", "gift"],
+    "created_days_ago": 6,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["WHT", "GRY", "CAM", "RED", "BLU"]
+    },
+    "images": 5
+  },
+  {
+    "sku": "TAL-W-SW-010",
+    "slug": "khos-suljmel-tsamts",
+    "name": {
+      "mn": "Хос сүлжмэл цамц",
+      "en": "Double-knit Sweater"
+    },
+    "description": {
+      "mn": "Хоёр талтай сүлжмэл: гадна тал нь гөлгөр, дотор тал нь илүү хөвсгөр. Хатуу хэлбэрээ хадгалдаг тул ажлын хувцсанд тохирно.",
+      "en": "A double knit: smooth outside, softer and fluffier inside. It holds its shape, which suits work wear."
+    },
+    "category": "emegtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 360,
+    "price_mnt": 399000,
+    "status": "hidden",
+    "featured": 20,
+    "tags": [],
+    "created_days_ago": 330,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["BLK", "GRY", "BLU"]
+    },
+    "images": 3
+  },
+  {
+    "sku": "TAL-W-CD-001",
+    "slug": "noolooran-kardigan-khangai",
+    "name": {
+      "mn": "Ноолууран кардиган «Хангай»",
+      "en": "Cashmere Cardigan «Khangai»"
+    },
+    "description": {
+      "mn": "Таван товчтой, V захтай сонгодог кардиган. 12 гейжийн ноолуур, эвэр товчтой. Хангайн нурууны бэлчээрийн ямааны ноолуураар сүлжсэн.",
+      "en": "A classic five-button V-neck cardigan in 12-gauge cashmere with horn buttons, knitted from the cashmere of goats grazing the Khangai mountains."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур, эвэр товч",
+      "en": "100% Mongolian goat cashmere, horn buttons"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 300,
+    "price_mnt": 279000,
+    "compare_at_price_mnt": 349000,
+    "status": "active",
+    "featured": 80,
+    "tags": ["essentials", "bestseller"],
+    "created_days_ago": 240,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["GRY", "BLU"]
+    },
+    "stock": {
+      "overrides": {
+        "BLU-XS": 0
+      }
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CD-002",
+    "slug": "urt-kardigan-terelj",
+    "name": {
+      "mn": "Урт кардиган «Тэрэлж»",
+      "en": "Long Cardigan «Terelj»"
+    },
+    "description": {
+      "mn": "Өвдөг хүртэл урт, товчгүй, бүстэй кардиган. Хоёр том халаастай. Хаврын өдөр пальтогүйгээр гадуур өмсөхөд дулаан.",
+      "en": "A knee-length cardigan with no buttons, a tie belt and two large pockets. Warm enough to wear outside on a spring day without a coat."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Чөлөөтэй загвар; хэмжээгээрээ авна",
+      "en": "Relaxed fit; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 520,
+    "price_mnt": 429000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["winter-2026"],
+    "created_days_ago": 120,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CD-003",
+    "slug": "tovchtoi-bogino-kardigan",
+    "name": {
+      "mn": "Товчтой богино кардиган",
+      "en": "Cropped Button Cardigan"
+    },
+    "description": {
+      "mn": "Бэлхүүс хүртэл богино, дугуй захтай, сувдан товчтой кардиган. Даашинз, өндөр бэлхүүстэй өмдтэй сайхан зохицно.",
+      "en": "A waist-length crew-neck cardigan with pearl buttons. Pairs well with dresses and high-waisted trousers."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур, сувдан товч",
+      "en": "100% Mongolian goat cashmere, mother-of-pearl buttons"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Богино, биед таарсан; хэмжээгээрээ авна",
+      "en": "Cropped and fitted; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 220,
+    "price_mnt": 229000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["gift"],
+    "created_days_ago": 15,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["WHT", "PNK", "YLW"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CD-004",
+    "slug": "bustei-kardigan",
+    "name": {
+      "mn": "Бүстэй кардиган",
+      "en": "Belted Cardigan"
+    },
+    "description": {
+      "mn": "Ташаа хүртэл урт, өргөн энгэртэй, салдаг бүстэй. Задгай өмсвөл кардиган, бүсэлбэл богино пальто шиг харагдана.",
+      "en": "Hip length with wide lapels and a detachable belt. Worn open it is a cardigan; belted, it reads like a short coat."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 450,
+    "price_mnt": 389000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["winter-2026"],
+    "created_days_ago": 170,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["CAM", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CD-005",
+    "slug": "khalaastai-kardigan",
+    "name": {
+      "mn": "Халаастай кардиган",
+      "en": "Pocket Cardigan"
+    },
+    "description": {
+      "mn": "Хоёр наалт халаастай, V захтай өдөр тутмын кардиган. Ноолуур, торгоны холимог нь зөөлөн, бага зэрэг гялалзсан.",
+      "en": "An everyday V-neck cardigan with two patch pockets. The cashmere and silk blend has a soft sheen."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "85% ноолуур, 15% торго",
+      "en": "85% cashmere, 15% silk"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 280,
+    "price_mnt": 259000,
+    "status": "active",
+    "featured": 35,
+    "tags": ["essentials"],
+    "created_days_ago": 260,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["GRN", "GRY", "WHT"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CD-006",
+    "slug": "suljmel-kheetei-kardigan",
+    "name": {
+      "mn": "Сүлжмэл хээтэй кардиган",
+      "en": "Cable Cardigan"
+    },
+    "description": {
+      "mn": "Урд талдаа гогцоо хээтэй, дугуй захтай кардиган. Өвлийн цамцны дулааныг кардиганы хялбар байдалтай хослуулсан.",
+      "en": "A crew-neck cardigan with cable panels down the front: winter-sweater warmth with cardigan ease."
+    },
+    "category": "emegtei/kardigan",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 410,
+    "price_mnt": 319000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["winter-2026"],
+    "created_days_ago": 95,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L", "XL"],
+      "colors": ["WHT", "BLU"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CT-001",
+    "slug": "temeen-palto-nuudel",
+    "name": {
+      "mn": "Тэмээн пальто «Нүүдэл»",
+      "en": "Camel Coat «Nüüdel»"
+    },
+    "description": {
+      "mn": "Өвдөгнөөс доош урт, хоёр эгнээ товчтой, өргөн захтай пальто. Хонины ноос, ноолуурын холимог даавуу нь салхи нэвтрүүлэхгүй. Энэ улиралд бүх хэмжээ дууссан.",
+      "en": "A below-the-knee double-breasted coat with a wide collar. The wool and cashmere cloth keeps the wind out. Every size has sold out this season."
+    },
+    "category": "emegtei/palto",
+    "material": {
+      "mn": "90% хонины ноос, 10% ноолуур; вискоз доторлогоо",
+      "en": "90% sheep wool, 10% cashmere; viscose lining"
+    },
+    "origin": {
+      "mn": "Монгол ноос, ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool and cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Зузаан цамцан дээгүүр өмсөхөөр зай үлдээсэн; хэмжээгээрээ авна",
+      "en": "Cut with room for a thick sweater underneath; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1650,
+    "price_mnt": 1290000,
+    "status": "active",
+    "featured": 60,
+    "tags": ["winter-2026"],
+    "created_days_ago": 75,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["S", "M", "L"],
+      "colors": ["CAM", "GRY"]
+    },
+    "stock": {
+      "all": 0
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CT-002",
+    "slug": "noolooran-urt-palto",
+    "name": {
+      "mn": "Ноолууран урт пальто",
+      "en": "Long Cashmere Coat"
+    },
+    "description": {
+      "mn": "Бүрэн ноолууран даавуугаар оёсон, торгон доторлогоотой урт пальто. Нэг эгнээ далд товчтой, захыг нь босгож болно. Манай хамгийн дулаан, хамгийн хөнгөн пальто.",
+      "en": "A long coat in pure cashmere cloth with a silk lining, a concealed single-breasted front and a collar that turns up. Our warmest and lightest coat."
+    },
+    "category": "emegtei/palto",
+    "material": {
+      "mn": "100% ноолууран даавуу; торгон доторлогоо",
+      "en": "100% cashmere cloth; silk lining"
+    },
+    "origin": {
+      "mn": "Монгол ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Зузаан цамцан дээгүүр өмсөхөөр зай үлдээсэн; хэмжээгээрээ авна",
+      "en": "Cut with room for a thick sweater underneath; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1200,
+    "price_mnt": 1890000,
+    "status": "active",
+    "featured": 85,
+    "tags": ["winter-2026"],
+    "created_days_ago": 60,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["S", "M", "L"],
+      "colors": ["CAM", "BLK"]
+    },
+    "stock": {
+      "overrides": {
+        "CAM-M": 1
+      }
+    },
+    "images": 5
+  },
+  {
+    "sku": "TAL-W-CT-003",
+    "slug": "bustei-oroomog-palto",
+    "name": {
+      "mn": "Бүстэй ороомог пальто",
+      "en": "Wrap Coat"
+    },
+    "description": {
+      "mn": "Товчгүй, бүсээр ороож өмсдөг пальто. Мөрөө унжуулсан, чөлөөтэй хэлбэртэй тул зузаан цамцан дээгүүр өмсөхөд эвтэйхэн.",
+      "en": "A buttonless coat that wraps and ties at the waist. Dropped shoulders and a relaxed shape leave room for a thick sweater underneath."
+    },
+    "category": "emegtei/palto",
+    "material": {
+      "mn": "80% хонины ноос, 20% ноолуур",
+      "en": "80% sheep wool, 20% cashmere"
+    },
+    "origin": {
+      "mn": "Монгол ноос, ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool and cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Чөлөөтэй загвар; хэмжээгээрээ авна",
+      "en": "Relaxed fit; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1500,
+    "price_mnt": 1190000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["winter-2026"],
+    "created_days_ago": 110,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["S", "M", "L"],
+      "colors": ["GRY", "BLU"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-CT-004",
+    "slug": "bogino-noosn-palto",
+    "name": {
+      "mn": "Богино ноосон пальто",
+      "en": "Short Wool Coat"
+    },
+    "description": {
+      "mn": "Ташаа хүртэл урт, босоо захтай богино пальто. Машинаар явдаг, хотын хэмнэлтэй өдөрт зориулав.",
+      "en": "A hip-length coat with a stand collar, made for city days spent in and out of the car."
+    },
+    "category": "emegtei/palto",
+    "material": {
+      "mn": "100% хонины ноос; вискоз доторлогоо",
+      "en": "100% sheep wool; viscose lining"
+    },
+    "origin": {
+      "mn": "Монгол ноосоор нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1100,
+    "price_mnt": 890000,
+    "compare_at_price_mnt": 1090000,
+    "status": "active",
+    "featured": 45,
+    "tags": [],
+    "created_days_ago": 200,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["S", "M", "L"],
+      "colors": ["CAM", "RED"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-DR-001",
+    "slug": "suljmel-daashinz",
+    "name": {
+      "mn": "Сүлжмэл даашинз",
+      "en": "Knit Dress"
+    },
+    "description": {
+      "mn": "Шилбэ хүртэл урт, урт ханцуйтай сүлжмэл даашинз. Бүсээр бэлхүүсийг тодотгож болно. Ноолуур, мериносын холимог тул угаахад хэлбэрээ алддаггүй.",
+      "en": "A calf-length knit dress with long sleeves; add a belt to define the waist. The cashmere and merino blend keeps its shape after washing."
+    },
+    "category": "emegtei/daashinz",
+    "material": {
+      "mn": "70% ноолуур, 30% мерино ноос",
+      "en": "70% cashmere, 30% merino wool"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Биед таарсан; хэмжээгээрээ авна",
+      "en": "Fitted; true to size"
+    },
+    "care": "blend-knit",
+    "gauge": "12",
+    "weight_g": 480,
+    "price_mnt": 389000,
+    "compare_at_price_mnt": 449000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["winter-2026"],
+    "created_days_ago": 130,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["CAM", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-DR-002",
+    "slug": "urt-khantsuitai-noolooran-daashinz",
+    "name": {
+      "mn": "Урт ханцуйтай ноолууран даашинз",
+      "en": "Long-sleeve Cashmere Dress"
+    },
+    "description": {
+      "mn": "Цэвэр ноолууран, шулуун хэлбэрийн даашинз. Хажуу тал нь өвдөг хүртэл ангархайтай тул алхахад эвтэйхэн.",
+      "en": "A straight dress in pure cashmere with side slits to the knee for an easy stride."
+    },
+    "category": "emegtei/daashinz",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 520,
+    "price_mnt": 549000,
+    "status": "active",
+    "featured": 40,
+    "tags": [],
+    "created_days_ago": 160,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-DR-003",
+    "slug": "ergedeg-zakhtai-daashinz",
+    "name": {
+      "mn": "Эргэдэг захтай даашинз",
+      "en": "Turtleneck Dress"
+    },
+    "description": {
+      "mn": "Эргэдэг захтай, өвдөг хүртэл урт даашинз. Өвлийн гутал, пальтотой хослоход тохиромжтой.",
+      "en": "A knee-length turtleneck dress that pairs naturally with winter boots and a coat."
+    },
+    "category": "emegtei/daashinz",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Биед наалдсан; чөлөөтэй өмсөх бол нэг хэмжээ томыг авна",
+      "en": "Slim fit; size up for a relaxed fit"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 450,
+    "price_mnt": 429000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["winter-2026"],
+    "created_days_ago": 9,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["BLK", "GRN"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-W-DR-004",
+    "slug": "khungun-suljmel-daashinz",
+    "name": {
+      "mn": "Хөнгөн сүлжмэл даашинз",
+      "en": "Light Knit Dress"
+    },
+    "description": {
+      "mn": "Богино ханцуйтай, хөнгөн сүлжмэл даашинз. Дараагийн хаврын цуглуулгад зориулан бэлтгэж байна.",
+      "en": "A light short-sleeve knit dress, being prepared for next spring's collection."
+    },
+    "category": "emegtei/daashinz",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "16",
+    "weight_g": 300,
+    "price_mnt": 329000,
+    "status": "draft",
+    "featured": 10,
+    "tags": [],
+    "created_days_ago": 3,
+    "size_guide": "women",
+    "options": {
+      "sizes": ["XS", "S", "M", "L"],
+      "colors": ["PNK", "WHT"]
+    },
+    "images": 3
+  },
+  {
+    "sku": "TAL-M-SW-001",
+    "slug": "eregtei-noolooran-tsamts-classic",
+    "name": {
+      "mn": "Эрэгтэй ноолууран цамц Classic",
+      "en": "Men's Cashmere Sweater Classic"
+    },
+    "description": {
+      "mn": "Дугуй захтай, шулуун хэлбэрийн эрэгтэй цамц. 12 гейжийн ноолуур нь цамц, пиджактай ч, ганцаараа ч цэвэрхэн харагдана.",
+      "en": "A straight-cut men's crew neck. The 12-gauge cashmere looks clean with a shirt and blazer or on its own."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 320,
+    "price_mnt": 299000,
+    "status": "active",
+    "featured": 75,
+    "tags": ["essentials", "bestseller", "gift"],
+    "created_days_ago": 320,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["GRY", "BLU", "BLK"]
+    },
+    "stock": {
+      "overrides": {
+        "BLK-XXL": 0
+      }
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-SW-002",
+    "slug": "v-zakhtai-eregtei-tsamts",
+    "name": {
+      "mn": "V захтай эрэгтэй цамц",
+      "en": "Men's V-neck Sweater"
+    },
+    "description": {
+      "mn": "V захтай, нимгэн эрэгтэй цамц. Цамц, зангиатай өмсөхөд тохиромжтой.",
+      "en": "A fine men's V-neck, cut to wear over a shirt and tie."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "14",
+    "weight_g": 260,
+    "price_mnt": 259000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["essentials"],
+    "created_days_ago": 270,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["CAM", "GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-SW-003",
+    "slug": "ergedeg-zakhtai-eregtei-tsamts",
+    "name": {
+      "mn": "Эргэдэг захтай эрэгтэй цамц",
+      "en": "Men's Turtleneck"
+    },
+    "description": {
+      "mn": "Эргэдэг захтай, дунд зузаан эрэгтэй цамц. Хүйтэн өдөр ороолтгүйгээр хүзүүг дулаан байлгана.",
+      "en": "A mid-weight men's turtleneck that keeps your neck warm on cold days, no scarf needed."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "9",
+    "weight_g": 380,
+    "price_mnt": 349000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["winter-2026"],
+    "created_days_ago": 140,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["BLK", "WHT"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-SW-004",
+    "slug": "tsakhilgaantai-eregtei-tsamts",
+    "name": {
+      "mn": "Цахилгаантай эрэгтэй цамц",
+      "en": "Men's Quarter-zip Sweater"
+    },
+    "description": {
+      "mn": "Захандаа богино цахилгаантай, босоо захтай цамц. Цахилгааныг нээж, хаах замаар дулааныг тохируулна.",
+      "en": "A stand-collar sweater with a short zip at the neck: open it or close it to set the warmth."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур; метал цахилгаан",
+      "en": "100% Mongolian goat cashmere; metal zip"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "9",
+    "weight_g": 400,
+    "price_mnt": 389000,
+    "status": "active",
+    "featured": 60,
+    "tags": ["winter-2026"],
+    "created_days_ago": 18,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["BLU", "GRN"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-SW-005",
+    "slug": "buduun-suljmel-tsamts-khuvsgul",
+    "name": {
+      "mn": "Бүдүүн сүлжмэл цамц «Хөвсгөл»",
+      "en": "Chunky Knit Sweater «Khövsgöl»"
+    },
+    "description": {
+      "mn": "3 гейжийн маш бүдүүн сүлжмэл, загасчны цамцны хээтэй. Хөвсгөлийн өвлийн хүйтэнд гадуур хувцасгүй өмсөхөөр бүтээв.",
+      "en": "A very chunky 3-gauge knit with a fisherman pattern, built to wear without a jacket in a Khövsgöl winter."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур, гурван утастай",
+      "en": "100% Mongolian goat cashmere, three-ply"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Чөлөөтэй загвар; энгийн суулгах бол нэг хэмжээ жижгийг авна",
+      "en": "Relaxed fit; size down for a regular fit"
+    },
+    "care": "cashmere-knit",
+    "gauge": "3",
+    "weight_g": 720,
+    "price_mnt": 499000,
+    "status": "active",
+    "featured": 70,
+    "tags": ["winter-2026", "gift"],
+    "created_days_ago": 100,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["WHT", "GRY"]
+    },
+    "stock": {
+      "overrides": {
+        "WHT-L": 3
+      }
+    },
+    "images": 5
+  },
+  {
+    "sku": "TAL-M-SW-006",
+    "slug": "temeenii-noosn-eregtei-tsamts",
+    "name": {
+      "mn": "Тэмээний ноосон эрэгтэй цамц",
+      "en": "Men's Camel Wool Sweater"
+    },
+    "description": {
+      "mn": "Тэмээний ноос, ноолуурын холимог эрэгтэй цамц. Бат бөх тул ажил, аялалд өдөр бүр өмсөхөд тохиромжтой.",
+      "en": "A camel wool and cashmere blend built for daily wear, at work and on the road."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "70% тэмээний ноос, 30% ноолуур",
+      "en": "70% camel wool, 30% cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговийн хоёр бөхт тэмээний ноос; Улаанбаатарт сүлжсэн",
+      "en": "Bactrian camel wool from Ömnögovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "blend-knit",
+    "gauge": "9",
+    "weight_g": 360,
+    "price_mnt": 219000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["essentials"],
+    "created_days_ago": 230,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["CAM", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-SW-007",
+    "slug": "polo-zakhtai-suljmel-tsamts",
+    "name": {
+      "mn": "Поло захтай сүлжмэл цамц",
+      "en": "Knitted Polo"
+    },
+    "description": {
+      "mn": "Гурван товчтой поло захтай, богино ханцуйтай сүлжмэл цамц.",
+      "en": "A short-sleeve knitted polo with a three-button placket."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "14",
+    "weight_g": 240,
+    "price_mnt": 279000,
+    "status": "hidden",
+    "featured": 15,
+    "tags": [],
+    "created_days_ago": 360,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["BLU", "WHT"]
+    },
+    "images": 3
+  },
+  {
+    "sku": "TAL-M-SW-008",
+    "slug": "kheetei-eregtei-tsamts-altai",
+    "name": {
+      "mn": "Хээтэй эрэгтэй цамц «Алтай»",
+      "en": "Patterned Sweater «Altai»"
+    },
+    "description": {
+      "mn": "Цээжиндээ Алтайн уулсын хээтэй, жаккард сүлжмэл цамц. Хээ нь хоёр өнгийн ноолуураар сүлжигдсэн тул угаахад гандахгүй.",
+      "en": "A jacquard sweater with an Altai mountain pattern across the chest. The pattern is knitted in two colours of cashmere, so it never fades in the wash."
+    },
+    "category": "eregtei/tsamts",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 450,
+    "price_mnt": 429000,
+    "compare_at_price_mnt": 499000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["gift"],
+    "created_days_ago": 115,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": ["RED", "BLU"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-CT-001",
+    "slug": "eregtei-noolooran-palto",
+    "name": {
+      "mn": "Эрэгтэй ноолууран пальто",
+      "en": "Men's Cashmere Coat"
+    },
+    "description": {
+      "mn": "Өвдөг хүртэл урт, нэг эгнээ товчтой сонгодог пальто. Цэвэр ноолууран даавуу, хөвөн доторлогоотой.",
+      "en": "A classic knee-length single-breasted coat in pure cashmere cloth with a cotton lining."
+    },
+    "category": "eregtei/palto",
+    "material": {
+      "mn": "100% ноолууран даавуу; хөвөн доторлогоо",
+      "en": "100% cashmere cloth; cotton lining"
+    },
+    "origin": {
+      "mn": "Монгол ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Зузаан цамцан дээгүүр өмсөхөөр зай үлдээсэн; хэмжээгээрээ авна",
+      "en": "Cut with room for a thick sweater underneath; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1500,
+    "price_mnt": 1690000,
+    "status": "active",
+    "featured": 65,
+    "tags": ["winter-2026"],
+    "created_days_ago": 90,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["M", "L", "XL", "XXL"],
+      "colors": ["BLK", "GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-CT-002",
+    "slug": "davkhar-engertei-palto",
+    "name": {
+      "mn": "Давхар энгэртэй пальто",
+      "en": "Double-breasted Coat"
+    },
+    "description": {
+      "mn": "Зургаан товчтой, давхар энгэртэй, өргөн захтай пальто. Тэмээн өнгө нь саарал, хар костюмтай хоёуланд нь зохицно.",
+      "en": "A six-button double-breasted coat with wide lapels. The camel shade works over grey and black suits alike."
+    },
+    "category": "eregtei/palto",
+    "material": {
+      "mn": "80% хонины ноос, 20% ноолуур; вискоз доторлогоо",
+      "en": "80% sheep wool, 20% cashmere; viscose lining"
+    },
+    "origin": {
+      "mn": "Монгол ноос, ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool and cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1800,
+    "price_mnt": 1290000,
+    "status": "active",
+    "featured": 45,
+    "tags": [],
+    "created_days_ago": 180,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["M", "L", "XL", "XXL"],
+      "colors": ["CAM"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-CT-003",
+    "slug": "eregtei-bogino-noosn-palto",
+    "name": {
+      "mn": "Эрэгтэй богино ноосон пальто",
+      "en": "Men's Short Wool Coat"
+    },
+    "description": {
+      "mn": "Ташаа хүртэл урт, босоо захтай пальто. Хөнгөн, хөдөлгөөнд саадгүй.",
+      "en": "A hip-length coat with a stand collar, light and easy to move in."
+    },
+    "category": "eregtei/palto",
+    "material": {
+      "mn": "100% хонины ноос; вискоз доторлогоо",
+      "en": "100% sheep wool; viscose lining"
+    },
+    "origin": {
+      "mn": "Монгол ноосоор нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "wool-coat",
+    "weight_g": 1300,
+    "price_mnt": 990000,
+    "compare_at_price_mnt": 1190000,
+    "status": "active",
+    "featured": 40,
+    "tags": [],
+    "created_days_ago": 220,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["M", "L", "XL", "XXL"],
+      "colors": ["GRY"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-VS-001",
+    "slug": "noolooran-khantaaz",
+    "name": {
+      "mn": "Ноолууран хантааз",
+      "en": "Cashmere Vest"
+    },
+    "description": {
+      "mn": "V захтай, ханцуйгүй, саарал өнгийн ноолууран хантааз. Цамц, пиджакийн хооронд нэмэлт дулаан өгнө.",
+      "en": "A sleeveless V-neck vest in grey cashmere that adds warmth between shirt and jacket."
+    },
+    "category": "eregtei/khantaaz",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "12",
+    "weight_g": 180,
+    "price_mnt": 199000,
+    "status": "active",
+    "featured": 35,
+    "tags": ["essentials"],
+    "created_days_ago": 250,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-VS-002",
+    "slug": "v-zakhtai-khantaaz",
+    "name": {
+      "mn": "V захтай хантааз",
+      "en": "V-neck Vest"
+    },
+    "description": {
+      "mn": "Нимгэн, хар цэнхэр өнгийн V захтай хантааз. Тэмээний ноос, ноолуурын холимог.",
+      "en": "A thin navy V-neck vest in a camel wool and cashmere blend."
+    },
+    "category": "eregtei/khantaaz",
+    "material": {
+      "mn": "70% тэмээний ноос, 30% ноолуур",
+      "en": "70% camel wool, 30% cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговийн хоёр бөхт тэмээний ноос; Улаанбаатарт сүлжсэн",
+      "en": "Bactrian camel wool from Ömnögovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Биед таарсан; хэмжээгээрээ авна",
+      "en": "Fitted; true to size"
+    },
+    "care": "blend-knit",
+    "gauge": "12",
+    "weight_g": 170,
+    "price_mnt": 169000,
+    "status": "active",
+    "featured": 30,
+    "tags": [],
+    "created_days_ago": 290,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-M-VS-003",
+    "slug": "tovchtoi-suljmel-khantaaz",
+    "name": {
+      "mn": "Товчтой сүлжмэл хантааз",
+      "en": "Button Knit Vest"
+    },
+    "description": {
+      "mn": "Таван товчтой, тэмээн өнгийн сүлжмэл хантааз. Хоёр жижиг халаастай.",
+      "en": "A five-button knitted vest in camel with two small pockets."
+    },
+    "category": "eregtei/khantaaz",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур; модон товч",
+      "en": "100% Mongolian goat cashmere; wooden buttons"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Шулуун загвар, хэмжээгээрээ авна",
+      "en": "Straight cut; true to size"
+    },
+    "care": "cashmere-knit",
+    "gauge": "7",
+    "weight_g": 260,
+    "price_mnt": 259000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["winter-2026"],
+    "created_days_ago": 25,
+    "size_guide": "men",
+    "options": {
+      "sizes": ["S", "M", "L", "XL", "XXL"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-SW-001",
+    "slug": "khuukhdiin-noolooran-tsamts",
+    "name": {
+      "mn": "Хүүхдийн ноолууран цамц",
+      "en": "Kids' Cashmere Sweater"
+    },
+    "description": {
+      "mn": "Хүүхдийн арьсанд зөөлөн, загатнуулдаггүй цэвэр ноолууран цамц. Мөрөндөө товчтой тул толгойгоор амархан өмсөнө. 30°C-т машинд угааж болно.",
+      "en": "A pure cashmere sweater that is soft on children's skin and never itchy. Shoulder buttons make it easy to pull over the head. Machine washable at 30°C."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Өсөлтөд зориулж бага зэрэг том; насаараа авна",
+      "en": "Cut with a little room to grow; choose by age"
+    },
+    "care": "kids-knit",
+    "gauge": "12",
+    "weight_g": 140,
+    "price_mnt": 129000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["gift"],
+    "created_days_ago": 160,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["YLW", "BLU", "PNK"]
+    },
+    "stock": {
+      "overrides": {
+        "YLW-8-9Y": 0
+      }
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-SW-002",
+    "slug": "khuukhdiin-kheetei-tsamts-temee",
+    "name": {
+      "mn": "Хүүхдийн хээтэй цамц «Тэмээ»",
+      "en": "Kids' Sweater «Temee»"
+    },
+    "description": {
+      "mn": "Цээжиндээ хоёр бөхт тэмээний хээтэй хүүхдийн цамц. Хүүхдүүдийн хамгийн дуртай загвар.",
+      "en": "A children's sweater with a Bactrian camel knitted across the chest — our young customers' favourite."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Өсөлтөд зориулж бага зэрэг том; насаараа авна",
+      "en": "Cut with a little room to grow; choose by age"
+    },
+    "care": "kids-knit",
+    "gauge": "9",
+    "weight_g": 170,
+    "price_mnt": 149000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["gift", "winter-2026"],
+    "created_days_ago": 10,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["CAM", "WHT"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-CD-001",
+    "slug": "khuukhdiin-kardigan",
+    "name": {
+      "mn": "Хүүхдийн кардиган",
+      "en": "Kids' Cardigan"
+    },
+    "description": {
+      "mn": "Модон товчтой, халаастай хүүхдийн кардиган. Цэцэрлэг, сургуульд өдөр бүр өмсөхөд тохиромжтой.",
+      "en": "A children's cardigan with wooden buttons and pockets, made for every day at kindergarten and school."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур; модон товч",
+      "en": "100% Mongolian goat cashmere; wooden buttons"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Өсөлтөд зориулж бага зэрэг том; насаараа авна",
+      "en": "Cut with a little room to grow; choose by age"
+    },
+    "care": "kids-knit",
+    "gauge": "9",
+    "weight_g": 160,
+    "price_mnt": 139000,
+    "status": "active",
+    "featured": 35,
+    "tags": [],
+    "created_days_ago": 200,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["RED", "GRN"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-ST-001",
+    "slug": "khuukhdiin-malgai-oroolt",
+    "name": {
+      "mn": "Хүүхдийн малгай, ороолтын иж бүрдэл",
+      "en": "Kids' Hat & Scarf Set"
+    },
+    "description": {
+      "mn": "Нэг өнгийн малгай, ороолтын иж бүрдэл. Малгай нь чихийг бүрэн дардаг. Бэлэгт зориулсан хайрцагтай.",
+      "en": "A matching hat and scarf set; the hat covers the ears fully. Comes in a gift box."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Насаараа авна",
+      "en": "Choose by age"
+    },
+    "care": "kids-knit",
+    "weight_g": 120,
+    "price_mnt": 89000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["gift"],
+    "created_days_ago": 140,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["PNK", "BLU", "YLW"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-CT-001",
+    "slug": "khuukhdiin-noosn-palto",
+    "name": {
+      "mn": "Хүүхдийн ноосон пальто",
+      "en": "Kids' Wool Coat"
+    },
+    "description": {
+      "mn": "Малгайтай, модон товчтой хүүхдийн пальто. Ханцуйны үзүүрийг задалж уртасгах боломжтой тул хоёр өвөл өмсөнө.",
+      "en": "A hooded children's coat with toggle buttons. The cuffs let down as they grow, so it lasts two winters."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "90% хонины ноос, 10% ноолуур; хөвөн доторлогоо",
+      "en": "90% sheep wool, 10% cashmere; cotton lining"
+    },
+    "origin": {
+      "mn": "Монгол ноос, ноолуураар нэхсэн даавуу; Улаанбаатарт оёсон",
+      "en": "Cloth woven from Mongolian wool and cashmere; tailored in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Өсөлтөд зориулж бага зэрэг том; насаараа авна",
+      "en": "Cut with a little room to grow; choose by age"
+    },
+    "care": "wool-coat",
+    "weight_g": 650,
+    "price_mnt": 189000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["winter-2026"],
+    "created_days_ago": 70,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["CAM", "RED"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-K-DR-001",
+    "slug": "okhinii-suljmel-daashinz",
+    "name": {
+      "mn": "Охины сүлжмэл даашинз",
+      "en": "Girls' Knit Dress"
+    },
+    "description": {
+      "mn": "Урт ханцуйтай, хормойдоо хээтэй охины сүлжмэл даашинз. Дараагийн улирлын цуглуулга.",
+      "en": "A long-sleeve knit dress for girls with a patterned hem. Coming next season."
+    },
+    "category": "khuukhed",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Насаараа авна",
+      "en": "Choose by age"
+    },
+    "care": "kids-knit",
+    "gauge": "12",
+    "weight_g": 200,
+    "price_mnt": 159000,
+    "status": "draft",
+    "featured": 10,
+    "tags": [],
+    "created_days_ago": 4,
+    "size_guide": "kids",
+    "options": {
+      "sizes": ["2–3 нас", "4–5 нас", "6–7 нас", "8–9 нас"],
+      "colors": ["PNK", "GRY"]
+    },
+    "images": 3
+  },
+  {
+    "sku": "TAL-H-BL-001",
+    "slug": "noolooran-khunjil",
+    "name": {
+      "mn": "Ноолууран хөнжил",
+      "en": "Cashmere Blanket"
+    },
+    "description": {
+      "mn": "Цэвэр ноолууран, өргөн хүрээтэй, хээгүй хөнжил. Өвөл дулаан, зун сэрүүн. Хуримын бэлэг болгон их авдаг.",
+      "en": "A pure cashmere blanket with a wide plain border, warm in winter and cool in summer. A favourite wedding gift."
+    },
+    "category": "ger-akhui/khunjil",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Монгол ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Mongolian cashmere; woven in Ulaanbaatar"
+    },
+    "care": "blanket",
+    "weight_g": 1600,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "150×200 см эсвэл 200×220 см",
+          "en": "150×200 cm or 200×220 cm"
+        }
+      }
+    ],
+    "price_mnt": 990000,
+    "status": "active",
+    "featured": 70,
+    "tags": ["felt-home", "gift"],
+    "created_days_ago": 210,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["150×200", "200×220"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-BL-002",
+    "slug": "temeenii-noosn-khunjil",
+    "name": {
+      "mn": "Тэмээний ноосон хөнжил",
+      "en": "Camel Wool Blanket"
+    },
+    "description": {
+      "mn": "Тэмээний ноосон хөнжил: хөнгөн хэр нь маш дулаан, агаар нэвтрүүлдэг. Будаггүй, байгалийн өнгөтэй.",
+      "en": "A camel wool blanket: light yet very warm, and it breathes. Undyed, in the fibre's natural colour."
+    },
+    "category": "ger-akhui/khunjil",
+    "material": {
+      "mn": "100% тэмээний ноос",
+      "en": "100% camel wool"
+    },
+    "origin": {
+      "mn": "Өмнөговийн хоёр бөхт тэмээний ноос; Улаанбаатарт нэхсэн",
+      "en": "Bactrian camel wool from Ömnögovi; woven in Ulaanbaatar"
+    },
+    "care": "blanket",
+    "weight_g": 1400,
+    "price_mnt": 590000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["felt-home"],
+    "created_days_ago": 260,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["150×200", "200×220"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-BL-003",
+    "slug": "khoniny-noosn-zuzaan-khunjil",
+    "name": {
+      "mn": "Хонины ноосон зузаан хөнжил",
+      "en": "Heavy Sheep Wool Blanket"
+    },
+    "description": {
+      "mn": "Зузаан, хүнд хонины ноосон хөнжил. Гэр, зуслангийн байшинд хамгийн хүйтэн шөнөд зориулав.",
+      "en": "A thick, heavy sheep wool blanket for the coldest nights in a ger or a country house."
+    },
+    "category": "ger-akhui/khunjil",
+    "material": {
+      "mn": "100% хонины ноос",
+      "en": "100% sheep wool"
+    },
+    "origin": {
+      "mn": "Монгол хонины ноос; Улаанбаатарт нэхсэн",
+      "en": "Mongolian sheep wool; woven in Ulaanbaatar"
+    },
+    "care": "blanket",
+    "weight_g": 2600,
+    "price_mnt": 449000,
+    "compare_at_price_mnt": 529000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["felt-home"],
+    "created_days_ago": 300,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["150×200", "200×220"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-BL-004",
+    "slug": "khungun-noosn-numrug",
+    "name": {
+      "mn": "Хөнгөн ноосон нөмрөг",
+      "en": "Light Wool Throw"
+    },
+    "description": {
+      "mn": "Буйдан, сандал дээр нөмөрч тавих хөнгөн нөмрөг. Захаараа гар аргаар зангидсан гөлтгөнөтэй.",
+      "en": "A light throw for the sofa or armchair, finished with hand-knotted fringes."
+    },
+    "category": "ger-akhui/khunjil",
+    "material": {
+      "mn": "60% ноолуур, 40% хонины ноос",
+      "en": "60% cashmere, 40% sheep wool"
+    },
+    "origin": {
+      "mn": "Монгол ноос, ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Mongolian wool and cashmere; woven in Ulaanbaatar"
+    },
+    "care": "blanket",
+    "weight_g": 900,
+    "price_mnt": 349000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["felt-home", "gift"],
+    "created_days_ago": 22,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["150×200", "200×220"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-PL-001",
+    "slug": "esgii-derniy-uut",
+    "name": {
+      "mn": "Эсгий дэрний уут",
+      "en": "Felt Cushion Cover"
+    },
+    "description": {
+      "mn": "45×45 см хэмжээтэй, гар аргаар дарсан эсгий дэрний уут. Ар талдаа далд цахилгаантай. Дэр ороогүй.",
+      "en": "A 45×45 cm hand-pressed felt cushion cover with a hidden zip at the back. Insert not included."
+    },
+    "category": "ger-akhui/der",
+    "material": {
+      "mn": "Хонины ноосон эсгий",
+      "en": "Sheep wool felt"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "care": "felt",
+    "weight_g": 350,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "45×45 см",
+          "en": "45×45 cm"
+        }
+      }
+    ],
+    "price_mnt": 79000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["felt-home"],
+    "created_days_ago": 180,
+    "size_guide": "none",
+    "options": {
+      "colors": ["CAM", "GRY", "RED"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-PL-002",
+    "slug": "noolooran-der",
+    "name": {
+      "mn": "Ноолууран дэр",
+      "en": "Cashmere Cushion"
+    },
+    "description": {
+      "mn": "Ноолууран бүрээстэй, хонины ноосон дүүргэгчтэй 40×40 см дэр. Бүрээсийг салгаж угаана.",
+      "en": "A 40×40 cm cushion with a cashmere cover and a wool filling. The cover comes off for washing."
+    },
+    "category": "ger-akhui/der",
+    "material": {
+      "mn": "Бүрээс: 100% ноолуур; дүүргэгч: хонины ноос",
+      "en": "Cover: 100% cashmere; filling: sheep wool"
+    },
+    "origin": {
+      "mn": "Монгол ноолуур, ноос; Улаанбаатарт оёсон",
+      "en": "Mongolian cashmere and wool; sewn in Ulaanbaatar"
+    },
+    "care": "blanket",
+    "weight_g": 600,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "40×40 см",
+          "en": "40×40 cm"
+        }
+      }
+    ],
+    "price_mnt": 129000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["felt-home", "gift"],
+    "created_days_ago": 150,
+    "size_guide": "none",
+    "options": {
+      "colors": ["WHT", "CAM"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-PL-003",
+    "slug": "kheetei-esgii-der",
+    "name": {
+      "mn": "Хээтэй эсгий дэр",
+      "en": "Patterned Felt Cushion"
+    },
+    "description": {
+      "mn": "Үндэсний хээ шигтгэсэн эсгий дэр. Хээ бүрийг гар аргаар хайчилж оёсон.",
+      "en": "A felt cushion with inlaid traditional patterns, each one cut and stitched by hand."
+    },
+    "category": "ger-akhui/der",
+    "material": {
+      "mn": "Хонины ноосон эсгий",
+      "en": "Sheep wool felt"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "care": "felt",
+    "weight_g": 500,
+    "price_mnt": 99000,
+    "status": "hidden",
+    "featured": 15,
+    "tags": [],
+    "created_days_ago": 340,
+    "size_guide": "none",
+    "options": {
+      "colors": ["TRQ", "RED", "YLW"]
+    },
+    "images": 3
+  },
+  {
+    "sku": "TAL-H-RG-001",
+    "slug": "govi-altain-esgii-khivs",
+    "name": {
+      "mn": "Говь-Алтайн хонины ноосон гар хийцийн эсгий хивс, 200×300 см, үндэсний хээтэй",
+      "en": "Hand-made Govi-Altai Sheep Wool Felt Rug, 200×300 cm, with Traditional Pattern"
+    },
+    "description": {
+      "mn": "Говь-Алтайн хонины ноосоор нүүдэлчдийн уламжлалт аргаар дарсан, ширдэг хээтэй том эсгий хивс. Нэг хивсийг гурван урчууд хоёр долоо хоног хийдэг. Хэмжээ 200×300 см.",
+      "en": "A large felt rug pressed from Govi-Altai sheep wool the traditional nomadic way, with quilted shirdeg patterns. Three craftswomen spend two weeks on each rug. Size 200×300 cm."
+    },
+    "category": "ger-akhui/esgii-khivs",
+    "material": {
+      "mn": "100% хонины ноосон эсгий; тэмээний ноосон утас",
+      "en": "100% sheep wool felt; camel wool thread"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "care": "felt",
+    "weight_g": 9000,
+    "price_mnt": 790000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["felt-home"],
+    "created_days_ago": 190,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["200×300"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-RG-002",
+    "slug": "dugui-esgii-khivs",
+    "name": {
+      "mn": "Дугуй эсгий хивс",
+      "en": "Round Felt Rug"
+    },
+    "description": {
+      "mn": "Байгалийн өнгөтэй, дугуй эсгий хивс. Хүүхдийн өрөө, уншлагын буланд тохиромжтой.",
+      "en": "A round rug in natural-coloured felt, made for a child's room or a reading corner."
+    },
+    "category": "ger-akhui/esgii-khivs",
+    "material": {
+      "mn": "100% хонины ноосон эсгий",
+      "en": "100% sheep wool felt"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "care": "felt",
+    "weight_g": 2500,
+    "price_mnt": 290000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["felt-home"],
+    "created_days_ago": 230,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["Ø120", "Ø150"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-H-RG-003",
+    "slug": "shirdeg-khivs",
+    "name": {
+      "mn": "Ширдэг хивс",
+      "en": "Shirdeg Quilted Felt Rug"
+    },
+    "description": {
+      "mn": "Хоёр давхар эсгийг тэмээний ноосон утсаар сирсэн ширдэг. Тэмээн, саарал өнгийн хос хээтэй.",
+      "en": "A shirdeg: two layers of felt quilted together with camel wool thread, in a camel and grey pattern."
+    },
+    "category": "ger-akhui/esgii-khivs",
+    "material": {
+      "mn": "100% хонины ноосон эсгий; тэмээний ноосон утас",
+      "en": "100% sheep wool felt; camel wool thread"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "care": "felt",
+    "weight_g": 6000,
+    "price_mnt": 590000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["felt-home"],
+    "created_days_ago": 175,
+    "size_guide": "none",
+    "options": {
+      "sizes": ["120×180", "160×230"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SC-001",
+    "slug": "noolooran-oroolt-classic",
+    "name": {
+      "mn": "Ноолууран ороолт Classic",
+      "en": "Cashmere Scarf Classic"
+    },
+    "description": {
+      "mn": "180×30 см, хоёр үзүүртээ гөлтгөнөтэй сонгодог ороолт. Тэмээн өнгөтэй, нэг хэмжээтэй.",
+      "en": "A classic 180×30 cm scarf with fringed ends, in camel, one size."
+    },
+    "category": "dagaldakh/oroolt",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; woven in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 140,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "180×30 см",
+          "en": "180×30 cm"
+        }
+      }
+    ],
+    "price_mnt": 129000,
+    "status": "active",
+    "featured": 75,
+    "tags": ["essentials", "gift", "bestseller"],
+    "created_days_ago": 400,
+    "size_guide": "none",
+    "options": {},
+    "stock": {
+      "untracked": true
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SC-002",
+    "slug": "oroolt-oyu",
+    "name": {
+      "mn": "Ороолт «Оюу»",
+      "en": "Scarf «Oyu»"
+    },
+    "description": {
+      "mn": "Оюу чулууны өнгөөр будсан, нимгэн сүлжмэл ороолт. 200×40 см, хөнгөн тул хавар, намарт ч ороож болно.",
+      "en": "A fine knitted scarf dyed the colour of turquoise stone. 200×40 cm and light enough for spring and autumn."
+    },
+    "category": "dagaldakh/oroolt",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 160,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "200×40 см",
+          "en": "200×40 cm"
+        }
+      }
+    ],
+    "price_mnt": 189000,
+    "status": "active",
+    "featured": 60,
+    "tags": ["gift"],
+    "created_days_ago": 85,
+    "size_guide": "none",
+    "options": {
+      "colors": ["TRQ", "PNK"]
+    },
+    "stock": {
+      "overrides": {
+        "TRQ": 1,
+        "PNK": 3
+      }
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SC-003",
+    "slug": "cashmere-travel-wrap",
+    "name": {
+      "mn": "Cashmere Travel Wrap",
+      "en": "Cashmere Travel Wrap"
+    },
+    "description": {
+      "mn": "Нөмрөг, хөнжил, ороолтын үүргийг нэгэн зэрэг гүйцэтгэдэг 200×70 см том ороолт. Нисэх онгоц, урт замд зориулж өөрийн уутанд хийгдэнэ.",
+      "en": "A 200×70 cm wrap that works as a shawl, blanket and scarf, and folds into its own pouch for flights and long journeys."
+    },
+    "category": "dagaldakh/oroolt",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; woven in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 320,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "200×70 см",
+          "en": "200×70 cm"
+        }
+      }
+    ],
+    "price_mnt": 289000,
+    "status": "active",
+    "featured": 65,
+    "tags": ["gift"],
+    "created_days_ago": 130,
+    "size_guide": "none",
+    "options": {
+      "colors": ["CAM", "GRY", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SC-004",
+    "slug": "nariin-noolooran-oroolt",
+    "name": {
+      "mn": "Нарийн ноолууран ороолт",
+      "en": "Slim Cashmere Scarf"
+    },
+    "description": {
+      "mn": "160×20 см нарийн ороолт. Пальтоны захан дотор багтахаар зориулсан.",
+      "en": "A slim 160×20 cm scarf, sized to sit inside a coat collar."
+    },
+    "category": "dagaldakh/oroolt",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; woven in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 90,
+    "extra_specs": [
+      {
+        "name": {
+          "mn": "Хэмжээ",
+          "en": "Size"
+        },
+        "value": {
+          "mn": "160×20 см",
+          "en": "160×20 cm"
+        }
+      }
+    ],
+    "price_mnt": 149000,
+    "compare_at_price_mnt": 179000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["gift"],
+    "created_days_ago": 210,
+    "size_guide": "none",
+    "options": {
+      "colors": ["RED", "BLU", "YLW"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SC-005",
+    "slug": "kheetei-tom-oroolt",
+    "name": {
+      "mn": "Хээтэй том ороолт",
+      "en": "Patterned Shawl"
+    },
+    "description": {
+      "mn": "Хоёр өнгийн жаккард хээтэй, 190×90 см алчуур ороолт. Мөрөө нөмрөх, хүзүүгээ ороох аль алинд тохирно.",
+      "en": "A 190×90 cm shawl in two-colour jacquard, to wear over the shoulders or wrapped around the neck."
+    },
+    "category": "dagaldakh/oroolt",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Өмнөговь, Дундговийн ямааны ноолуур; Улаанбаатарт нэхсэн",
+      "en": "Goat cashmere from Ömnögovi and Dundgovi; woven in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 280,
+    "price_mnt": 239000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["gift", "winter-2026"],
+    "created_days_ago": 95,
+    "size_guide": "none",
+    "options": {
+      "colors": ["CAM", "GRN"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-HT-001",
+    "slug": "noolooran-malgai",
+    "name": {
+      "mn": "Ноолууран малгай",
+      "en": "Cashmere Beanie"
+    },
+    "description": {
+      "mn": "Эргүүлж өмсдөг өргөн хавчаартай, хоёр давхар ноолууран малгай. Чих бүрэн дардаг.",
+      "en": "A double-layer cashmere beanie with a deep turn-up that covers the ears completely."
+    },
+    "category": "dagaldakh/malgai-beelii",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 90,
+    "price_mnt": 79000,
+    "compare_at_price_mnt": 95000,
+    "status": "active",
+    "featured": 60,
+    "tags": ["gift", "winter-2026"],
+    "created_days_ago": 160,
+    "size_guide": "none",
+    "options": {
+      "colors": ["CAM", "GRY", "BLK", "RED"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-HT-002",
+    "slug": "kheetei-noosn-malgai",
+    "name": {
+      "mn": "Хээтэй ноосон малгай",
+      "en": "Patterned Wool Hat"
+    },
+    "description": {
+      "mn": "Цасан ширхгийн хээтэй, оройдоо бөмбөлөгтэй хонины ноосон малгай.",
+      "en": "A sheep wool hat with a snowflake pattern and a pompom on top."
+    },
+    "category": "dagaldakh/malgai-beelii",
+    "material": {
+      "mn": "100% хонины ноос",
+      "en": "100% sheep wool"
+    },
+    "origin": {
+      "mn": "Монгол хонины ноос; Улаанбаатарт сүлжсэн",
+      "en": "Mongolian sheep wool; knitted in Ulaanbaatar"
+    },
+    "care": "blend-knit",
+    "weight_g": 110,
+    "price_mnt": 69000,
+    "status": "active",
+    "featured": 35,
+    "tags": ["winter-2026"],
+    "created_days_ago": 120,
+    "size_guide": "none",
+    "options": {
+      "colors": ["WHT", "BLU"]
+    },
+    "images": 4,
+    "missing_images": [2]
+  },
+  {
+    "sku": "TAL-A-GL-001",
+    "slug": "noolooran-beelii",
+    "name": {
+      "mn": "Ноолууран бээлий",
+      "en": "Cashmere Gloves"
+    },
+    "description": {
+      "mn": "Таван хуруутай ноолууран бээлий. Эрхий, долоовор хурууны үзүүр нь утасны дэлгэц мэдэрдэг утастай.",
+      "en": "Five-finger cashmere gloves with touchscreen-friendly yarn on the thumb and index fingertips."
+    },
+    "category": "dagaldakh/malgai-beelii",
+    "material": {
+      "mn": "95% ноолуур, 5% дамжуулагч утас",
+      "en": "95% cashmere, 5% conductive yarn"
+    },
+    "origin": {
+      "mn": "Архангай, Өвөрхангайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Arkhangai and Övörkhangai; knitted in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 60,
+    "price_mnt": 99000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["gift"],
+    "created_days_ago": 190,
+    "size_guide": "none",
+    "options": {
+      "colors": ["CAM", "BLK"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-GL-002",
+    "slug": "khuruugui-suljmel-beelii",
+    "name": {
+      "mn": "Хуруугүй сүлжмэл бээлий",
+      "en": "Fingerless Knit Mittens"
+    },
+    "description": {
+      "mn": "Хуруугүй, дээд хэсгийг нь эргүүлж хаадаг бээлий. Бээлийгээ тайлалгүй утсаа ашиглана.",
+      "en": "Convertible fingerless mittens with a fold-back top, so you can use your phone without taking them off."
+    },
+    "category": "dagaldakh/malgai-beelii",
+    "material": {
+      "mn": "100% монгол ямааны ноолуур",
+      "en": "100% Mongolian goat cashmere"
+    },
+    "origin": {
+      "mn": "Баянхонгор, Говь-Алтайн ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Goat cashmere from Bayankhongor and Govi-Altai; knitted in Ulaanbaatar"
+    },
+    "care": "cashmere-knit",
+    "weight_g": 70,
+    "price_mnt": 59000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["gift"],
+    "created_days_ago": 8,
+    "size_guide": "none",
+    "options": {
+      "colors": ["GRY", "PNK", "GRN"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SK-001",
+    "slug": "noosn-oims",
+    "name": {
+      "mn": "Ноосон оймс",
+      "en": "Wool Socks"
+    },
+    "description": {
+      "mn": "Өдөр тутмын хонины ноосон оймс. Өсгий, хурууны хэсгийг бэхжүүлсэн тул удаан элэгддэг.",
+      "en": "Everyday sheep wool socks with reinforced heels and toes, so they last."
+    },
+    "category": "dagaldakh/oims",
+    "material": {
+      "mn": "80% хонины ноос, 20% полиамид",
+      "en": "80% sheep wool, 20% polyamide"
+    },
+    "origin": {
+      "mn": "Монгол хонины ноос; Улаанбаатарт сүлжсэн",
+      "en": "Mongolian sheep wool; knitted in Ulaanbaatar"
+    },
+    "care": "socks",
+    "weight_g": 60,
+    "price_mnt": 19000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["essentials"],
+    "created_days_ago": 380,
+    "size_guide": "socks",
+    "options": {
+      "sizes": ["36–38", "39–41", "42–44"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SK-002",
+    "slug": "noolooran-oims",
+    "name": {
+      "mn": "Ноолууран оймс",
+      "en": "Cashmere Socks"
+    },
+    "description": {
+      "mn": "Нимгэн, зөөлөн ноолууран оймс. Гэрт өмсөх, бэлэг болгоход тохиромжтой.",
+      "en": "Thin, soft cashmere socks for wearing at home or giving as a gift."
+    },
+    "category": "dagaldakh/oims",
+    "material": {
+      "mn": "70% ноолуур, 30% полиамид",
+      "en": "70% cashmere, 30% polyamide"
+    },
+    "origin": {
+      "mn": "Монгол ямааны ноолуур; Улаанбаатарт сүлжсэн",
+      "en": "Mongolian goat cashmere; knitted in Ulaanbaatar"
+    },
+    "care": "socks",
+    "weight_g": 50,
+    "price_mnt": 39000,
+    "status": "active",
+    "featured": 45,
+    "tags": ["gift"],
+    "created_days_ago": 250,
+    "size_guide": "socks",
+    "options": {
+      "sizes": ["36–38", "39–41", "42–44"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-A-SK-003",
+    "slug": "zuzaan-geriin-oims",
+    "name": {
+      "mn": "Зузаан гэрийн оймс",
+      "en": "Thick House Socks"
+    },
+    "description": {
+      "mn": "Гэрт шаахайгүй өмсөх зузаан ноосон оймс. Улан дээр гулсахгүй цэгтэй.",
+      "en": "Thick wool socks to wear at home instead of slippers, with non-slip dots on the sole."
+    },
+    "category": "dagaldakh/oims",
+    "material": {
+      "mn": "90% хонины ноос, 10% полиамид",
+      "en": "90% sheep wool, 10% polyamide"
+    },
+    "origin": {
+      "mn": "Монгол хонины ноос; Улаанбаатарт сүлжсэн",
+      "en": "Mongolian sheep wool; knitted in Ulaanbaatar"
+    },
+    "care": "socks",
+    "weight_g": 120,
+    "price_mnt": 29000,
+    "compare_at_price_mnt": 35000,
+    "status": "active",
+    "featured": 40,
+    "tags": ["felt-home"],
+    "created_days_ago": 140,
+    "size_guide": "socks",
+    "options": {
+      "sizes": ["36–38", "39–41", "42–44"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-F-SL-001",
+    "slug": "esgii-shaakhai",
+    "name": {
+      "mn": "Эсгий шаахай",
+      "en": "Felt Slippers"
+    },
+    "description": {
+      "mn": "Нэг ширхэг эсгийгээр давхарлан дарсан, оёдолгүй шаахай. Хөлийг дулаан, хуурай байлгана. 36–46 хэмжээтэй.",
+      "en": "Seamless slippers pressed from a single piece of felt. They keep feet warm and dry. Sizes 36 to 46."
+    },
+    "category": "esgii/shaakhai",
+    "material": {
+      "mn": "Хонины ноосон эсгий, эсгий ул",
+      "en": "Sheep wool felt with a felt sole"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Гутлын хэмжээгээрээ авна; хагас хэмжээтэй бол томыг нь",
+      "en": "Take your shoe size; between sizes, size up"
+    },
+    "care": "felt",
+    "weight_g": 240,
+    "price_mnt": 59000,
+    "status": "active",
+    "featured": 80,
+    "tags": ["felt-home", "bestseller", "gift"],
+    "created_days_ago": 350,
+    "size_guide": "slippers",
+    "options": {
+      "sizes": ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
+      "colors": ["WHT", "GRY", "RED"]
+    },
+    "stock": {
+      "overrides": {
+        "GRY-38": 2,
+        "RED-46": 0
+      }
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-F-SL-002",
+    "slug": "arisan-ultai-esgii-shaakhai",
+    "name": {
+      "mn": "Арьсан ултай эсгий шаахай",
+      "en": "Leather-sole Felt Slippers"
+    },
+    "description": {
+      "mn": "Үхрийн арьсан ултай эсгий шаахай. Гулсдаггүй тул шат, плитан шалтай гэрт тохиромжтой.",
+      "en": "Felt slippers with a cowhide sole that won't slip on stairs or tiled floors."
+    },
+    "category": "esgii/shaakhai",
+    "material": {
+      "mn": "Хонины ноосон эсгий; үхрийн арьсан ул",
+      "en": "Sheep wool felt; cowhide sole"
+    },
+    "origin": {
+      "mn": "Говь-Алтайн хонины ноос; Улаанбаатарын урчууд гараар дарсан",
+      "en": "Govi-Altai sheep wool; pressed by hand by craftswomen in Ulaanbaatar"
+    },
+    "fit": {
+      "mn": "Гутлын хэмжээгээрээ авна; хагас хэмжээтэй бол томыг нь",
+      "en": "Take your shoe size; between sizes, size up"
+    },
+    "care": "felt",
+    "weight_g": 320,
+    "price_mnt": 79000,
+    "status": "active",
+    "featured": 55,
+    "tags": ["felt-home"],
+    "created_days_ago": 160,
+    "size_guide": "slippers",
+    "options": {
+      "sizes": ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46"],
+      "colors": ["GRY", "CAM"]
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-G-GC-001",
+    "slug": "belgiin-kart",
+    "name": {
+      "mn": "Бэлгийн карт",
+      "en": "Gift Card"
+    },
+    "description": {
+      "mn": "ТАЛ-ын бэлгийн карт нэг жилийн хугацаатай бөгөөд дэлгүүр болон онлайн аль алинд ашиглагдана. Цахим хэлбэрээр имэйлээр, эсвэл эсгий дугтуйтай хэвлэмэл хэлбэрээр хүргэнэ.",
+      "en": "A ТАЛ gift card is valid for one year, in our stores and online. We send it by e-mail, or as a printed card in a felt envelope."
+    },
+    "category": "belgiin-kart",
+    "material": {
+      "mn": "Хэвлэмэл карт, эсгий дугтуй",
+      "en": "Printed card, felt envelope"
+    },
+    "origin": {
+      "mn": "Улаанбаатар",
+      "en": "Ulaanbaatar"
+    },
+    "care": "gift-card",
+    "delivery": "gift-card",
+    "price_mnt": 50000,
+    "status": "active",
+    "featured": 50,
+    "tags": ["gift"],
+    "created_days_ago": 500,
+    "size_guide": "none",
+    "options": {
+      "amounts": [50000, 100000, 200000, 500000]
+    },
+    "stock": {
+      "untracked": true
+    },
+    "images": 4
+  },
+  {
+    "sku": "TAL-T-XX-001",
+    "slug": "nuuts-turshiltyn-baraa",
+    "name": {
+      "mn": "Нууц туршилтын бүтээгдэхүүн",
+      "en": "Secret Test Product"
+    },
+    "description": {
+      "mn": "Voicollo-гийн ангиллын шүүлтүүрийг шалгах туршилтын бараа. Бот энэ барааг хэзээ ч санал болгох ёсгүй.",
+      "en": "A test item for Voicollo's category exclusion. The bot must never offer it."
+    },
+    "category": "turshilt/nuuts",
+    "material": {
+      "mn": "Туршилт",
+      "en": "Test"
+    },
+    "origin": {
+      "mn": "Туршилт",
+      "en": "Test"
+    },
+    "care": "test",
+    "delivery": "test",
+    "price_mnt": 1000,
+    "status": "active",
+    "featured": 0,
+    "tags": ["test"],
+    "created_days_ago": 30,
+    "size_guide": "none",
+    "options": {},
+    "stock": {
+      "untracked": true
+    },
+    "images": 3,
+    "reviews": 2
+  }
+]

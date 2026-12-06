@@ -1,0 +1,328 @@
+{
+  "_comment": "Review texts by product kind. The seed gives each product 2–6 of them (deterministic), written by the authors below. A review is in one language, as its author wrote it.",
+  "authors": {
+    "mn": [
+      "Номин Б.",
+      "Сарангэрэл Д.",
+      "Оюунчимэг Т.",
+      "Ганбаатар Л.",
+      "Мөнхзаяа Э.",
+      "Энхтуяа Ц.",
+      "Батзориг Н.",
+      "Солонго А.",
+      "Хишигээ М.",
+      "Ариунбилэг О.",
+      "Цэрэнпил Ж.",
+      "Нарантуяа Г.",
+      "Бямбаа С.",
+      "Түвшин Х.",
+      "Отгонбаяр П.",
+      "Уянга Р.",
+      "Мягмар Д.",
+      "Гэрэлмаа Б.",
+      "Тэлмэн Ч.",
+      "Анударь Ө.",
+      "Пүрэвдорж Ж.",
+      "Золзаяа Л.",
+      "Дөлгөөн Б.",
+      "Хонгорзул С."
+    ],
+    "en": ["Sarah K.", "Tom W.", "Julia M.", "David L.", "Emma R.", "Lukas B.", "Chloé D.", "Ken T."]
+  },
+  "pools": {
+    "knit": [
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Маш зөөлөн, огт загатнуулдаггүй. Хэмжээ яг таарсан. Өдөр бүр өмсөж байна."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Ээждээ бэлэг болгон авсан. Боодол нь их гоё байсан, ээж маань маш их баярласан."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "small",
+        "body": "Чанар сайн, гэхдээ бага зэрэг жижиг санагдсан. Нэг хэмжээ томыг авах байжээ."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Угаасны дараа ч хэлбэрээ алдаагүй. Зааврын дагуу хүйтэн усаар гараар угаасан."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Өнгө нь зурагныхаас арай бараан юм билээ, гэхдээ гоё байна."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Хоёр дахь удаагаа авч байна. Өмнөх цамц маань дөрвөн жил болоод ч сайн хэвээрээ."
+      },
+      {
+        "rating": 3,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Зөөлөн, дулаан. Гэхдээ хоёр долоо хоногийн дараа суганы хэсэгт бага зэрэг хөөвөр гарсан."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "large",
+        "body": "Чөлөөтэй суудаг загвар юм. Нэг хэмжээ жижгийг авсан маань зөв болсон."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Хүргэлт өдөртөө ирсэн. Ажлын хувцастай ч, жинсэн өмдтэй ч зохицож байна."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Үнэ нь өндөр ч чанараараа үнэ цэнээ өгдөг. Хүйтэнд дулаахан."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Нөхөртөө төрсөн өдрөөр нь авсан. Хэмжээг нь дэлгүүрийн зөвлөхөөс асуухад зөв зөвлөсөн."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Ноолуур нь үнэхээр нимгэн, хөнгөн. Пиджакийн дотор бүдүүрэхгүй."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "small",
+        "body": "Ханцуй нь надад богинодсон. Гар урттай хүнд нэг хэмжээ том нь дээр байх."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Дэлгүүрт очиж өмсөж үзээд авсан. Худалдагч нь их эелдэг байсан."
+      },
+      {
+        "rating": 2,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Захиалснаас хойш тав хоногийн дараа ирсэн, удаан хүлээлгэсэн. Цамц нь өөрөө гайгүй."
+      },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Beautifully soft and not itchy at all. True to size: I'm usually an M and the M fits perfectly."
+      },
+      {
+        "rating": 4,
+        "lang": "en",
+        "fit": "large",
+        "body": "Lovely quality, but the cut is roomier than I expected. Size down if you like a closer fit."
+      },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Bought one as a gift to take home from Ulaanbaatar. They wrapped it beautifully in the shop."
+      },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Survived three hand washes without losing its shape. Worth the price."
+      },
+      {
+        "rating": 4,
+        "lang": "en",
+        "fit": "true",
+        "body": "Warm enough for −25°C with just a coat over it. The colour is slightly darker than in the photos."
+      }
+    ],
+    "coat": [
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Хүйтэн салхинд ч дулаахан. Доогуур нь зузаан цамц өмсөхөд багтаж байна."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Оёдол нь маш цэвэрхэн, товч нь бат бөх. Олон жил өмсөнө гэж бодож байна."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "large",
+        "body": "Мөр нь бага зэрэг өргөн санагдсан. Жижиг биетэй болохоор S авсан ч чөлөөтэй байна."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Ажилдаа өмсөхөд их гоё харагддаг. Хамт ажиллагсад маань хаанаас авсныг асуусан."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Чанар сайн, гэхдээ жаахан хүнд юм. Машинаар явдаг хүнд яг тохирно."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Хоёр долоо хоног бодсоны эцэст авсан, огт харамсаагүй. Хэлбэр нь маш сайхан."
+      },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Warmer than my down jacket on windy days, and much smarter looking."
+      },
+      {
+        "rating": 4,
+        "lang": "en",
+        "fit": "true",
+        "body": "Great coat. The sleeves were a touch long; the alteration service at the flagship store fixed that."
+      }
+    ],
+    "kids": [
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Хүүхэд маань загатнуулдаггүй гээд дуртай өмсдөг. Машинд угаахад ч гайгүй."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "large",
+        "body": "Өсөлтөд нь зориулж нэг нас томыг авсан, ирэх өвөл ч өмсөнө."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Чанар сайн, өнгө нь тод. Гэхдээ хүүхдийн хувцсанд үнэ нь арай өндөр."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Ач охиндоо бэлэг болгон авсан. Хайрцагтай ирсэн нь бэлэгт тохиромжтой."
+      },
+      { "rating": 5, "lang": "mn", "fit": "true", "body": "Цэцэрлэгт өдөр бүр өмсөж байгаа ч гоё хэвээрээ." },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "small",
+        "body": "Зургаан настай хүүдээ 6–7 насныхыг авсан, яг таарсан. Ханцуй нь жаахан богино."
+      },
+      { "rating": 5, "lang": "mn", "fit": "true", "body": "Өмсүүлэхэд амар, хүүхэд маань дургүйцдэггүй." },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Soft enough that my daughter actually wants to wear it. Washed well at 30°C."
+      }
+    ],
+    "home": [
+      { "rating": 5, "lang": "mn", "body": "Гэрт маань дулаахан уур амьсгал нэмсэн. Чанар нь маш сайн." },
+      { "rating": 5, "lang": "mn", "body": "Хуримын бэлэг болгон авсан, шинэ хосууд маш их баярласан." },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "body": "Сайхан зөөлөн, гэхдээ эхний хэдэн өдөр ноосны үнэр бага зэрэг гарсан. Агааржуулсны дараа арилсан."
+      },
+      { "rating": 5, "lang": "mn", "body": "Зуслангийн байшиндаа авсан. Хүйтэн шөнө ч дулаахан." },
+      { "rating": 5, "lang": "mn", "body": "Гар хийц нь мэдэгдэж байна, оёдол бүр нь нямбай." },
+      { "rating": 4, "lang": "mn", "body": "Өнгө нь зурагнаасаа арай цайвар ч гоё байна." },
+      { "rating": 5, "lang": "mn", "body": "Хүүхдийн өрөөнд тавьсан, хүүхэд маань дээр нь тоглох дуртай." },
+      { "rating": 3, "lang": "mn", "body": "Чанар сайн ч хүргэлт хоёр хоног хоцорсон." },
+      { "rating": 5, "lang": "en", "body": "A beautiful piece of craft. It feels like it will last for decades." },
+      { "rating": 4, "lang": "en", "body": "Heavier than expected, which is a good thing in a Mongolian winter." }
+    ],
+    "accessory": [
+      { "rating": 5, "lang": "mn", "body": "Зөөлөн, загатнуулдаггүй. Өнгө нь бүх хувцастай зохицдог." },
+      { "rating": 5, "lang": "mn", "body": "Гадаадад байдаг найздаа бэлэг болгон илгээсэн, маш их таалагдсан." },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "body": "Чанар сайн, гэхдээ бага зэрэг нимгэн санагдсан. Хавар, намарт яг тохирно."
+      },
+      { "rating": 5, "lang": "mn", "body": "Хоёр жил хэрэглээд ч хөөвөр гараагүй." },
+      { "rating": 5, "lang": "mn", "body": "Ээж бид хоёр хос авсан. Үнэ, чанар хоёр нь тохирсон." },
+      { "rating": 4, "lang": "mn", "body": "Сайхан байна, гэхдээ хайрцаггүй ирсэн нь бэлэгт жаахан дутуу санагдсан." },
+      { "rating": 5, "lang": "mn", "body": "Хүйтэнд их хэрэгтэй, жижигхэн болохоор цүнхэнд багтана." },
+      { "rating": 5, "lang": "mn", "body": "Дэлгүүрээс очиж авсан, үйлчилгээ нь маш сайн байсан." },
+      { "rating": 5, "lang": "en", "body": "Packs small and feels luxurious. My go-to souvenir from Mongolia." },
+      { "rating": 4, "lang": "en", "body": "Lovely colour. A little smaller than I expected, but very warm." }
+    ],
+    "feet": [
+      { "rating": 5, "lang": "mn", "fit": "true", "body": "Гэрт өмсөхөд хөл хөлрөхгүй, дулаахан. Хэмжээ яг таарсан." },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "large",
+        "body": "Нэг хэмжээ том авсан, зузаан оймстой өмсөхөд яг болж байна."
+      },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Эхэндээ бага зэрэг хатуу байсан, хэд хоногийн дараа хөлөнд зохицсон."
+      },
+      {
+        "rating": 5,
+        "lang": "mn",
+        "fit": "true",
+        "body": "Гэр бүлийнхэн бүгдэд нь авсан. Өвлийн бэлэгт их тохиромжтой."
+      },
+      { "rating": 5, "lang": "mn", "fit": "true", "body": "Хоёр өвөл өмсөөд ч цоорохгүй байна." },
+      {
+        "rating": 4,
+        "lang": "mn",
+        "fit": "small",
+        "body": "Жаахан жижиг байна. Хагас хэмжээтэй бол томыг нь авахыг зөвлөж байна."
+      },
+      { "rating": 5, "lang": "mn", "fit": "true", "body": "Шал нь хүйтэн байшинд яг хэрэгтэй зүйл." },
+      {
+        "rating": 5,
+        "lang": "en",
+        "fit": "true",
+        "body": "Warm, comfortable and true to size. My feet stay dry all day."
+      }
+    ],
+    "gift": [
+      {
+        "rating": 5,
+        "lang": "mn",
+        "body": "Хамт ажиллагсаддаа бэлэг болгон өгсөн. Өөрсдөө сонгох нь дээр гэж бодсон."
+      },
+      { "rating": 5, "lang": "mn", "body": "Имэйлээр шууд ирсэн, маш хялбар байсан." },
+      { "rating": 4, "lang": "mn", "body": "Эсгий дугтуй нь их гоё. Гэхдээ хэвлэмэл карт хоёр хоногийн дараа ирсэн." },
+      { "rating": 5, "lang": "mn", "body": "Төрсөн өдрийн бэлэгт хамгийн хялбар сонголт." },
+      { "rating": 5, "lang": "en", "body": "An easy last-minute gift. The e-mail arrived within minutes." }
+    ],
+    "test": [
+      { "rating": 3, "lang": "mn", "body": "Туршилтын сэтгэгдэл. Энэ барааг бот санал болгох ёсгүй." },
+      { "rating": 1, "lang": "mn", "body": "Туршилтын сэтгэгдэл №2." }
+    ]
+  }
+}
