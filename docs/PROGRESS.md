@@ -1,6 +1,6 @@
 # Progress
 
-**Milestone:** M1 · Storefront — **done** (2026-12-06). Next: **M2 · Accounts and checkout**.
+**Milestone:** M2 · Accounts and checkout — **in progress** (M1 done 2026-12-06).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
@@ -189,8 +189,9 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## M2 · Accounts and checkout (next)
 
-- [ ] Mock auth: `/login` with a persona picker (the fixture customers), `/signup`, `/forgot-password` and
-      `/reset-password/[token]` through a mail outbox in /lab; scrypt passwords, signed httpOnly session cookie
+- [x] Mock auth: `/login` with a persona picker (the fixture customers), `/signup`, `/forgot-password` and
+      `/reset-password/[token]` through the outbox at `/lab/outbox`; scrypt passwords, signed httpOnly session
+      cookie that a password change ends (D-034 to D-036); the header shows who is logged in
 - [ ] Account area: `/account`, `/account/orders[/number]`, `/account/addresses`, `/account/profile`,
       `/account/wishlist`
 - [ ] `/checkout`: contact → delivery → payment → review, as a guest or logged in; promo codes; the shared delivery

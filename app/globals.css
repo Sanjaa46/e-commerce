@@ -326,6 +326,19 @@
   .link-stitch:focus-visible {
     background-size: 100% 1px;
   }
+  /* Links inside a sentence keep their stitch, so they never rely on colour alone (WCAG 1.4.1) */
+  .link {
+    color: var(--oyu);
+    background-image: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    padding-bottom: 2px;
+  }
+  .link:hover,
+  .link:focus-visible {
+    color: var(--ink);
+  }
   .link-quiet {
     background-image: repeating-linear-gradient(90deg, var(--camel) 0 6px, transparent 6px 10px);
     background-size: 0% 1px;
@@ -3506,5 +3519,182 @@
   }
   .article-media-wide {
     aspect-ratio: 3 / 2;
+  }
+}
+
+/* ───────────────────────────── Accounts (M2) ───────────────────────────── */
+
+@layer components {
+  .auth-page {
+    display: grid;
+    gap: 40px;
+    padding-block: 32px 64px;
+  }
+  @media (min-width: 1024px) {
+    .auth-page-split {
+      grid-template-columns: minmax(0, 440px) minmax(0, 520px);
+      justify-content: space-between;
+      align-items: start;
+    }
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 440px;
+  }
+  .auth-lead {
+    margin: 16px 0 24px;
+    color: var(--stone);
+  }
+  .auth-form {
+    display: grid;
+    gap: 18px;
+  }
+  .auth-links {
+    margin: 16px 0 0;
+    font-size: 15px;
+  }
+  .form-alert,
+  .notice {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 2px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .form-alert {
+    border: 1px solid var(--madder);
+    color: var(--madder);
+    background: color-mix(in oklab, var(--madder) 6%, transparent);
+  }
+  .notice {
+    margin-bottom: 20px;
+    border: 1px solid color-mix(in oklab, var(--oyu) 45%, var(--line));
+    background: color-mix(in oklab, var(--oyu) 7%, transparent);
+  }
+  .form-alert:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+
+  /* Test personas (docs/04 §5): one click logs in through the real form */
+  .auth-personas {
+    padding: 20px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  @media (min-width: 480px) {
+    .auth-personas {
+      padding: 24px;
+    }
+  }
+  .auth-personas > p {
+    margin: 8px 0 16px;
+  }
+  .persona-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .persona-list form {
+    margin: 0;
+  }
+  .persona {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .persona:hover {
+    border-color: var(--stone);
+  }
+  .persona:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .persona-name {
+    font: 500 15px/1.3 var(--font-ui-stack);
+  }
+  .persona-summary {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--stone);
+  }
+  .persona-contact {
+    font-size: 12px;
+    color: var(--stone);
+    overflow-wrap: anywhere;
+  }
+
+  .account-page {
+    padding-bottom: 64px;
+  }
+  .account-hello {
+    font: 400 22px/1.3 var(--font-display-stack);
+  }
+}
+
+@layer components {
+  .lab-section {
+    margin-top: 32px;
+  }
+  .outbox-list {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .outbox-item {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  .outbox-item p {
+    margin: 0 0 6px;
+  }
+  .outbox-meta {
+    font-size: 13px;
+    color: var(--stone);
+  }
+  .outbox-subject {
+    font-weight: 500;
+  }
+  .outbox-link {
+    overflow-wrap: anywhere;
+  }
+  .outbox-body {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 400 14px/1.5 var(--font-ui-stack);
+  }
+}
+
+@layer components {
+  .shell-icon-account {
+    position: relative;
+  }
+  .shell-icon-account[data-signed-in]::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--camel);
+    box-shadow: 0 0 0 2px var(--felt);
   }
 }

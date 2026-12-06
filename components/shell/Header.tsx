@@ -1,6 +1,7 @@
 import { MagnifyingGlass, User } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { currentCustomer } from "@/lib/auth/session";
 import type { Locale } from "@/lib/i18n/config";
 import { localeHref } from "@/lib/i18n/href";
 import { BagLink } from "./BagLink";
@@ -20,16 +21,18 @@ export async function Header({ locale }: { locale: Locale }) {
   const t = await getTranslations("shell");
   const href = (path: string) => localeHref(path, locale);
   const items = NAV.map((n) => ({ href: href(n.href), label: t(`nav.${n.key}`) }));
+  // Logged out, the icon goes straight to /login; logged in, it carries a dot and the first name.
+  const customer = await currentCustomer();
+  const account = customer
+    ? { href: href("/account"), label: t("accountOf", { name: customer.name.split(" ")[0] ?? customer.name }) }
+    : { href: href("/login"), label: t("login") };
   return (
     <header className="site-header">
       <div className="wrap site-header-row">
         <div className="site-header-start">
           <MobileMenu
             items={items}
-            extra={[
-              { href: href("/account"), label: t("account") },
-              { href: href("/search"), label: t("search") },
-            ]}
+            extra={[account, { href: href("/search"), label: t("search") }]}
             labels={{ open: t("menu"), close: t("closeMenu"), nav: t("nav.label") }}
           />
           <Wordmark href={href("/")} label={t("home")} />
@@ -52,7 +55,12 @@ export async function Header({ locale }: { locale: Locale }) {
           <Link href={href("/search")} className="shell-icon" aria-label={t("search")}>
             <MagnifyingGlass size={22} weight="light" aria-hidden="true" />
           </Link>
-          <Link href={href("/account")} className="shell-icon shell-icon-account" aria-label={t("account")}>
+          <Link
+            href={account.href}
+            className="shell-icon shell-icon-account"
+            aria-label={account.label}
+            data-signed-in={customer ? "" : undefined}
+          >
             <User size={22} weight="light" aria-hidden="true" />
           </Link>
           <BagLink href={href("/cart")} />

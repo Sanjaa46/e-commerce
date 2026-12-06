@@ -8,10 +8,10 @@ export async function labLogin(page: Page) {
   await Promise.all([page.waitForURL(/\/lab(\?|$)/), page.click("button[type=submit]")]);
 }
 
-/** WCAG 2.2 AA via axe: no serious or critical violations. */
 /** Page-structure rules that fail at any impact: screen-reader users navigate by them. */
 const STRUCTURE_RULES = new Set(["heading-order", "landmark-one-main", "page-has-heading-one", "landmark-unique"]);
 
+/** WCAG 2.2 AA via axe: no serious or critical violations, and no page-structure problems. */
 export async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])

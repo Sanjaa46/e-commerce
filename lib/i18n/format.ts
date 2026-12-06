@@ -5,10 +5,15 @@
  */
 export const UB_OFFSET_MINUTES = 8 * 60;
 
+/** Whole numbers with comma thousands: `2,450`. */
+export function formatNumber(value: number): string {
+  const sign = value < 0 ? "−" : "";
+  const digits = Math.round(Math.abs(value)).toString();
+  return `${sign}${digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+}
+
 export function formatMnt(amount: number): string {
-  const sign = amount < 0 ? "−" : "";
-  const digits = Math.round(Math.abs(amount)).toString();
-  return `${sign}${digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}₮`;
+  return `${formatNumber(amount)}₮`;
 }
 
 /** Shift a UTC instant to Ulaanbaatar wall-clock parts. */

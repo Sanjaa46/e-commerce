@@ -43,7 +43,9 @@
       "otherLabel": "Монгол хэл рүү шилжих"
     },
     "bagUnit": "{count, plural, one {item} other {items}}",
-    "bagEmpty": "empty"
+    "bagEmpty": "empty",
+    "accountOf": "My account ({name})",
+    "login": "Log in"
   },
   "footer": {
     "shop": "Shop",
@@ -113,7 +115,8 @@
       "overview": "Overview",
       "glyphs": "Glyph check",
       "store": "To the shop",
-      "logout": "Log out"
+      "logout": "Log out",
+      "outbox": "Outbox"
     },
     "login": {
       "title": "Log in to the test console",
@@ -173,6 +176,21 @@
       "ui": "Onest — body text",
       "mono": "IBM Plex Mono — codes",
       "sample": "Өглөөний үүрээр Өвөрхангайн үүлс хөдөлнө"
+    },
+    "outbox": {
+      "title": "Outbox",
+      "body": "E-mails and text messages the shop “sends” are kept here: password reset links, order notices. Nothing is really sent.",
+      "mail": "E-mail",
+      "sms": "Text messages",
+      "empty": "Nothing yet.",
+      "at": "When",
+      "to": "To",
+      "subject": "Subject",
+      "kind": "Kind",
+      "text": "Text",
+      "link": "Link",
+      "open": "Open",
+      "body_label": "Message"
     }
   },
   "catalog": {
@@ -423,5 +441,87 @@
     "map": "Location",
     "mapNote": "Map: {address}",
     "directions": "Ask for directions"
+  },
+  "auth": {
+    "fields": {
+      "identifier": "E-mail or phone number",
+      "password": "Password",
+      "newPassword": "New password",
+      "passwordHint": "At least 8 characters, with a letter and a digit.",
+      "name": "Full name",
+      "phone": "Phone number",
+      "phoneHint": "8 digits, e.g. 9900 0099",
+      "emailOptional": "E-mail (optional)"
+    },
+    "login": {
+      "title": "Log in",
+      "lead": "Log in to see your orders, addresses and wishlist.",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "signup": "Create one"
+    },
+    "personas": {
+      "title": "Test personas",
+      "lead": "Log in with one click. Every persona's password: {password}",
+      "loginAs": "Log in as"
+    },
+    "signup": {
+      "title": "Create an account",
+      "lead": "An account keeps your orders, addresses and loyalty points together.",
+      "marketing": "Send me news of new collections and offers",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "lead": "Enter the e-mail or phone number on your account and we will send you a link.",
+      "submit": "Send the link",
+      "sentTitle": "Check your messages",
+      "sent": "If an account matches, a reset link is on its way. It works for {minutes} minutes.",
+      "testNote": "Test shop: nothing is really sent; e-mails and texts appear in /lab → Outbox."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "lead": "{name}, choose a new password.",
+      "submit": "Change password",
+      "expiredTitle": "This link no longer works",
+      "expired": "Reset links work once, for {minutes} minutes. Ask for a new one.",
+      "again": "Get a new link"
+    },
+    "errors": {
+      "form__invalid": "That e-mail or phone and password don't match.",
+      "form__expired": "This reset link no longer works. Ask for a new one.",
+      "form__network": "The connection dropped. Please try again.",
+      "form__unknown": "Something went wrong. Please try again.",
+      "required": "Please fill this in.",
+      "name__too_short": "Please enter your full name.",
+      "phone__invalid": "Enter an 8-digit phone number.",
+      "phone__taken": "This number already has an account. Please log in.",
+      "email__invalid": "That e-mail address doesn't look right.",
+      "email__taken": "This e-mail already has an account. Please log in.",
+      "identifier__invalid": "Enter an e-mail address or an 8-digit phone number.",
+      "too_short": "Use at least 8 characters.",
+      "needs_letter_and_digit": "Include at least one letter and one digit."
+    }
+  },
+  "mail": {
+    "welcome": {
+      "subject": "Welcome to ТАЛ",
+      "body": "Hello {name},\n\nThank you for joining ТАЛ. Your orders, addresses and wishlist are here: {link}\n\nТАЛ — a test shop"
+    },
+    "reset": {
+      "subject": "Your password reset link",
+      "body": "Hello {name},\n\nOpen this link to choose a new password. It works for {minutes} minutes:\n{link}\n\nIf you didn't ask for this, you can ignore this e-mail.\n\nТАЛ — a test shop",
+      "sms": "ТАЛ: reset your password at {link}"
+    }
+  },
+  "account": {
+    "title": "My account",
+    "hello": "Hello, {name}",
+    "points": "Loyalty points: {points}",
+    "logout": "Log out",
+    "welcome": "Your account is ready. Welcome!",
+    "resetDone": "Your password has been changed."
   }
 }

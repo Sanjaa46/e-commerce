@@ -3,10 +3,17 @@ import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
 /** The console frame: a quiet sidebar (docs/02 §10.10) and the page. */
-export async function LabShell({ active, children }: { active: "overview" | "glyphs"; children: ReactNode }) {
+export async function LabShell({
+  active,
+  children,
+}: {
+  active: "overview" | "outbox" | "glyphs";
+  children: ReactNode;
+}) {
   const t = await getTranslations("lab");
   const items = [
     { key: "overview", href: "/lab", label: t("nav.overview") },
+    { key: "outbox", href: "/lab/outbox", label: t("nav.outbox") },
     { key: "glyphs", href: "/lab/glyphs", label: t("nav.glyphs") },
   ] as const;
   return (

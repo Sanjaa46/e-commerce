@@ -1,0 +1,154 @@
+import { expect, test, type Page } from "@playwright/test";
+import { expectAccessible, labLogin } from "./helpers";
+
+/** A fictional number outside the fixtures' 9900 0001–0099, unique per run. */
+const freshPhone = () => `99001${String(Date.now()).slice(-3)}`;
+
+async function latestOutboxLink(page: Page, to: string): Promise<string> {
+  await labLogin(page);
+  await page.goto("/lab/outbox");
+  const item = page.locator(".outbox-item", { hasText: to }).first();
+  await expect(item).toBeVisible();
+  return (await item.locator(".outbox-link").getAttribute("href"))!;
+}
+
+test.describe("accounts (M2)", () => {
+  test("a test persona logs in with one click, and out again", async ({ page }) => {
+    await page.goto("/login");
+    await expectAccessible(page);
+    await expect(page.locator(".persona")).toHaveCount(6);
+    await page.locator(".persona", { hasText: "Батболд Ганбаатар" }).click();
+    await expect(page).toHaveURL(/\/account$/);
+    await expect(page.locator(".account-hello")).toContainText("Батболд Ганбаатар");
+    await expect(page.locator(".shell-icon-account[data-signed-in]")).toHaveCount(1);
+    await expect(page.locator('meta[name="googlebot"]')).toHaveAttribute("content", "noindex");
+    // Logged in, /login sends the visitor on.
+    await page.goto("/login");
+    await expect(page).toHaveURL(/\/account$/);
+    await page.getByRole("button", { name: "Гарах" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator(".shell-icon-account[data-signed-in]")).toHaveCount(0);
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test("a wrong password is refused without saying which part was wrong", async ({ page }) => {
+    await page.goto("/login");
+    await page.fill("#f-identifier", "batbold@example.mn");
+    await page.fill("#f-password", "not-the-password-1");
+    await page.getByRole("button", { name: "Нэвтрэх", exact: true }).click();
+    await expect(page.locator(".form-alert")).toContainText("таарахгүй");
+    await expect(page).toHaveURL(/\/login$/);
+    // A phone number works as the login name too.
+    await page.fill("#f-identifier", "9900 0012");
+    await page.fill("#f-password", "Tal-test-2026");
+    await page.getByRole("button", { name: "Нэвтрэх", exact: true }).click();
+    await expect(page).toHaveURL(/\/account$/);
+  });
+
+  test("the forms work without JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto("/login");
+    await page.fill("#f-identifier", "anna@example.mn");
+    await page.fill("#f-password", "wrong-password-2");
+    await page.getByRole("button", { name: "Нэвтрэх", exact: true }).click();
+    await expect(page).toHaveURL(/\/login\?e_form=invalid$/);
+    await expect(page.locator(".form-alert")).toBeVisible();
+    await page.locator(".persona", { hasText: "Anna Petersen" }).click();
+    await expect(page).toHaveURL(/\/account$/);
+    await context.close();
+  });
+
+  test("signup checks each field, creates the account and sends a welcome e-mail", async ({ page }) => {
+    await page.goto("/signup");
+    await expectAccessible(page);
+    await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+    await expect(page.locator("#f-name-error")).toBeVisible();
+    await expect(page.locator("#f-phone-error")).toBeVisible();
+    await expect(page.locator("#f-password-error")).toBeVisible();
+    await expect(page.locator("#f-name")).toBeFocused();
+    // A number that already has an account is refused.
+    await page.fill("#f-name", "Туршилт Хэрэглэгч");
+    await page.fill("#f-phone", "9900 0012");
+    await page.fill("#f-password", "short1");
+    await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+    await expect(page.locator("#f-phone-error")).toContainText("бүртгэл үүссэн");
+    await expect(page.locator("#f-password-error")).toContainText("8 тэмдэгт");
+    const phone = freshPhone();
+    const email = `new.${phone}@example.mn`;
+    await page.fill("#f-phone", phone);
+    await page.fill("#f-email", email);
+    await page.fill("#f-password", "Tal-signup-2026");
+    await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+    await expect(page).toHaveURL(/\/account\?welcome=1$/);
+    await expect(page.locator(".notice")).toBeVisible();
+    await expect(page.locator(".account-hello")).toContainText("Туршилт Хэрэглэгч");
+    await labLogin(page);
+    await page.goto("/lab/outbox");
+    await expect(page.locator(".outbox-item[data-kind=welcome]", { hasText: email })).toBeVisible();
+  });
+
+  test("a password reset goes through the outbox, works once, and ends older sessions", async ({ browser }) => {
+    // A new account, so the personas keep their documented password.
+    const setup = await browser.newContext();
+    const page = await setup.newPage();
+    const phone = freshPhone();
+    const email = `reset.${phone}@example.mn`;
+    await page.goto("/signup");
+    await page.fill("#f-name", "Сэргээх Туршилт");
+    await page.fill("#f-phone", phone);
+    await page.fill("#f-email", email);
+    await page.fill("#f-password", "Tal-before-2026");
+    await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+    await expect(page).toHaveURL(/\/account\?welcome=1$/);
+
+    const other = await browser.newContext();
+    const visitor = await other.newPage();
+    await visitor.goto("/forgot-password");
+    await visitor.fill("#f-identifier", email);
+    await visitor.getByRole("button", { name: "Холбоос илгээх" }).click();
+    await expect(visitor).toHaveURL(/\/forgot-password\?sent=1$/);
+    // The same answer for an address with no account.
+    await visitor.goto("/forgot-password");
+    await visitor.fill("#f-identifier", "nobody.here@example.mn");
+    await visitor.getByRole("button", { name: "Холбоос илгээх" }).click();
+    await expect(visitor).toHaveURL(/\/forgot-password\?sent=1$/);
+
+    const link = await latestOutboxLink(visitor, email);
+    expect(link).toMatch(/\/reset-password\/[A-Za-z0-9_-]{40,}$/);
+    await visitor.goto(link);
+    await expect(visitor.locator("h1")).toHaveText("Шинэ нууц үг");
+    await visitor.fill("#f-password", "Tal-after-2026");
+    await visitor.getByRole("button", { name: "Нууц үг солих" }).click();
+    await expect(visitor).toHaveURL(/\/account\?reset=1$/);
+    // Spent: the link no longer works.
+    await visitor.goto(link);
+    await expect(visitor.locator("h1")).toHaveText("Холбоос хүчингүй байна");
+    // The session started before the reset has ended.
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/login$/);
+    await setup.close();
+    await other.close();
+  });
+
+  test("a phone-only customer's reset link goes to the SMS outbox", async ({ page }) => {
+    await page.goto("/forgot-password");
+    await page.fill("#f-identifier", "99000034");
+    await page.getByRole("button", { name: "Холбоос илгээх" }).click();
+    await expect(page).toHaveURL(/\/forgot-password\?sent=1$/);
+    await labLogin(page);
+    await page.goto("/lab/outbox");
+    await expect(page.locator(".outbox-item[data-kind=password_reset]", { hasText: "9900 0034" })).toContainText(
+      "/reset-password/",
+    );
+  });
+
+  test("auth writes refuse cross-site requests", async ({ request }) => {
+    const response = await request.post("/api/auth/login", {
+      headers: { origin: "https://evil.example" },
+      form: { identifier: "batbold@example.mn", password: "Tal-test-2026" },
+    });
+    expect(response.status()).toBe(403);
+  });
+});
