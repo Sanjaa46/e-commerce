@@ -502,7 +502,11 @@
       "email__taken": "This e-mail already has an account. Please log in.",
       "identifier__invalid": "Enter an e-mail address or an 8-digit phone number.",
       "too_short": "Use at least 8 characters.",
-      "needs_letter_and_digit": "Include at least one letter and one digit."
+      "needs_letter_and_digit": "Include at least one letter and one digit.",
+      "invalid": "That value isn't valid.",
+      "building__too_short": "Please give the full address: district block, street, building.",
+      "form__too_many": "An account keeps up to 10 addresses.",
+      "current__wrong": "Your current password is not right."
     }
   },
   "mail": {
@@ -543,6 +547,47 @@
     "orders": {
       "title": "Orders",
       "items": "{count, plural, one {# item} other {# items}}"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "empty": "No saved addresses yet. Add one below.",
+      "untitled": "Address",
+      "default": "Default",
+      "khoroo": "khoroo {khoroo}",
+      "edit": "Edit",
+      "makeDefault": "Make default",
+      "delete": "Delete",
+      "add": "Add an address",
+      "editTitle": "Edit address",
+      "label": "Name (optional)",
+      "labelHint": "For example Home, Work",
+      "area": "District or province",
+      "khorooLabel": "Khoroo (optional)",
+      "building": "Address",
+      "buildingHint": "Block, street, building number",
+      "door": "Entrance, flat (optional)",
+      "doorHint": "For example entrance 2, flat 58",
+      "note": "Note for the courier (optional)",
+      "noteHint": "Door code, when to call, and so on",
+      "isDefault": "Make this my default address",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Address saved.",
+      "tooMany": "An account keeps up to {max} addresses."
+    },
+    "profile": {
+      "title": "Profile",
+      "details": "Contact details",
+      "locale": "Language of messages",
+      "localeHint": "E-mails and texts are sent in this language.",
+      "marketing": "Send me news of new collections and offers",
+      "save": "Save",
+      "saved": "Your details are saved.",
+      "password": "Change password",
+      "current": "Current password",
+      "passwordNote": "Changing your password logs you out on other devices.",
+      "changePassword": "Change password",
+      "passwordSaved": "Password changed. Other devices are logged out."
     }
   },
   "order": {

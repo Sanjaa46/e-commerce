@@ -10,6 +10,19 @@ async function loginAs(page: Page, persona: string) {
   await expect(page).toHaveURL(/\/account$/);
 }
 
+/** Signs up a new account in this page's context and returns its login details. */
+async function signUp(page: Page, name: string) {
+  const phone = freshPhone();
+  const password = "Tal-account-2026";
+  await page.goto("/signup");
+  await page.fill("#f-name", name);
+  await page.fill("#f-phone", phone);
+  await page.fill("#f-password", password);
+  await page.getByRole("button", { name: "Бүртгүүлэх" }).click();
+  await expect(page).toHaveURL(/\/account\?welcome=1$/);
+  return { phone, password };
+}
+
 async function latestOutboxLink(page: Page, to: string): Promise<string> {
   await labLogin(page);
   await page.goto("/lab/outbox");
@@ -178,6 +191,92 @@ test.describe("accounts (M2)", () => {
     await expect(page).toHaveURL(/\/login\?next=%2Faccount%2Forders%2FTAL-10023$/);
     await page.locator(".persona", { hasText: "Батболд Ганбаатар" }).click();
     await expect(page).toHaveURL(/\/account\/orders\/TAL-10023$/);
+  });
+
+  test("the address book adds, edits, changes the default and deletes", async ({ page }) => {
+    await signUp(page, "Хаяг Туршилт");
+    await page.goto("/account/addresses");
+    await expect(page.locator(".address-card")).toHaveCount(0);
+    await page.fill("#f-label", "Гэр");
+    await page.selectOption("#f-areaId", { label: "Баянзүрх" });
+    await page.getByRole("button", { name: "Хадгалах" }).click();
+    await expect(page.locator("#f-building-error")).toBeVisible();
+    await page.fill("#f-building", "13-р хороолол, 42-р байр");
+    await page.fill("#f-door", "2-р орц, 58 тоот");
+    await page.getByRole("button", { name: "Хадгалах" }).click();
+    await expect(page).toHaveURL(/\/account\/addresses\?saved=1$/);
+    await expect(page.locator(".address-card")).toHaveCount(1);
+    await expect(page.locator(".address-card[data-default]")).toContainText("Гэр");
+    // A second address; the first stays the default until asked.
+    await page.fill("#f-label", "Ажил");
+    await page.selectOption("#f-areaId", { label: "Сүхбаатар" });
+    await page.fill("#f-building", "Энхтайваны өргөн чөлөө 17/2");
+    await page.getByRole("button", { name: "Хадгалах" }).click();
+    await expect(page.locator(".address-card")).toHaveCount(2);
+    await expect(page.locator(".address-card[data-default]")).toContainText("Гэр");
+    await page.locator(".address-card", { hasText: "Ажил" }).getByRole("button", { name: "Үндсэн болгох" }).click();
+    await expect(page.locator(".address-card[data-default]")).toContainText("Ажил");
+    // Edit, then delete the default: the other address takes over.
+    await page.locator(".address-card", { hasText: "Гэр" }).getByRole("link", { name: "Засах" }).click();
+    await expect(page.locator("#f-building")).toHaveValue("13-р хороолол, 42-р байр");
+    await page.fill("#f-label", "Гэр 2");
+    await page.getByRole("button", { name: "Хадгалах" }).click();
+    await expect(page.locator(".address-card", { hasText: "Гэр 2" })).toHaveCount(1);
+    await page
+      .locator(".address-card", { hasText: "Ажил" })
+      .getByRole("button", { name: /Устгах/ })
+      .click();
+    await expect(page.locator(".address-card")).toHaveCount(1);
+    await expect(page.locator(".address-card[data-default]")).toContainText("Гэр 2");
+    await expectAccessible(page);
+  });
+
+  test("profile changes are saved; a new password ends the other sessions", async ({ browser }) => {
+    const a = await browser.newContext();
+    const page = await a.newPage();
+    const { phone, password } = await signUp(page, "Профайл Туршилт");
+    const b = await browser.newContext();
+    const other = await b.newPage();
+    await other.goto("/login");
+    await other.fill("#f-identifier", phone);
+    await other.fill("#f-password", password);
+    await other.getByRole("button", { name: "Нэвтрэх", exact: true }).click();
+    await expect(other).toHaveURL(/\/account$/);
+
+    await page.goto("/account/profile");
+    await expectAccessible(page);
+    await page.fill("#f-phone", "9900 0012");
+    await page
+      .locator("form", { has: page.locator("#f-name") })
+      .getByRole("button", { name: "Хадгалах" })
+      .click();
+    await expect(page.locator("#f-phone-error")).toContainText("бүртгэл үүссэн");
+    await page.fill("#f-phone", phone);
+    await page.fill("#f-name", "Профайл Шинэ");
+    await page.selectOption("#f-locale", "en");
+    await page
+      .locator("form", { has: page.locator("#f-name") })
+      .getByRole("button", { name: "Хадгалах" })
+      .click();
+    await expect(page).toHaveURL(/\/account\/profile\?saved=profile$/);
+    await expect(page.locator("#f-name")).toHaveValue("Профайл Шинэ");
+    await expect(page.locator("#f-locale")).toHaveValue("en");
+    await expect(page.locator(".shell-icon-account")).toHaveAttribute("aria-label", /Профайл/);
+
+    await page.fill("#f-current", "not-my-password-1");
+    await page.fill("#f-password", "Tal-changed-2026");
+    await page.getByRole("button", { name: "Нууц үг солих" }).click();
+    await expect(page.locator("#f-current-error")).toBeVisible();
+    await page.fill("#f-current", password);
+    await page.fill("#f-password", "Tal-changed-2026");
+    await page.getByRole("button", { name: "Нууц үг солих" }).click();
+    await expect(page).toHaveURL(/\/account\/profile\?saved=password$/);
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/account$/);
+    await other.goto("/account");
+    await expect(other).toHaveURL(/\/login$/);
+    await a.close();
+    await b.close();
   });
 
   test("auth writes refuse cross-site requests", async ({ request }) => {

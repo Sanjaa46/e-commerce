@@ -147,3 +147,54 @@ export function SubmitButton({ children }: { children: ReactNode }) {
     </button>
   );
 }
+
+export function SelectField({
+  name,
+  label,
+  options,
+  defaultValue,
+  required = false,
+  hint,
+}: {
+  name: string;
+  label: string;
+  options: { value: string; label: string }[];
+  defaultValue?: string;
+  required?: boolean;
+  hint?: string;
+}) {
+  const { errors, text } = useContext(FormContext);
+  const code = errors[name];
+  const id = `f-${name}`;
+  const described = [hint ? `${id}-hint` : null, code ? `${id}-error` : null].filter(Boolean).join(" ");
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <select
+        id={id}
+        name={name}
+        className="select"
+        defaultValue={defaultValue}
+        required={required}
+        aria-invalid={code ? true : undefined}
+        aria-describedby={described || undefined}
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      {hint ? (
+        <p id={`${id}-hint`} className="field-hint">
+          {hint}
+        </p>
+      ) : null}
+      {code ? (
+        <p id={`${id}-error`} className="field-msg">
+          {text(name, code)}
+        </p>
+      ) : null}
+    </div>
+  );
+}

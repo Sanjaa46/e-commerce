@@ -3965,3 +3965,52 @@
     color: var(--madder);
   }
 }
+
+@layer components {
+  .address-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 768px) {
+    .address-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .address-card {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+  }
+  .address-card[data-default] {
+    border-color: color-mix(in oklab, var(--oyu) 45%, var(--line));
+  }
+  .address-card p {
+    margin: 0;
+  }
+  .address-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 500;
+  }
+  .address-lines {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+  }
+  .address-actions form {
+    margin: 0;
+  }
+}
