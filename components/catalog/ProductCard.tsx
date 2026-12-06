@@ -32,27 +32,31 @@ export async function ProductCard({
     <article className="card" data-sku={card.sku} data-soldout={card.soldOut ? "" : undefined}>
       <Link href={localeHref(`/product/${card.slug}`, locale)} className="card-link">
         <div className="card-media">
-          {first ? (
-            <Image
-              src={first.path}
-              alt={first.alt}
-              fill
-              sizes={CARD_SIZES}
-              className="card-img card-img-a"
-              priority={priority !== false}
-              fetchPriority={priority === "lcp" ? "high" : undefined}
-            />
-          ) : null}
-          {second ? (
-            <Image
-              src={second.path}
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes={CARD_SIZES}
-              className="card-img card-img-b"
-            />
-          ) : null}
+          {/* An absolutely placed wrapper: hiding it until the page has loaded (D-038)
+              can never move the card. */}
+          <span className="card-picture">
+            {first ? (
+              <Image
+                src={first.path}
+                alt={first.alt}
+                fill
+                sizes={CARD_SIZES}
+                className="card-img card-img-a"
+                priority={priority !== false}
+                fetchPriority={priority === "lcp" ? "high" : undefined}
+              />
+            ) : null}
+            {second ? (
+              <Image
+                src={second.path}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes={CARD_SIZES}
+                className="card-img card-img-b"
+              />
+            ) : null}
+          </span>
           {card.badges.length > 0 ? (
             <ul className="card-badges">
               {card.badges.map((b) => (

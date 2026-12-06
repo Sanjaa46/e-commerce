@@ -67,15 +67,17 @@ export function Gallery({ images }: { images: Img[] }) {
               }}
               aria-label={`${t("zoom")}: ${img.alt}`}
             >
-              <Image
-                src={img.path}
-                alt={img.alt}
-                fill
-                priority={i === 0}
-                fetchPriority={i === 0 ? "high" : undefined}
-                sizes={i === 0 || i === 3 ? WIDE_SIZES : NARROW_SIZES}
-                className="gallery-img"
-              />
+              <span className="gallery-picture">
+                <Image
+                  src={img.path}
+                  alt={img.alt}
+                  fill
+                  priority={i === 0}
+                  fetchPriority={i === 0 ? "high" : undefined}
+                  sizes={i === 0 || i === 3 ? WIDE_SIZES : NARROW_SIZES}
+                  className="gallery-img"
+                />
+              </span>
               <span className="gallery-zoom-hint" aria-hidden="true">
                 <MagnifyingGlassPlus size={18} weight="light" />
               </span>

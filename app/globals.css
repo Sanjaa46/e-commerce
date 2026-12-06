@@ -243,8 +243,11 @@
     font-size: 14px;
     line-height: 1.5;
   }
+  /* One weight of Plex Mono (500) everywhere: it is the one face that is not variable, so
+     each weight is its own file (D-038). */
   .t-code {
     font-family: var(--font-mono-stack);
+    font-weight: 500;
     font-size: 13px;
     line-height: 1.5;
   }
@@ -2551,6 +2554,38 @@
   }
   .gallery-img {
     object-fit: cover;
+  }
+  .gallery-picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  /* Pictures below the first screen wait until the page has loaded or the visitor scrolls
+     or taps (`data-loaded`, components/shell/theme-script.ts): the first screen gets the
+     bandwidth (D-038). Their boxes keep their size, so nothing moves. */
+  html.js:not([data-loaded]) .gallery-item:nth-child(n + 2) .gallery-picture,
+  html.js:not([data-loaded]) .section .card-picture {
+    content-visibility: hidden;
+  }
+  @media (max-width: 767px) {
+    html.js:not([data-loaded]) .product-grid > li:nth-child(n + 5) .card-picture {
+      content-visibility: hidden;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    html.js:not([data-loaded]) .product-grid > li:nth-child(n + 7) .card-picture {
+      content-visibility: hidden;
+    }
+  }
+  @media (min-width: 1024px) {
+    html.js:not([data-loaded]) .product-grid > li:nth-child(n + 9) .card-picture {
+      content-visibility: hidden;
+    }
+  }
+  .card-picture {
+    position: absolute;
+    inset: 0;
+    display: block;
   }
   .gallery-zoom-hint {
     position: absolute;

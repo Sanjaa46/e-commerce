@@ -37,7 +37,7 @@ export const fontUi = Onest({
 
 export const fontMono = IBM_Plex_Mono({
   subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "500"],
+  weight: ["500"],
   display: "swap",
   preload: false,
   variable: "--font-mono-raw",

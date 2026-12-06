@@ -27,7 +27,7 @@ const FACES: {
     weights: [300, 400, 500],
   },
   { id: "ui", label: "ui", stack: "var(--font-ui-stack)", weights: [400, 500, 600] },
-  { id: "mono", label: "mono", stack: "var(--font-mono-stack)", weights: [400, 500] },
+  { id: "mono", label: "mono", stack: "var(--font-mono-stack)", weights: [500] },
 ];
 
 export default async function GlyphsPage() {
