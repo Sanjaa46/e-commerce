@@ -389,7 +389,12 @@
     "from": "from {price}",
     "oldPrice": "Was",
     "selected": "Selected: {value}",
-    "colorSoldOut": "{color} (sold out)"
+    "colorSoldOut": "{color} (sold out)",
+    "wishlist": {
+      "add": "Save to wishlist",
+      "saved": "Saved to your wishlist",
+      "loginFirst": "Log in to save"
+    }
   },
   "help": {
     "title": "Help",
@@ -588,6 +593,12 @@
       "passwordNote": "Changing your password logs you out on other devices.",
       "changePassword": "Change password",
       "passwordSaved": "Password changed. Other devices are logged out."
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "empty": "Your wishlist is empty. Use the ♡ on a product to save it.",
+      "browse": "Browse the shop",
+      "remove": "Remove"
     }
   },
   "order": {

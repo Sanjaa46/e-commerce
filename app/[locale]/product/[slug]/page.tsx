@@ -5,6 +5,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Breadcrumbs } from "@/components/catalog/Breadcrumbs";
 import { ProductCard } from "@/components/catalog/ProductCard";
 import { StickyBuy } from "@/components/product/StickyBuy";
+import { WishlistButton } from "@/components/product/WishlistButton";
+import { isWishlisted } from "@/lib/account/wishlist";
+import { currentCustomer } from "@/lib/auth/session";
 import { Stitch } from "@/components/ornaments/Stitch";
 import { BuyBox, type BuyVariant } from "@/components/product/BuyBox";
 import { Gallery } from "@/components/product/Gallery";
@@ -89,6 +92,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const p = await productBySlug(slug);
   if (!p) notFound();
   const t = await getTranslations("product");
+  const customer = await currentCustomer();
   const db = getDb();
   const variantIds = p.variants.map((v) => v.id);
   const [stock, storeRows, areaRows, reviewRows, trail, related] = await Promise.all([
@@ -201,7 +205,15 @@ export default async function ProductPage({ params, searchParams }: Props) {
           <Gallery images={images} />
           <div className="product-aside">
             <StickyBuy>
-              <p className="eyebrow">{trail.map((c) => (locale === "en" ? c.nameEn : c.nameMn)).join(" · ")}</p>
+              <div className="product-top">
+                <p className="eyebrow">{trail.map((c) => (locale === "en" ? c.nameEn : c.nameMn)).join(" · ")}</p>
+                <WishlistButton
+                  productId={p.id}
+                  initial={customer ? await isWishlisted(customer.id, p.id) : null}
+                  back={`/product/${slug}`}
+                  loginHref={localeHref(`/login?next=${encodeURIComponent(`/product/${slug}`)}`, locale)}
+                />
+              </div>
               <h1 className="t-h1 product-name">{name}</h1>
               <BuyBox
                 rating={

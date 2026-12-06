@@ -279,6 +279,36 @@ test.describe("accounts (M2)", () => {
     await b.close();
   });
 
+  test("♡ on a product saves it; the wishlist lists and removes it", async ({ page }) => {
+    await loginAs(page, "Батболд Ганбаатар");
+    await page.goto("/account/wishlist");
+    await expect(page.locator(".wishlist-grid > li")).toHaveCount(3);
+    await page.goto("/product/goviin-noolooran-tsamts");
+    const heart = page.locator(".wishlist-btn");
+    await expect(heart).toHaveAttribute("aria-pressed", "false");
+    await heart.click();
+    await expect(heart).toHaveAttribute("aria-pressed", "true");
+    await page.reload();
+    await expect(page.locator(".wishlist-btn")).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/account/wishlist");
+    await expect(page.locator(".wishlist-grid > li")).toHaveCount(4);
+    await expectAccessible(page);
+    await page
+      .locator(".wishlist-grid > li", { hasText: "Говийн ноолууран цамц" })
+      .getByRole("button", { name: /Хасах/ })
+      .click();
+    await expect(page.locator(".wishlist-grid > li")).toHaveCount(3);
+  });
+
+  test("logged out, ♡ leads to the login and back to the product", async ({ page }) => {
+    await page.goto("/product/goviin-noolooran-tsamts");
+    await page.locator(".wishlist-btn").click();
+    await expect(page).toHaveURL(/\/login\?next=%2Fproduct%2Fgoviin-noolooran-tsamts$/);
+    await page.locator(".persona", { hasText: "Сараа Дорж" }).click();
+    await expect(page).toHaveURL(/\/product\/goviin-noolooran-tsamts$/);
+    await expect(page.locator(".wishlist-btn")).toHaveAttribute("aria-pressed", "false");
+  });
+
   test("auth writes refuse cross-site requests", async ({ request }) => {
     const response = await request.post("/api/auth/login", {
       headers: { origin: "https://evil.example" },

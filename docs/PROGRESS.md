@@ -192,8 +192,9 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - [x] Mock auth: `/login` with a persona picker (the fixture customers), `/signup`, `/forgot-password` and
       `/reset-password/[token]` through the outbox at `/lab/outbox`; scrypt passwords, signed httpOnly session
       cookie that a password change ends (D-034 to D-036); the header shows who is logged in
-- [ ] Account area: `/account`, `/account/orders[/number]`, `/account/addresses`, `/account/profile`,
-      `/account/wishlist`
+- [x] Account area: `/account` (points, latest orders), `/account/orders[/number]` (timeline, tracking,
+      «Захиалгын талаар асуух»), `/account/addresses`, `/account/profile` (password change ends other sessions),
+      `/account/wishlist` with ♡ on the product page (D-037)
 - [ ] `/checkout`: contact → delivery → payment → review, as a guest or logged in; promo codes; the shared delivery
       quote
 - [ ] `/checkout/pay/[number]` mock gateway: QPay QR with «Төлсөн болгох» in /lab; cards 4242 4242 4242 4242

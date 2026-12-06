@@ -4014,3 +4014,25 @@
     margin: 0;
   }
 }
+
+@layer components {
+  .product-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -10px 0 -10px;
+  }
+  .wishlist-form {
+    margin: 0;
+  }
+  .wishlist-btn {
+    color: var(--ink);
+  }
+  .wishlist-btn[data-saved] {
+    color: var(--madder);
+  }
+  .wishlist-remove {
+    margin: 6px 0 0;
+  }
+}
