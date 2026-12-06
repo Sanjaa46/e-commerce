@@ -17,7 +17,17 @@ export async function OrderStatusBadge({ status }: { status: string }) {
  * One order as the customer sees it: progress, lines at the price they were bought
  * at, delivery and tracking, payment, totals, and «Захиалгын талаар асуух».
  */
-export async function OrderView({ detail, locale }: { detail: OrderDetail; locale: Locale }) {
+export async function OrderView({
+  detail,
+  locale,
+  headingLevel = 2,
+}: {
+  detail: OrderDetail;
+  locale: Locale;
+  /** 3 where the page already gives the order its own h2 (the order tracker). */
+  headingLevel?: 2 | 3;
+}) {
+  const H = headingLevel === 3 ? "h3" : "h2";
   const t = await getTranslations("order");
   const { order, lines, events, payments, area } = detail;
   const payment = payments.at(-1) ?? null;
@@ -30,9 +40,9 @@ export async function OrderView({ detail, locale }: { detail: OrderDetail; local
       </p>
 
       <section className="order-block" aria-labelledby="order-progress">
-        <h2 id="order-progress" className="t-h3 order-block-title">
+        <H id="order-progress" className="t-h3 order-block-title">
           {t("progress")}
-        </h2>
+        </H>
         <ol className="timeline">
           {events.map((e) => (
             <li key={e.id} data-status={e.status}>
@@ -51,9 +61,9 @@ export async function OrderView({ detail, locale }: { detail: OrderDetail; local
       </section>
 
       <section className="order-block" aria-labelledby="order-items">
-        <h2 id="order-items" className="t-h3 order-block-title">
+        <H id="order-items" className="t-h3 order-block-title">
           {t("items")}
-        </h2>
+        </H>
         <ul className="order-lines">
           {lines.map((line) => (
             <li key={line.id} className="order-line">
@@ -96,9 +106,9 @@ export async function OrderView({ detail, locale }: { detail: OrderDetail; local
 
       <div className="order-columns">
         <section className="order-block" aria-labelledby="order-delivery">
-          <h2 id="order-delivery" className="t-h3 order-block-title">
+          <H id="order-delivery" className="t-h3 order-block-title">
             {t("delivery")}
-          </h2>
+          </H>
           <p>
             {order.deliveryType === "pickup" ? t("pickup") : t("courier")}
             {area ? ` · ${locale === "en" ? area.nameEn : area.name}` : null}
@@ -128,9 +138,9 @@ export async function OrderView({ detail, locale }: { detail: OrderDetail; local
         </section>
 
         <section className="order-block" aria-labelledby="order-payment">
-          <h2 id="order-payment" className="t-h3 order-block-title">
+          <H id="order-payment" className="t-h3 order-block-title">
             {t("payment")}
-          </h2>
+          </H>
           <p>
             {t(`method.${order.paymentMethod}`)}
             {payment?.cardLast4 ? <span className="t-code"> •••• {payment.cardLast4}</span> : null}

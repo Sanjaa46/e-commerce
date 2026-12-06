@@ -4392,3 +4392,463 @@
     margin: 0;
   }
 }
+
+/* Mock payment (docs/02 §10.6) — the gateway, its three panels, and the lab's side */
+@layer components {
+  .pay-page {
+    padding-block: 24px 64px;
+  }
+  .pay-head {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .pay-head > * {
+    margin: 0;
+  }
+  .pay-amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    margin-top: 8px;
+  }
+  .pay-amount strong {
+    font: 400 clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem) / 1.1 var(--font-display-stack);
+    color: var(--ink);
+  }
+  .pay .checkout-main {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  /* The method switch: three felt swatches; the chosen one is sewn underneath */
+  .pay-switch {
+    display: grid;
+    gap: 10px;
+  }
+  .pay-switch > h2 {
+    margin: 0;
+  }
+  .pay-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pay-methods form {
+    margin: 0;
+  }
+  .pay-method {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+    color: var(--ink);
+    font: 500 15px/1.2 var(--font-ui-stack);
+  }
+  button.pay-method {
+    cursor: pointer;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+  button.pay-method:hover {
+    border-color: var(--stone);
+    background: var(--fleece);
+  }
+  button.pay-method:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .pay-method[aria-current] {
+    border-color: var(--oyu);
+    box-shadow: inset 0 0 0 1px var(--oyu);
+  }
+  .pay-method[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 6px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--oyu) 0 6px, transparent 6px 10px);
+  }
+
+  .pay-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    min-width: 0;
+    padding: 20px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  @media (min-width: 480px) {
+    .pay-panel {
+      padding: 28px;
+    }
+  }
+  .pay-panel > h2,
+  .pay-panel p {
+    margin: 0;
+  }
+  .pay-panel .notice {
+    margin: 0;
+  }
+  .pay-lead {
+    color: var(--stone);
+  }
+  .pay-form {
+    display: grid;
+    gap: 18px;
+  }
+  .field-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .pay-aside-form {
+    margin: 0;
+  }
+
+  /* QPay: a white square of felt with a camel thread around it, and the clock */
+  .qpay {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 640px) {
+    .qpay {
+      grid-template-columns: 216px minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+  .qpay-code {
+    width: min(216px, 100%);
+    padding: 14px;
+    border-radius: 2px;
+    background: #fff;
+    outline: 1.5px dashed var(--camel);
+    outline-offset: 6px;
+    margin: 7px;
+    justify-self: center;
+  }
+  .qpay-code svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .qpay-side {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .pay-watch {
+    display: grid;
+    gap: 10px;
+    justify-items: start;
+  }
+  .pay-watch .btn[aria-disabled="true"] {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .pay-timer {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    font-size: 13px;
+    color: var(--stone);
+  }
+  .pay-clock {
+    font: 500 30px/1.1 var(--font-mono-stack);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .pay-watch-msg {
+    min-height: 1.4em;
+    margin: 0;
+    font-size: 14px;
+    color: var(--stone);
+  }
+
+  /* Card: the test numbers sit under the form — number over outcome on a phone, one row wider */
+  .test-cards {
+    display: grid;
+    gap: 10px;
+  }
+  .test-cards-title {
+    margin: 0;
+    font: 600 12px/1.4 var(--font-ui-stack);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--camel-deep);
+  }
+  .test-card-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .test-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 56px;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .test-card-number {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .test-card-outcome {
+    grid-column: 1;
+    color: var(--stone);
+  }
+  .test-card-fill {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  @media (min-width: 560px) {
+    .test-card {
+      grid-template-columns: 11.5em minmax(0, 1fr) auto;
+      min-height: 48px;
+    }
+    .test-card-outcome {
+      grid-column: 2;
+    }
+    .test-card-fill {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+  html:not(.js) .test-card-fill,
+  html:not(.js) .copy-btn {
+    display: none;
+  }
+
+  /* Transfer: what to type into the bank's app, each with ⧉ */
+  .transfer-details {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+  .transfer-details > div {
+    display: grid;
+    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .transfer-details dt {
+    font-size: 14px;
+    color: var(--stone);
+  }
+  .transfer-details dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin: 0;
+  }
+  .transfer-value {
+    font-weight: 500;
+  }
+  .transfer-value.t-code {
+    font-size: 15px;
+  }
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: none;
+    color: var(--oyu);
+    font: 500 13px/1 var(--font-ui-stack);
+    cursor: pointer;
+  }
+  .copy-btn:hover {
+    border-color: var(--line);
+  }
+  .copy-btn:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 1px;
+  }
+  .copy-btn[data-copied] {
+    color: var(--moss);
+  }
+  .pay-received {
+    display: grid;
+    gap: 12px;
+  }
+  .input-file {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px dashed var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+    font: 400 15px/1.3 var(--font-ui-stack);
+  }
+  .input-file:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .input-file[aria-invalid="true"] {
+    border-color: var(--madder);
+  }
+  .input-file::file-selector-button {
+    margin-inline-end: 12px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 14px/1 var(--font-ui-stack);
+    cursor: pointer;
+  }
+
+  /* The shop's side, for testers: an ochre-tacked note under the panel */
+  .pay-lab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px dashed var(--ochre);
+    border-radius: 2px;
+  }
+  .pay-lab > p {
+    margin: 0 auto 0 0;
+  }
+  .pay-lab form {
+    margin: 0;
+  }
+
+  .pay-summary .t-small {
+    margin: 0;
+  }
+  .pay-lines {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+  .pay-lines li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pay-line-price {
+    white-space: nowrap;
+  }
+  .pay-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .pay-summary-total strong {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .result-watch {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .result-watch > p {
+    margin: 0;
+  }
+
+  /* Order tracking */
+  .track-page {
+    display: grid;
+    gap: 40px;
+    padding-block: 32px 64px;
+  }
+  .track-card {
+    width: 100%;
+    max-width: 480px;
+  }
+  .track-card > .t-small {
+    margin: 16px 0 0;
+  }
+  .track-result {
+    display: grid;
+    gap: 16px;
+    max-width: 860px;
+  }
+  .track-result > h2 {
+    margin: 0;
+  }
+
+  /* /lab/payments */
+  .lab-pay-list {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lab-pay {
+    display: grid;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  @media (min-width: 900px) {
+    .lab-pay {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+  .lab-pay-main {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  .lab-pay-main p {
+    margin: 0;
+  }
+  .lab-pay-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .lab-pay-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lab-pay-actions form {
+    margin: 0;
+  }
+}

@@ -1,27 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-import { expectAccessible, labLogin } from "./helpers";
-
-const GOBI = "/product/goviin-noolooran-tsamts";
-/** A fictional number outside the fixtures' 9900 0001–0099, unique per run. */
-const freshPhone = () => `99002${String(Date.now()).slice(-3)}`;
-
-async function addToBag(page: Page, path = GOBI, size: string | null = "S") {
-  await page.goto(path);
-  if (size) await page.locator(".size-chip", { hasText: new RegExp(`^${size}$`) }).click();
-  await page.locator(".buy-add").click();
-  await expect(page.locator(".cart-drawer")).toBeVisible();
-  await page.keyboard.press("Escape");
-}
-
-async function loginAs(page: Page, persona: string) {
-  await page.goto("/login");
-  await page.locator(".persona", { hasText: persona }).click();
-  await expect(page).toHaveURL(/\/account$/);
-}
-
-const cont = (page: Page) =>
-  page.locator(".checkout-step[data-active] .step-nav").getByRole("button", { name: "Үргэлжлүүлэх" });
-const place = (page: Page) => page.getByRole("button", { name: /Захиалга баталгаажуулах/ });
+import { expect, test } from "@playwright/test";
+import { addToBag, cont, expectAccessible, freshPhone, labLogin, loginAs, place } from "./helpers";
 
 test.describe("checkout (M2.3)", () => {
   test("a guest's cash-on-delivery order: each step checks itself, the order is confirmed", async ({ page }) => {

@@ -10,7 +10,12 @@ describe("passwords (scrypt)", () => {
     expect(hash).toMatch(/^scrypt\$16384\$8\$1\$/);
     expect(await verifyPassword("Tal-test-2026", hash)).toBe(true);
     expect(await verifyPassword("tal-test-2026", hash)).toBe(false);
-    expect(await verifyPassword("Tal-test-2026", hash.replace(/.$/, "A"))).toBe(false);
+    // Change one character well inside the key. (The last base64url character carries padding
+    // bits, so swapping it can leave the decoded key unchanged: that made this test flaky.)
+    const at = hash.length - 10;
+    const tampered = `${hash.slice(0, at)}${hash[at] === "A" ? "B" : "A"}${hash.slice(at + 1)}`;
+    expect(tampered).not.toBe(hash);
+    expect(await verifyPassword("Tal-test-2026", tampered)).toBe(false);
     expect(await verifyPassword("x", "not-a-hash")).toBe(false);
   });
 

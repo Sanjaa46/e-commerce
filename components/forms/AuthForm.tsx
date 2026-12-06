@@ -17,12 +17,15 @@ const FormContext = createContext<Ctx>({ errors: {}, busy: false, text: (_f, cod
 export function AuthForm({
   action,
   className,
+  encType,
   errors: initial = {},
   messages,
   children,
 }: {
   action: string;
   className?: string;
+  /** `multipart/form-data` for a file (scripts send FormData either way). */
+  encType?: "multipart/form-data";
   errors?: Errors;
   /** Error texts by `field.code` or `code`, from the server page. */
   messages: Record<string, string>;
@@ -71,6 +74,7 @@ export function AuthForm({
         ref={form}
         action={action}
         method="post"
+        encType={encType}
         className={className}
         onSubmit={onSubmit}
         noValidate
@@ -122,6 +126,47 @@ export function AuthField({
         inputMode={inputMode}
         required={required}
         defaultValue={defaultValue}
+        aria-invalid={code ? true : undefined}
+        aria-describedby={described || undefined}
+      />
+      {hint ? (
+        <p id={`${id}-hint`} className="field-hint">
+          {hint}
+        </p>
+      ) : null}
+      {code ? (
+        <p id={`${id}-error`} className="field-msg">
+          {text(name, code)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function FileField({
+  name,
+  label,
+  hint,
+  accept,
+}: {
+  name: string;
+  label: string;
+  hint?: string;
+  accept: string;
+}) {
+  const { errors, text } = useContext(FormContext);
+  const code = errors[name];
+  const id = `f-${name}`;
+  const described = [hint ? `${id}-hint` : null, code ? `${id}-error` : null].filter(Boolean).join(" ");
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        name={name}
+        type="file"
+        className="input-file"
+        accept={accept}
         aria-invalid={code ? true : undefined}
         aria-describedby={described || undefined}
       />

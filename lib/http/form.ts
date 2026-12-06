@@ -37,6 +37,47 @@ export function formErrors(request: Request, back: string, errors: FieldErrors):
   return seeOther(`${url.pathname}${url.search}`);
 }
 
+/** The first problem per field from a zod error; messages that are codes pass through. */
+export function zodFieldErrors(error: { issues: { path: PropertyKey[]; message: string }[] }): FieldErrors {
+  const errors: FieldErrors = {};
+  for (const issue of error.issues) {
+    const field = String(issue.path[0] ?? "form");
+    if (!errors[field]) errors[field] = /^[a-z_]{1,40}$/.test(issue.message) ? issue.message : "invalid";
+  }
+  return errors;
+}
+
+/**
+ * The request's form, refusing bodies over `limit` bytes however they arrive (declared
+ * Content-Length or chunked): `request.formData()` alone would buffer any size. Returns
+ * "too_large", or null for a body that is not a form.
+ */
+export async function cappedFormData(request: Request, limit: number): Promise<FormData | "too_large" | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > limit) return "too_large";
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => undefined);
+      return "too_large";
+    }
+    chunks.push(value);
+  }
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  const type = request.headers.get("content-type") ?? "";
+  return new Response(body, { headers: { "content-type": type } }).formData().catch(() => null);
+}
+
 export const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Error codes from a redirected plain-form submission (`?e_field=code`). */

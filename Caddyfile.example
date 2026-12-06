@@ -10,8 +10,17 @@ shop-test.example.mn {
 		health_interval 30s
 	}
 
-	# Webhooks and tools must answer quickly; keep request bodies small.
-	request_body /api/* {
+	# Webhooks and tools must answer quickly; keep request bodies small. Transfer receipts
+	# (up to 5 MB, checked again by the app) are the one larger upload.
+	@receipt path_regexp ^/api/pay/[^/]+/receipt$
+	request_body @receipt {
+		max_size 6MB
+	}
+	@api {
+		path /api/*
+		not path_regexp ^/api/pay/[^/]+/receipt$
+	}
+	request_body @api {
 		max_size 2MB
 	}
 

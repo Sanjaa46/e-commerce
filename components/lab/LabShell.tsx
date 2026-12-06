@@ -7,12 +7,13 @@ export async function LabShell({
   active,
   children,
 }: {
-  active: "overview" | "outbox" | "glyphs";
+  active: "overview" | "payments" | "outbox" | "glyphs";
   children: ReactNode;
 }) {
   const t = await getTranslations("lab");
   const items = [
     { key: "overview", href: "/lab", label: t("nav.overview") },
+    { key: "payments", href: "/lab/payments", label: t("nav.payments") },
     { key: "outbox", href: "/lab/outbox", label: t("nav.outbox") },
     { key: "glyphs", href: "/lab/glyphs", label: t("nav.glyphs") },
   ] as const;

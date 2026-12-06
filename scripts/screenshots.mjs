@@ -38,6 +38,36 @@ async function fillBag(page) {
   await page.locator(".cart-drawer").waitFor();
 }
 
+/**
+ * A guest's order for the scarf (untracked stock, so shots never sell it out), delivered in
+ * Sükhbaatar; returns the order number from the pay or result page it lands on.
+ */
+async function placeOrder(page, payment) {
+  await page.goto(`${base}/product/noolooran-oroolt-classic`);
+  await page.locator(".buy-add").click();
+  await page.locator(".cart-drawer").waitFor();
+  await page.goto(`${base}/checkout`);
+  await page.fill("#co-phone", `9900${2000 + Math.floor(Math.random() * 8000)}`);
+  await page.fill("#co-name", "Туршилт Хэрэглэгч");
+  const next = () =>
+    page.locator(".checkout-step[data-active] .step-nav").getByRole("button", { name: "Үргэлжлүүлэх" }).click();
+  await next();
+  await page.selectOption("#co-areaId", "sukhbaatar");
+  await page.fill("#co-building", "Энхтайваны өргөн чөлөө 1");
+  await next();
+  await page.locator(`input[name=payment][value=${payment}]`).check();
+  await next();
+  await page.getByRole("button", { name: /Захиалга баталгаажуулах/ }).click();
+  await page.waitForURL(/\/checkout\/(pay|result)\/TAL-/);
+  return new URL(page.url()).pathname.split("/").pop();
+}
+
+async function labLogin(page) {
+  await page.goto(`${base}/lab/login?next=/lab`);
+  await page.fill("#passcode", process.env.E2E_LAB_PASSCODE ?? "tal-lab-e2e");
+  await Promise.all([page.waitForURL(/\/lab(\?|$)/), page.click("button[type=submit]")]);
+}
+
 const PAGES = [
   { name: "home", path: "/" },
   { name: "catalog", path: "/catalog/emegtei" },
@@ -61,6 +91,32 @@ const PAGES = [
   { name: "checkout", path: "/checkout", before: fillBag },
   { name: "login", path: "/login" },
   { name: "signup", path: "/signup" },
+  // M2.4: `before` returns the path when it depends on the order it placed.
+  { name: "pay-qpay", before: async (page) => `/checkout/pay/${await placeOrder(page, "qpay")}` },
+  { name: "pay-card", before: async (page) => `/checkout/pay/${await placeOrder(page, "card")}` },
+  { name: "pay-transfer", before: async (page) => `/checkout/pay/${await placeOrder(page, "transfer")}` },
+  {
+    name: "result-paid",
+    before: async (page) => {
+      const number = await placeOrder(page, "card");
+      await page.locator(".test-card", { hasText: "4242" }).getByRole("button").click();
+      await page.locator(".card-form button[type=submit]").click();
+      await page.waitForURL(/\/checkout\/result\//);
+      return `/checkout/result/${number}`;
+    },
+  },
+  { name: "track", before: async (page) => `/order/track?number=${await placeOrder(page, "cod")}` },
+  {
+    name: "lab-payments",
+    widths: [768, 1280, 1600],
+    // /lab never loads the widget (docs/03 §1.1), so it has no lane; checked below instead.
+    lane: false,
+    before: async (page) => {
+      await placeOrder(page, "transfer");
+      await labLogin(page);
+      return "/lab/payments";
+    },
+  },
 ].filter((p) => !only || only.split(",").includes(p.name));
 
 /**
@@ -166,8 +222,8 @@ for (const spec of PAGES) {
       const errors = [];
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(e.message));
-      if (spec.before) await spec.before(page);
-      await page.goto(`${base}${spec.path}`, { waitUntil: "networkidle" });
+      const placed = spec.before ? await spec.before(page) : undefined;
+      await page.goto(`${base}${placed ?? spec.path}`, { waitUntil: "networkidle" });
       if (spec.after) await spec.after(page);
       await page.evaluate(() => document.fonts.ready);
       const where = `${spec.name} ${width} ${theme}${corner === "left" ? " (left corner)" : ""}`;
@@ -177,13 +233,19 @@ for (const spec of PAGES) {
         problems.push(`${where}: the left corner was not applied, so this shot proves nothing about it`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       if (overflow > 0) problems.push(`${where}: scrolls sideways by ${overflow}px`);
-      const intruders = await page.evaluate(laneIntruders, corner);
-      if (intruders.length) problems.push(`${where}: in the widget lane: ${intruders.join(", ")}`);
-      // Again further down the page, where sticky UI (buy box, filter column, add bar) is stuck.
-      await page.evaluate(() => window.scrollTo(0, Math.min(900, document.documentElement.scrollHeight)));
-      await page.waitForTimeout(150);
-      const later = await page.evaluate(laneIntruders, corner);
-      if (later.length) problems.push(`${where}, scrolled: in the widget lane: ${later.join(", ")}`);
+      if (spec.lane === false) {
+        // A page exempt from the lane must really have no widget.
+        const widget = await page.evaluate(() => Boolean(window.Voicollo || document.getElementById("voicollo-stub")));
+        if (widget) problems.push(`${where}: the widget is on a page that should have none`);
+      } else {
+        const intruders = await page.evaluate(laneIntruders, corner);
+        if (intruders.length) problems.push(`${where}: in the widget lane: ${intruders.join(", ")}`);
+        // Again further down the page, where sticky UI (buy box, filter column, add bar) is stuck.
+        await page.evaluate(() => window.scrollTo(0, Math.min(900, document.documentElement.scrollHeight)));
+        await page.waitForTimeout(150);
+        const later = await page.evaluate(laneIntruders, corner);
+        if (later.length) problems.push(`${where}, scrolled: in the widget lane: ${later.join(", ")}`);
+      }
       for (const e of errors) problems.push(`${where}: console: ${e}`);
       files.push(file);
       await context.close();

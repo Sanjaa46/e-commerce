@@ -366,7 +366,8 @@ async function notifyPlaced(o: {
   locale: Locale;
 }) {
   const t = await getTranslations({ locale: o.locale, namespace: "mail.order" });
-  const link = absoluteUrl(localeHref(`/checkout/result/${o.number}`, o.locale));
+  // The tracker opens the order on any device (number + phone); this browser already has it.
+  const link = absoluteUrl(localeHref(`/order/track?number=${o.number}`, o.locale));
   const values = {
     name: o.name,
     number: o.number,

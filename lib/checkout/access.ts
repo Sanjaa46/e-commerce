@@ -1,7 +1,11 @@
 import "server-only";
+import { eq } from "drizzle-orm";
 import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { secretKey } from "@/lib/auth/secrets";
+import { currentCustomer } from "@/lib/auth/session";
+import { getDb } from "@/lib/db/client";
+import { orders } from "@/lib/db/schema";
 import { isHttps } from "@/lib/http/request";
 
 /*
@@ -11,6 +15,8 @@ import { isHttps } from "@/lib/http/request";
  */
 
 export const ORDERS_COOKIE = "tal_orders";
+/** `TAL-10057` */
+export const ORDER_NUMBER = /^TAL-\d{4,8}$/;
 const TTL_SECONDS = 60 * 60 * 24 * 30;
 const KEEP = 10;
 
@@ -48,4 +54,13 @@ export async function ordersCookie(request: Request, number: string): Promise<st
 export async function canViewOrder(order: { number: string; customerId: string | null }, customerId: string | null) {
   if (customerId && order.customerId === customerId) return true;
   return (await ordersFromCookie()).includes(order.number);
+}
+
+/** The order, if this visitor may see it (its customer, or the browser that placed or tracked it). */
+export async function findVisibleOrder(number: string) {
+  if (!ORDER_NUMBER.test(number)) return null;
+  const order = await getDb().select().from(orders).where(eq(orders.number, number)).get();
+  if (!order) return null;
+  const customer = await currentCustomer();
+  return (await canViewOrder(order, customer?.id ?? null)) ? order : null;
 }

@@ -25,6 +25,13 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   D-019; trimming them belongs to M5.
 - Product pictures are generated drawings, not photographs (D-007); the list is below.
 - Цагаан сар 2027 dates are an assumption (D-013).
+- Unpaid orders are never cancelled when their payment window ends, so their stock stays taken until a data reset;
+  cancelling belongs with /admin (M3).
+- The Caddyfile's new rule for receipt uploads (6 MB on `/api/pay/*/receipt`, 2 MB for the rest of `/api`) follows
+  Caddy's documented matcher syntax but has not been run through Caddy here (no Docker or Caddy binary in this
+  environment); `caddy validate` belongs to the deploy check (M5).
+- Login and the order tracker slow a miss down (300 ms and 400 ms) but have no per-address rate limit yet; M5's
+  hardening adds one.
 
 ## M0 · Scaffold
 
@@ -198,10 +205,15 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - [x] `/checkout`: contact → delivery → payment → review, as a guest or logged in (saved addresses, «Бүртгэл
       үүсгэх»); promo codes re-checked at placement; the shared delivery quote; cash on delivery only in Ulaanbaatar;
       gift cards by e-mail; one-transaction order creation; `/checkout/result/[number]` (D-039, D-040)
-- [ ] `/checkout/pay/[number]` mock gateway: QPay QR with «Төлсөн болгох» in /lab; cards 4242 4242 4242 4242
-      succeeds, 4000 0000 0000 0002 is declined, 4000 0000 0000 3220 asks for 3-D Secure (OTP 123456),
-      4000 0000 0000 9995 stays pending; bank transfer with a receipt upload; cash on delivery in Ulaanbaatar
-      districts only
-- [ ] `/checkout/result/[number]`: paid, pending, failed (a declined card can try again)
-- [ ] `/order/track` by order number and phone; order e-mails into the outbox
-- [ ] e2e: guest and logged-in purchases with each payment method; a declined card recovers; axe on every step
+- [x] `/checkout/pay/[number]` mock gateway: QPay QR with a 15-minute countdown and «Төлсөн болгох» in /lab; cards
+      4242 4242 4242 4242 succeeds, 4000 0000 0000 0002 is declined, 4000 0000 0000 3220 asks for 3-D Secure
+      (OTP 123456), 4000 0000 0000 9995 stays pending; bank transfer with details to copy and a receipt upload;
+      cash on delivery in Ulaanbaatar districts only; «Өөр аргаар төлөх» (D-041 to D-043)
+- [x] `/checkout/result/[number]`: paid, pending, held by the bank, receipt received, failed (a declined card can try
+      again), cancelled; waiting pages update themselves
+- [x] `/lab/payments`: waiting QPay, transfers (receipts) and held cards, «Төлсөн болгох» / «Амжилтгүй болгох»
+- [x] `/order/track` by order number and phone (D-044); order e-mails and texts into the outbox: placed, paid,
+      payment not confirmed (D-045)
+- [x] e2e: guest and logged-in purchases with each payment method; a declined card recovers; 3-D Secure; the lab
+      settles QPay, transfers and held cards; no-JS card payment; access to other people's orders refused; tracking;
+      axe on every step

@@ -116,7 +116,8 @@
       "glyphs": "Glyph check",
       "store": "To the shop",
       "logout": "Log out",
-      "outbox": "Outbox"
+      "outbox": "Outbox",
+      "payments": "Payments"
     },
     "login": {
       "title": "Log in to the test console",
@@ -191,6 +192,29 @@
       "link": "Link",
       "open": "Open",
       "body_label": "Message"
+    },
+    "payments": {
+      "title": "Payments",
+      "body": "QPay payments, bank transfers and cards held by the bank that are waiting. «Mark as paid» pays the order, the customer's page updates by itself, and the e-mail and text land in the Outbox.",
+      "pending": "Waiting",
+      "recent": "Recently settled",
+      "empty": "No payments are waiting.",
+      "none": "None yet.",
+      "stage": {
+        "fresh": "Waiting for the customer",
+        "otp": "Waiting for the 3-D Secure code",
+        "bank": "Held by the bank",
+        "receipt": "Receipt received"
+      },
+      "expired": "expired",
+      "until": "until {date}",
+      "receipt": "View receipt",
+      "replaced": "replaced by another method",
+      "done": {
+        "paid": "Payment #{id} marked as paid.",
+        "failed": "Payment #{id} marked as failed.",
+        "stale": "Payment #{id} was already settled."
+      }
     }
   },
   "catalog": {
@@ -535,6 +559,19 @@
       },
       "footer": "See your order here: {link}\n\nТАЛ — a test shop",
       "sms": "ТАЛ: order {number} received. Total {total}."
+    },
+    "paid": {
+      "subject": "Order {number}: payment received",
+      "body": "Hello {name},\n\nWe have received the {total} payment for order {number}. We have started preparing it and will text you when it ships.\n\nTrack your order here: {link}\n\nTAL — a test shop",
+      "sms": "TAL: payment of {total} for order {number} received. Thank you!"
+    },
+    "failed": {
+      "subject": "Order {number}: payment not confirmed",
+      "body": "Hello {name},\n\nThe payment for order {number} could not be confirmed, so the order is still waiting for payment. To pay again, open your order here: {link}\n\nIf you have a question, write to us in the site's chat.\n\nTAL — a test shop",
+      "sms": "TAL: the payment for order {number} was not confirmed. Pay again: {link}"
+    },
+    "otp": {
+      "sms": "Test Bank: your one-time code to pay {total} to TAL LLC is {code}. Do not share it with anyone."
     }
   },
   "account": {
@@ -800,6 +837,145 @@
     "failed": {
       "title": "The payment did not go through",
       "body": "No money was taken. Please try another card or another way to pay."
+    },
+    "otp": {
+      "title": "Confirmation not finished",
+      "body": "The card's 3-D Secure code has not been entered yet. Continue to enter it."
+    },
+    "bank": {
+      "title": "The bank is checking the payment",
+      "body": "The card payment is with the bank. Once it is confirmed this page updates and we will text you."
+    },
+    "receipt": {
+      "title": "We have your receipt",
+      "body": "We will confirm once the transfer arrives, usually within an hour during working hours."
+    },
+    "closed": {
+      "title": "Order cancelled",
+      "body": "This order has been cancelled, so no payment is due. If you have a question, write to us in the chat."
+    },
+    "continue": "Continue",
+    "watching": "This page updates by itself once the payment arrives."
+  },
+  "pay": {
+    "title": "Payment",
+    "lead": "A test payment: no real money is taken.",
+    "methods": "Payment method",
+    "switch": "Pay another way",
+    "current": "selected",
+    "method": {
+      "qpay": "QPay",
+      "card": "Card",
+      "transfer": "Transfer"
+    },
+    "summary": "Order",
+    "amount": "Amount due",
+    "payBy": "Pay by",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "details": "Order details",
+    "lastFailed": "The last attempt failed: {reason}. Nothing was charged, so please try again.",
+    "reason": {
+      "declined": "the bank declined the card",
+      "three_d_secure": "3-D Secure was not completed",
+      "lab": "the payment was not confirmed",
+      "other": "the payment failed"
+    },
+    "check": "Check payment",
+    "checking": "Checking…",
+    "notYet": "The payment has not arrived yet. This page updates by itself once you have paid.",
+    "watchError": "Could not check the payment. Please reload the page.",
+    "labBox": "For testers: the shop's side",
+    "labPaid": "Mark as paid",
+    "labFailed": "Mark as failed",
+    "qpay": {
+      "title": "Pay with QPay",
+      "scan": "Scan the QR code with your bank's app.",
+      "qrLabel": "QPay QR code for order {number}, {total}",
+      "timeLeft": "Valid for",
+      "apps": "Bank apps",
+      "appList": "Khan · Golomt · TDB · State Bank",
+      "expired": "This QR code has expired. Get a new one to pay.",
+      "renew": "Get a new QR code"
+    },
+    "card": {
+      "title": "Pay by card",
+      "number": "Card number",
+      "expiry": "Expiry date",
+      "expiryHint": "MM/YY, for example 12/29",
+      "cvc": "CVC",
+      "cvcHint": "The 3 digits on the back of the card",
+      "submit": "Pay {total}",
+      "testCards": "Test cards",
+      "testNote": "Any future expiry date and any 3-digit CVC will do.",
+      "fill": "Fill in",
+      "outcome": {
+        "succeeds": "Pays",
+        "declined": "Declined by the bank",
+        "three_d_secure": "3-D Secure, code 123456",
+        "pending": "Held by the bank"
+      },
+      "otpTitle": "3-D Secure check",
+      "otpLead": "Test Bank has sent a one-time code to the phone of the holder of card •••• {last4}. The test code is 123456.",
+      "otp": "One-time code",
+      "otpSubmit": "Confirm",
+      "otpCancel": "Use another card",
+      "bankTitle": "The bank is checking",
+      "bankBody": "The bank is confirming the payment from card •••• {last4}. You can close this page: we will text you once it is paid."
+    },
+    "transfer": {
+      "title": "Pay by bank transfer",
+      "lead": "Transfer to the account below, and be sure to put the order number in the payment reference.",
+      "amount": "Amount",
+      "reference": "Reference",
+      "bank": "Bank",
+      "bankName": "Test Bank",
+      "account": "Account",
+      "holder": "Account holder",
+      "holderName": "TAL LLC",
+      "window": "Time to pay",
+      "windowValue": "24 hours, until {date}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "receipt": "Payment receipt",
+      "receiptHint": "JPG, PNG or PDF, up to 5 MB.",
+      "receiptSubmit": "Send receipt",
+      "received": "We have your receipt: {file}. We will confirm once the transfer arrives.",
+      "replace": "Send another receipt"
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "invalid": "This value is not valid.",
+      "cardNumber__invalid": "This card number is not valid. Please check it.",
+      "cardNumber__not_test": "This is not a test card. Please use one of the cards below.",
+      "expiry__invalid": "Write the date as MM/YY; the card must not have expired.",
+      "cvc__invalid": "The CVC has 3 or 4 digits.",
+      "otp__invalid": "Enter the 6-digit code.",
+      "otp__wrong": "That code is not right. Please try again.",
+      "receipt__too_large": "The file is larger than 5 MB.",
+      "receipt__type": "Please attach a JPG, PNG or PDF file only.",
+      "form__bank_pending": "The bank is still checking the last card payment, so you cannot switch methods yet.",
+      "form__invalid": "Something in the request was wrong. Please reload the page and try again.",
+      "form__network": "The connection dropped. Please try again.",
+      "form__unknown": "Something went wrong. Please try again."
+    }
+  },
+  "track": {
+    "title": "Track your order",
+    "lead": "Enter the order number and the phone number you ordered with.",
+    "number": "Order number",
+    "numberHint": "For example TAL-10057. It is in your e-mail and text message.",
+    "phone": "Phone number",
+    "submit": "Find",
+    "account": "All your orders are in <link>your account</link>.",
+    "order": "Order {number}",
+    "errors": {
+      "required": "Please fill in this field.",
+      "invalid": "This value is not valid.",
+      "number__invalid": "Write the order number like TAL-10057.",
+      "phone__invalid": "The phone number has 8 digits.",
+      "form__not_found": "No order matches that number and phone. Please check them and try again.",
+      "form__network": "The connection dropped. Please try again.",
+      "form__unknown": "Something went wrong. Please try again."
     }
   }
 }
