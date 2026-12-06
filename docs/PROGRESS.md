@@ -11,9 +11,9 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Known issues
 
-- Lighthouse mobile performance clears 0.90 with a small margin (medians 0.91–0.93; single runs 0.89–0.96). The
-  LCP is a picture on catalog and product pages; what remains is JavaScript and fonts sharing the simulated 4G
-  link.
+- Lighthouse mobile performance clears 0.90 with a small margin (medians 0.91–0.93 here; GitHub's runners score
+  about 0.02 lower). What remains before the first paint is about 155 KB of JavaScript (100 KB of it React and
+  Next) and 155–165 KB of fonts in use, which the simulated 4G link turns into an LCP near 3 s.
 - Lighthouse SEO is 0.66–0.69 by design: robots.txt admits only VoicolloBot (docs/03 §6.1), so the "blocked from
   indexing" audit fails for Googlebot.
 - The desktop buy box is not sticky in windows shorter than about 810 px (890 px where it reaches the widget's
@@ -100,7 +100,7 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 | Unit tests | `pnpm test` | 45 passed (M0's 33, plus search, opening hours and picture renditions) |
 | e2e | `pnpm build && pnpm test:e2e` | 45 passed: M0's 24 and 21 new — catalog facets, filters, sort and paging; sale, new and collections; search across scripts; the phone filter sheet; Open Graph and JSON-LD in `<head>`; 404 for hidden and draft products; store stock and low stock; delivery estimate; sold-out variant; renditions with no runtime resizer; `cart_value` through add, promo, quantity and removal; cross-site cart writes refused; the add bar, the desktop buy box and the overlays outside the widget lane; help centre facts; content pages in both languages; robots.txt; sitemap; axe in both themes |
 | Repeat run | `playwright test -g catalog --repeat-each=6` | 36 of 36 passed (before D-019, 6 of 30 timed out) |
-| Lighthouse (mobile) | `pnpm lhci` (5 runs, median) | performance (median of 5) home 0.92, catalog 0.93, product 0.91 — single runs 0.89–0.96; accessibility 1.00 and best practices 1.00 on all three; SEO 0.66–0.69 by design (robots.txt) |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.93, catalog 0.93, product 0.91 here — single runs 0.87–0.95; accessibility 1.00 and best practices 1.00 on all three; SEO 0.66–0.69 by design (robots.txt). CI's first M1 run scored home and product 0.89 on its slower runners, which D-031 to D-033 address |
 | Screenshots | `pnpm shots m1`, `pnpm shots m1 --corner=left` | 11 page states × 4 widths × 2 themes × 2 corners (176 shots): no sideways scroll, no pinned UI in the widget lane, no console errors |
 | Docker | `docker build` + `docker run` | image builds, generating the pictures inside it (103 s); runs as uid 1001, health check `healthy`; Open Graph images, robots.txt and the sitemap (192 URLs) follow `SITE_URL`; renditions served as WebP with a week's cache; `/_next/image` and the missing picture answer 404 |
 

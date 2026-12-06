@@ -34,3 +34,25 @@ const child = spawn(process.execPath, [server], {
 });
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => child.kill(signal));
 child.on("exit", (code) => process.exit(code ?? 0));
+
+// Warm-up: the first request to each route loads its server code and the fixtures,
+// which a live server has long since done. Lighthouse waits for "e2e-server: warm"
+// (lighthouserc.json) so it measures the steady state, not a cold start.
+const base = `http://localhost:${process.env.E2E_PORT ?? "3200"}`;
+const WARM = ["/", "/catalog/emegtei", "/product/goviin-noolooran-tsamts", "/search?q=noolooran", "/help", "/cart"];
+(async () => {
+  for (let i = 0; i < 120; i++) {
+    const ok = await fetch(`${base}/api/health`).then(
+      (r) => r.ok,
+      () => false,
+    );
+    if (ok) break;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  for (const path of WARM)
+    await fetch(`${base}${path}`).then(
+      (r) => r.arrayBuffer(),
+      () => null,
+    );
+  console.log("e2e-server: warm");
+})();

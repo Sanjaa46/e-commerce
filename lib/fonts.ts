@@ -62,6 +62,16 @@ function stack(primary: string, insert?: string): string {
   return [first, insert, ...rest].filter(Boolean).join(", ");
 }
 
+/*
+ * For Onest and Plex Mono the ₮ face goes FIRST. Google's latin-ext subset of both
+ * declares U+20AD–20C0, so with Onest first every price made the browser fetch Onest's
+ * latin-ext file (21 KB), find no ₮ in it, and fall through to the ₮ face anyway. The
+ * ₮ face's unicode-range is U+20AE alone, so it costs nothing for any other character.
+ */
+function tugrikFirst(primary: string): string {
+  return [fontTugrik.style.fontFamily, primary].join(", ");
+}
+
 export const fontClassNames = [
   fontDisplay.variable,
   fontDisplayItalic.variable,
@@ -73,6 +83,6 @@ export const fontClassNames = [
 export const fontStackStyle = {
   "--font-display-stack": stack(fontDisplay.style.fontFamily, fontTugrik.style.fontFamily),
   "--font-display-italic-stack": stack(fontDisplayItalic.style.fontFamily, fontTugrik.style.fontFamily),
-  "--font-ui-stack": stack(fontUi.style.fontFamily, fontTugrik.style.fontFamily),
-  "--font-mono-stack": stack(fontMono.style.fontFamily, fontTugrik.style.fontFamily),
+  "--font-ui-stack": tugrikFirst(fontUi.style.fontFamily),
+  "--font-mono-stack": tugrikFirst(fontMono.style.fontFamily),
 } as CSSProperties;

@@ -2265,6 +2265,14 @@
   .section {
     padding-block: 72px 8px;
   }
+  /* Sections below the fold (and the footer) are not rendered until they near the
+     viewport: less work before the first paint, and the lazy pictures inside wait their
+     turn instead of competing with the page's main picture (D-031). */
+  .section,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
   .section-title {
     display: flex;
     flex-wrap: wrap;
@@ -2488,7 +2496,14 @@
   }
   .gallery-item {
     flex: 0 0 88%;
+    aspect-ratio: 4 / 5;
     scroll-snap-align: center;
+  }
+  /* Phones see one picture and the edge of the next; the rest of the strip renders, and
+     loads, as it is swiped into view (D-031). */
+  .gallery-item:nth-child(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
   }
   @media (min-width: 768px) {
     .gallery-item {

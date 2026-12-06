@@ -2,7 +2,7 @@
   "ci": {
     "collect": {
       "startServerCommand": "node scripts/e2e-server.mjs",
-      "startServerReadyPattern": "Ready in",
+      "startServerReadyPattern": "e2e-server: warm",
       "startServerReadyTimeout": 60000,
       "url": [
         "http://localhost:3200/",
