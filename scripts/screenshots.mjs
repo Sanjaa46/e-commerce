@@ -68,6 +68,13 @@ async function labLogin(page) {
   await Promise.all([page.waitForURL(/\/lab(\?|$)/), page.click("button[type=submit]")]);
 }
 
+/** Logs in through the persona picker, as testers do (docs/04 §5). */
+async function loginPersona(page, persona = "Батболд Ганбаатар") {
+  await page.goto(`${base}/login`);
+  await page.locator(".persona", { hasText: persona }).click();
+  await page.waitForURL(/\/account$/);
+}
+
 const PAGES = [
   { name: "home", path: "/" },
   { name: "catalog", path: "/catalog/emegtei" },
@@ -91,6 +98,21 @@ const PAGES = [
   { name: "checkout", path: "/checkout", before: fillBag },
   { name: "login", path: "/login" },
   { name: "signup", path: "/signup" },
+  // M2.2: the account area, as Батболд (orders, addresses, wishlist from the fixtures).
+  { name: "account", before: async (page) => (await loginPersona(page), "/account") },
+  { name: "account-orders", before: async (page) => (await loginPersona(page), "/account/orders") },
+  {
+    name: "account-order",
+    before: async (page) => {
+      await loginPersona(page);
+      await page.goto(`${base}/account/orders`);
+      return await page.locator(".order-row").first().getAttribute("href");
+    },
+  },
+  { name: "account-addresses", before: async (page) => (await loginPersona(page), "/account/addresses") },
+  { name: "account-profile", before: async (page) => (await loginPersona(page), "/account/profile") },
+  { name: "account-wishlist", before: async (page) => (await loginPersona(page), "/account/wishlist") },
+  { name: "forgot-password", path: "/forgot-password" },
   // M2.4: `before` returns the path when it depends on the order it placed.
   { name: "pay-qpay", before: async (page) => `/checkout/pay/${await placeOrder(page, "qpay")}` },
   { name: "pay-card", before: async (page) => `/checkout/pay/${await placeOrder(page, "card")}` },

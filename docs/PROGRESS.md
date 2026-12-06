@@ -217,3 +217,23 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - [x] e2e: guest and logged-in purchases with each payment method; a declined card recovers; 3-D Secure; the lab
       settles QPay, transfers and held cards; no-JS card payment; access to other people's orders refused; tracking;
       axe on every step
+
+## M3 · Voicollo integration (next)
+
+Thin slices, each with its contract tests (docs/03), /lab view and e2e:
+
+- [ ] Widget and identity: the signed identity token for logged-in customers (§1.2), `window.Voicollo` and the
+      bridge on every page (`setContext`, `open()` buttons), the «Энэ бараа» card data (§1.4), proactive-rule hooks
+      (§1.5); keys set in /lab, never in chat
+- [ ] Product feeds (§2.2) and the Excel/CSV file for upload (§2.1), listed in /lab → feeds
+- [ ] WooCommerce-compatible API (§2.3) with its keys, and its signed outgoing product webhooks
+- [ ] Tools API (§4): delivery quote, order status and the rest, every call logged in /lab → tool calls
+- [ ] Webhook receiver (§5) with signature checks; the Voicollo orders and bookings mirrors (§3, §7); the mock SMS
+      gateway (§8)
+- [ ] Public API client (§2.4): `products/bulk` (≤ 500 per call, Idempotency-Key), orders PATCH, customers POST,
+      FAQ PUT
+- [ ] /admin: products and stock, orders (including cancelling unpaid ones), the mirrors, sync, Excel exports
+      (stock-only and with-errors)
+- [ ] /lab: status, settings, scenarios, webhooks, tool calls, outbox, feeds, analytics, reset — every request in
+      and out
+- [ ] Contract suite green; verification and report

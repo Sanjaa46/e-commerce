@@ -348,3 +348,90 @@ test.describe("order tracking (M2.4)", () => {
     expect(response.status()).toBe(403);
   });
 });
+
+test.describe("payment API contract (M2.4)", () => {
+  test("status, card, OTP, method and receipt answer with the documented codes and shapes", async ({ page }) => {
+    await addToBag(page, SCARF, null);
+    const { number } = await guestOrder(page, "card");
+    const origin = new URL(page.url()).origin;
+    const json = { accept: "application/json", origin };
+    const api = `/api/pay/${number}`;
+
+    const status = await page.request.get(`${api}/status`);
+    expect(status.status()).toBe(200);
+    expect(status.headers()["cache-control"]).toBe("no-store");
+    expect(await status.json()).toEqual({ state: "pending" });
+
+    // Script clients get field errors as JSON (422) …
+    const bad = await page.request.post(`${api}/card`, { form: { cardNumber: "4242" }, headers: json });
+    expect(bad.status()).toBe(422);
+    expect(await bad.json()).toEqual({
+      ok: false,
+      errors: { cardNumber: "invalid", expiry: "required", cvc: "required" },
+    });
+    // … plain forms a 303 back to the page with error codes only, never the values typed.
+    const plain = await page.request.post(`${api}/card`, {
+      form: { cardNumber: "4242", expiry: "12/30", cvc: "123" },
+      headers: { origin },
+      maxRedirects: 0,
+    });
+    expect(plain.status()).toBe(303);
+    expect(plain.headers()["location"]).toBe(`/checkout/pay/${number}?e_cardNumber=invalid`);
+
+    const method = await page.request.post(`${api}/method`, { form: { method: "cod" }, headers: json });
+    expect(method.status()).toBe(422);
+    expect(await method.json()).toEqual({ ok: false, errors: { form: "invalid" } });
+    // No 3-D Secure step is waiting: the OTP endpoint sends the visitor back to the pay page.
+    const otp = await page.request.post(`${api}/otp`, { form: { otp: "123456" }, headers: json });
+    expect(await otp.json()).toEqual({ ok: true, next: `/checkout/pay/${number}` });
+    const receipt = await page.request.post(`${api}/receipt`, {
+      multipart: { receipt: { name: "r.png", mimeType: "image/png", buffer: PNG } },
+      headers: json,
+    });
+    expect(await receipt.json()).toEqual({ ok: true, next: `/checkout/result/${number}` });
+    expect(await (await page.request.get(`${api}/status`)).json()).toEqual({ state: "receipt" });
+
+    const paid = await page.request.post(`${api}/card`, {
+      form: { cardNumber: "4242 4242 4242 4242", expiry: "12/30", cvc: "123" },
+      headers: json,
+    });
+    expect(await paid.json()).toEqual({ ok: true, next: `/checkout/result/${number}` });
+    expect(await (await page.request.get(`${api}/status`)).json()).toEqual({ state: "paid" });
+    // A paid order takes no second payment: every action points at the result.
+    const again = await page.request.post(`${api}/method`, { form: { method: "qpay" }, headers: json });
+    expect(await again.json()).toEqual({ ok: true, next: `/checkout/result/${number}` });
+  });
+
+  test("lab endpoints need the lab passcode; cross-site posts are refused", async ({ request }) => {
+    const origin = "http://localhost:3200";
+    expect(
+      (await request.post("/api/lab/payments/1", { form: { action: "paid" }, headers: { origin } })).status(),
+    ).toBe(401);
+    expect(
+      (
+        await request.post("/api/lab/payments/1", {
+          form: { action: "paid" },
+          headers: { origin: "https://evil.example" },
+        })
+      ).status(),
+    ).toBe(403);
+    expect((await request.get("/api/lab/receipts/1")).status()).toBe(401);
+  });
+});
+
+test("paying by card works from the keyboard alone", async ({ page }) => {
+  await addToBag(page, SCARF, null);
+  const { number } = await guestOrder(page, "card");
+  await page.locator("body").focus();
+  // Tab to the 4242 card's «Бөглөх», press Enter (it fills the form and moves to «Төлөх»), Enter again.
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press("Tab");
+    const on = await page.evaluate(() => document.activeElement?.textContent ?? "");
+    if (on.includes("4242") && on.includes("Бөглөх")) break;
+  }
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".card-form button[type=submit]")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(new RegExp(`/checkout/result/${number}$`));
+  await expect(page.locator("h1")).toHaveText("Баярлалаа! Төлбөр төлөгдлөө");
+});
