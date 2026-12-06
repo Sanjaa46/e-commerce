@@ -1,6 +1,6 @@
 # Progress
 
-**Milestone:** M0 · Scaffold — **done** (2026-12-06). Next: **M1 · Storefront**.
+**Milestone:** M1 · Storefront — **done** (2026-12-06). Next: **M2 · Accounts and checkout**.
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
@@ -11,10 +11,19 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Known issues
 
-- Lighthouse mobile performance on `/` is 0.90–0.92 in this environment (accessibility, best practices and SEO
-  1.00). The margin is thin; M1 adds images, so performance gets another pass there.
+- Lighthouse mobile performance clears 0.90 with a small margin (medians 0.91–0.93; single runs 0.89–0.96). The
+  LCP is a picture on catalog and product pages; what remains is JavaScript and fonts sharing the simulated 4G
+  link.
+- Lighthouse SEO is 0.66–0.69 by design: robots.txt admits only VoicolloBot (docs/03 §6.1), so the "blocked from
+  indexing" audit fails for Googlebot.
+- The desktop buy box is not sticky in windows shorter than about 810 px (890 px where it reaches the widget's
+  corner): it stays in the page rather than pin part of itself out of reach (D-028).
+- `next build` warns that jose's JWE deflate code uses `CompressionStream`, which the Edge runtime lacks. The
+  middleware only verifies the signed lab cookie (HS256); that code path is never called.
 - next/font is patched (D-005) until Next handles Google's extension-less font URLs.
-- Product photographs cannot be downloaded here (D-007): M1 generates on-brand placeholders.
+- The Docker image still carries sharp's native libraries (about 37 MB), which nothing uses at run time since
+  D-019; trimming them belongs to M5.
+- Product pictures are generated drawings, not photographs (D-007); the list is below.
 - Цагаан сар 2027 dates are an assumption (D-013).
 
 ## M0 · Scaffold
@@ -58,18 +67,138 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 | Docker | `docker build` + `docker run` | image builds; runs as uid 1001; seeds `/data/tal.db`; health check `healthy` |
 | Screenshots | 360 / 768 / 1280 / 1600 px × light / dark | no sideways scroll, no console errors |
 
-## M1 · Storefront (next)
+## M1 · Storefront
 
-- [ ] Product images: generate 278 on-brand placeholders (knit, felt and fabric textures in each product's colours,
-      4:5, ≤ 300 KB, stable names `public/media/products/<SKU>-<n>.jpg`), skip `TAL-A-HT-002-2.jpg` on purpose,
-      `public/media/CREDITS.md`; list them here
-- [ ] Catalog data layer (listing, filters, sort, paging, search) reading the database
-- [ ] Home: hero, collections, new, best sellers, services, stores, journal teaser
-- [ ] `/catalog`, `/catalog/[...category]` with the filter rail / bottom sheet, chips, sort, «Цааш үзэх»
-- [ ] `/product/[slug]`: gallery, size chips and colour swatches, stock line, delivery estimator, size guide drawer,
-      care tabs, «Стилисттэй зөвлөх», related; Open Graph product tags + JSON-LD Product/Offer
-- [ ] `/search`, `/collections/[slug]`, `/sale`, `/new`
-- [ ] Cart drawer and `/cart` (promo field, free-delivery progress), cart API, `cart_value` from the real cart
-- [ ] Content pages: `/services`, `/stores`, `/help`, `/journal`, `/about`, `/contact`, `/legal/*`
-- [ ] `robots.txt` (VoicolloBot only) and `sitemap.xml` (with `?lang=en` entries); noindex via `googlebot` meta only
-- [ ] e2e and axe for every new page; Lighthouse ≥ 0.90 on home, catalog and product
+- [x] Product pictures: 277 generated on-brand drawings, 3–5 per product (front, close-up, on a hanger or staged,
+      folded stack, colourways), stable names `public/media/products/<SKU>-<n>.jpg`; `TAL-A-HT-002-2.jpg` is
+      missing on purpose; WebP renditions for the site (D-019 to D-021); `public/media/CREDITS.md`; list below
+- [x] Catalog data layer (listings, facets, filters, sort, paging, search) reading the database
+- [x] Home: horizon-line hero, collections, new arrivals, best sellers, services, stores, journal teaser
+- [x] `/catalog`, `/catalog/[...category]`: filter column on desktop, bottom sheet on phones, chips, sort,
+      «Цааш үзэх» (D-027)
+- [x] `/product/[slug]`: gallery with zoom, colour swatches and size chips, stock line with store stock, delivery
+      estimate, size guide drawer, detail tabs, «Стилисттэй зөвлөх», related products; sticky buy box on desktop
+      and add bar on phones (D-028); Open Graph product tags and JSON-LD Product/Offer in `<head>` (D-024)
+- [x] `/search` across scripts (D-022), `/collections/[slug]`, `/sale`, `/new`
+- [x] Cart drawer and `/cart` (promo codes, free-delivery progress), cart API (D-025), `cart_value` from the real
+      cart on every load and change (docs/03 §1.3)
+- [x] Content pages in both languages: `/services[/slug]`, `/stores[/slug]`, `/help`, `/help/[topic]` (40 FAQ
+      answers), `/journal[/slug]`, `/about`, `/contact`, `/legal/terms`, `/legal/privacy` (D-023)
+- [x] `robots.txt` (VoicolloBot only) and `sitemap.xml` with `?lang=en` entries (D-026); noindex through the
+      `googlebot` meta only
+- [x] e2e and axe for every new page; Lighthouse ≥ 0.90 on home, catalog and product (D-030); `pnpm shots`
+      screenshots with widget-lane checks in both corners (D-029)
+
+### How M1 was verified (2026-12-06)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `pnpm lint` | 0 problems |
+| Types | `pnpm typecheck` | 0 errors |
+| Format | `pnpm format:check` | clean |
+| Fixtures | `pnpm db:check` | 70 products, 581 SKUs, 28 orders |
+| Unit tests | `pnpm test` | 45 passed (M0's 33, plus search, opening hours and picture renditions) |
+| e2e | `pnpm build && pnpm test:e2e` | 45 passed: M0's 24 and 21 new — catalog facets, filters, sort and paging; sale, new and collections; search across scripts; the phone filter sheet; Open Graph and JSON-LD in `<head>`; 404 for hidden and draft products; store stock and low stock; delivery estimate; sold-out variant; renditions with no runtime resizer; `cart_value` through add, promo, quantity and removal; cross-site cart writes refused; the add bar, the desktop buy box and the overlays outside the widget lane; help centre facts; content pages in both languages; robots.txt; sitemap; axe in both themes |
+| Repeat run | `playwright test -g catalog --repeat-each=6` | 36 of 36 passed (before D-019, 6 of 30 timed out) |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median) | performance (median of 5) home 0.92, catalog 0.93, product 0.91 — single runs 0.89–0.96; accessibility 1.00 and best practices 1.00 on all three; SEO 0.66–0.69 by design (robots.txt) |
+| Screenshots | `pnpm shots m1`, `pnpm shots m1 --corner=left` | 11 page states × 4 widths × 2 themes × 2 corners (176 shots): no sideways scroll, no pinned UI in the widget lane, no console errors |
+| Docker | `docker build` + `docker run` | image builds, generating the pictures inside it (103 s); runs as uid 1001, health check `healthy`; Open Graph images, robots.txt and the sitemap (192 URLs) follow `SITE_URL`; renditions served as WebP with a week's cache; `/_next/image` and the missing picture answer 404 |
+
+### Generated product pictures
+
+277 drawings, 3–5 per product; `TAL-A-HT-002-2` is missing on purpose. Each picture is
+`public/media/products/<SKU>-<n>.jpg` (1600 × 2000) with WebP renditions in `public/media/products/r/`.
+
+<details>
+<summary>All 70 products</summary>
+
+| SKU | Product | Pictures |
+| --- | --- | --- |
+| TAL-W-SW-001 | Ноолууран цамц Classic | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-002 | Ноолууран цамц Classic+ | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-003 | Говийн ноолууран цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack · 5 colourways |
+| TAL-W-SW-004 | Эргэдэг захтай ноолууран цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-005 | Нарийн сүлжмэл V захтай цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-006 | Задгай хэлбэрийн ноолууран цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-007 | Тэмээний ноосон цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-008 | Богино ханцуйтай ноолууран цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-SW-009 | Сүлжмэл хээтэй цамц «Өвөл» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack · 5 colourways |
+| TAL-W-SW-010 | Хос сүлжмэл цамц | 1 front · 2 close-up · 3 on a hanger / staged |
+| TAL-W-CD-001 | Ноолууран кардиган «Хангай» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CD-002 | Урт кардиган «Тэрэлж» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CD-003 | Товчтой богино кардиган | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CD-004 | Бүстэй кардиган | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CD-005 | Халаастай кардиган | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CD-006 | Сүлжмэл хээтэй кардиган | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CT-001 | Тэмээн пальто «Нүүдэл» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CT-002 | Ноолууран урт пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack · 5 colourways |
+| TAL-W-CT-003 | Бүстэй ороомог пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-CT-004 | Богино ноосон пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-DR-001 | Сүлжмэл даашинз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-DR-002 | Урт ханцуйтай ноолууран даашинз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-DR-003 | Эргэдэг захтай даашинз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-W-DR-004 | Хөнгөн сүлжмэл даашинз | 1 front · 2 close-up · 3 on a hanger / staged |
+| TAL-M-SW-001 | Эрэгтэй ноолууран цамц Classic | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-SW-002 | V захтай эрэгтэй цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-SW-003 | Эргэдэг захтай эрэгтэй цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-SW-004 | Цахилгаантай эрэгтэй цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-SW-005 | Бүдүүн сүлжмэл цамц «Хөвсгөл» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack · 5 colourways |
+| TAL-M-SW-006 | Тэмээний ноосон эрэгтэй цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-SW-007 | Поло захтай сүлжмэл цамц | 1 front · 2 close-up · 3 on a hanger / staged |
+| TAL-M-SW-008 | Хээтэй эрэгтэй цамц «Алтай» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-CT-001 | Эрэгтэй ноолууран пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-CT-002 | Давхар энгэртэй пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-CT-003 | Эрэгтэй богино ноосон пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-VS-001 | Ноолууран хантааз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-VS-002 | V захтай хантааз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-M-VS-003 | Товчтой сүлжмэл хантааз | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-SW-001 | Хүүхдийн ноолууран цамц | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-SW-002 | Хүүхдийн хээтэй цамц «Тэмээ» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-CD-001 | Хүүхдийн кардиган | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-ST-001 | Хүүхдийн малгай, ороолтын иж бүрдэл | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-CT-001 | Хүүхдийн ноосон пальто | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-K-DR-001 | Охины сүлжмэл даашинз | 1 front · 2 close-up · 3 on a hanger / staged |
+| TAL-H-BL-001 | Ноолууран хөнжил | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-BL-002 | Тэмээний ноосон хөнжил | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-BL-003 | Хонины ноосон зузаан хөнжил | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-BL-004 | Хөнгөн ноосон нөмрөг | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-PL-001 | Эсгий дэрний уут | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-PL-002 | Ноолууран дэр | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-PL-003 | Хээтэй эсгий дэр | 1 front · 2 close-up · 3 on a hanger / staged |
+| TAL-H-RG-001 | Говь-Алтайн хонины ноосон гар хийцийн эсгий хивс, 200×300 см, үндэсний хээтэй | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-RG-002 | Дугуй эсгий хивс | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-H-RG-003 | Ширдэг хивс | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SC-001 | Ноолууран ороолт Classic | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SC-002 | Ороолт «Оюу» | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SC-003 | Cashmere Travel Wrap | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SC-004 | Нарийн ноолууран ороолт | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SC-005 | Хээтэй том ороолт | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-HT-001 | Ноолууран малгай | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-HT-002 | Хээтэй ноосон малгай | 1 front · ~~2~~ (404 on purpose) · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-GL-001 | Ноолууран бээлий | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-GL-002 | Хуруугүй сүлжмэл бээлий | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SK-001 | Ноосон оймс | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SK-002 | Ноолууран оймс | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-A-SK-003 | Зузаан гэрийн оймс | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-F-SL-001 | Эсгий шаахай | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-F-SL-002 | Арьсан ултай эсгий шаахай | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-G-GC-001 | Бэлгийн карт | 1 front · 2 close-up · 3 on a hanger / staged · 4 folded stack |
+| TAL-T-XX-001 | Нууц туршилтын бүтээгдэхүүн | 1 front · 2 close-up · 3 on a hanger / staged |
+
+</details>
+
+## M2 · Accounts and checkout (next)
+
+- [ ] Mock auth: `/login` with a persona picker (the fixture customers), `/signup`, `/forgot-password` and
+      `/reset-password/[token]` through a mail outbox in /lab; scrypt passwords, signed httpOnly session cookie
+- [ ] Account area: `/account`, `/account/orders[/number]`, `/account/addresses`, `/account/profile`,
+      `/account/wishlist`
+- [ ] `/checkout`: contact → delivery → payment → review, as a guest or logged in; promo codes; the shared delivery
+      quote
+- [ ] `/checkout/pay/[number]` mock gateway: QPay QR with «Төлсөн болгох» in /lab; cards 4242 4242 4242 4242
+      succeeds, 4000 0000 0000 0002 is declined, 4000 0000 0000 3220 asks for 3-D Secure (OTP 123456),
+      4000 0000 0000 9995 stays pending; bank transfer with a receipt upload; cash on delivery in Ulaanbaatar
+      districts only
+- [ ] `/checkout/result/[number]`: paid, pending, failed (a declined card can try again)
+- [ ] `/order/track` by order number and phone; order e-mails into the outbox
+- [ ] e2e: guest and logged-in purchases with each payment method; a declined card recovers; axe on every step

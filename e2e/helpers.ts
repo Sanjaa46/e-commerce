@@ -9,11 +9,16 @@ export async function labLogin(page: Page) {
 }
 
 /** WCAG 2.2 AA via axe: no serious or critical violations. */
+/** Page-structure rules that fail at any impact: screen-reader users navigate by them. */
+const STRUCTURE_RULES = new Set(["heading-order", "landmark-one-main", "page-has-heading-one", "landmark-unique"]);
+
 export async function expectAccessible(page: Page) {
   const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
     .analyze();
-  const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  const blocking = results.violations.filter(
+    (v) => v.impact === "serious" || v.impact === "critical" || STRUCTURE_RULES.has(v.id),
+  );
   expect(blocking.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([]);
 }
 

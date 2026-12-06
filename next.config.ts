@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { RENDITION_WIDTHS } from "./lib/media/renditions";
 
 const withNextIntl = createNextIntlPlugin("./lib/i18n/request.ts");
 
@@ -23,14 +24,24 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/**/*", "./drizzle/**/*", "./node_modules/@libsql/linux-*/**/*"],
   },
+  // Pictures are resized once, at build time (lib/media/renditions.ts, D-019); Next's
+  // runtime resizer is off and /_next/image answers 404. srcset widths = rendition widths.
   images: {
-    formats: ["image/webp"],
-    deviceSizes: [360, 480, 640, 768, 1024, 1280, 1600],
-    imageSizes: [64, 96, 128, 200, 256, 320],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    loader: "custom",
+    loaderFile: "./lib/media/loader.ts",
+    imageSizes: RENDITION_WIDTHS.filter((w) => w < 320),
+    deviceSizes: RENDITION_WIDTHS.filter((w) => w >= 320),
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Generated pictures keep their names between builds; a week is long enough to help
+      // and short enough that a regenerated set shows up without manual purging.
+      {
+        source: "/media/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+    ];
   },
 };
 

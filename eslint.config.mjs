@@ -8,6 +8,8 @@ const compat = new FlatCompat({ baseDirectory: __dirname });
 const eslintConfig = [
   {
     ignores: [
+      ".tmp/**",
+      "screenshots/**",
       "node_modules/**",
       ".next/**",
       "out/**",

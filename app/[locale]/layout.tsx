@@ -11,7 +11,8 @@ import { Header } from "@/components/shell/Header";
 import { THEME_INIT_SCRIPT } from "@/components/shell/theme-script";
 import { VoicolloBridge } from "@/components/voicollo/VoicolloBridge";
 import { VoicolloWidget } from "@/components/voicollo/VoicolloWidget";
-import { getCartSummary } from "@/lib/cart/summary";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { readCart } from "@/lib/cart/cart";
 import { fontClassNames, fontStackStyle } from "@/lib/fonts";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/site";
@@ -56,12 +57,18 @@ export default async function StorefrontLayout({
   const [t, messages, cart, plan, corner] = await Promise.all([
     getTranslations("shell"),
     getMessages(),
-    getCartSummary(),
+    readCart(locale),
     widgetPlan(),
     widgetCorner(),
   ]);
   // Client components only need the shell strings; the rest stays on the server.
-  const clientMessages = { shell: messages.shell, common: messages.common };
+  const clientMessages = {
+    shell: messages.shell,
+    common: messages.common,
+    cart: messages.cart,
+    product: messages.product,
+  };
+  const cartMessages = await getTranslations("cart");
 
   return (
     <html
@@ -76,7 +83,15 @@ export default async function StorefrontLayout({
       </head>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
-          <CartProvider initial={cart}>
+          <CartProvider
+            initial={cart}
+            locale={locale}
+            messages={{
+              added: cartMessages.raw("added") as string,
+              updated: cartMessages("updated"),
+              failed: cartMessages("errors.generic"),
+            }}
+          >
             <a className="skip-link" href="#main">
               {t("skip")}
             </a>
@@ -86,6 +101,7 @@ export default async function StorefrontLayout({
               {children}
             </main>
             <Footer locale={locale} />
+            <CartDrawer locale={locale} />
             <StitchObserver />
             <VoicolloBridge enabled={plan.render} />
           </CartProvider>

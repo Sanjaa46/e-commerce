@@ -1,0 +1,482 @@
+[
+  {
+    "id": "faq-01",
+    "topic": "khurgelt",
+    "q": {
+      "mn": "Хүргэлт хэд хоног вэ?",
+      "en": "How long does delivery take?"
+    },
+    "a": {
+      "mn": "Улаанбаатарын Сүхбаатар, Чингэлтэй дүүрэгт 14:00-өөс өмнө захиалбал өдөртөө, бусад дүүрэгт дараагийн ажлын өдөр, Налайхад 2, Дархан, Эрдэнэтэд 2–3, Өмнөговьд 3–5 ажлын өдөрт хүргэнэ.",
+      "en": "Same day in Sükhbaatar and Chingeltei if you order before 14:00, the next working day in the other Ulaanbaatar districts, 2 working days to Nalaikh, 2–3 to Darkhan and Erdenet, and 3–5 to Ömnögovi."
+    }
+  },
+  {
+    "id": "faq-02",
+    "topic": "khurgelt",
+    "q": {
+      "mn": "Хүргэлтийн төлбөр хэд вэ?",
+      "en": "How much is delivery?"
+    },
+    "a": {
+      "mn": "Улаанбаатарт 5,000₮ (Сонгинохайрхан 7,000₮, Налайх 12,000₮). Дархан, Эрдэнэт 15,000₮, Өмнөговь 20,000₮. 150,000₮-с дээш захиалга Улаанбаатарт үнэгүй.",
+      "en": "5,000₮ in Ulaanbaatar (7,000₮ to Songinokhairkhan, 12,000₮ to Nalaikh), 15,000₮ to Darkhan and Erdenet, 20,000₮ to Ömnögovi. Orders from 150,000₮ ship free within Ulaanbaatar."
+    }
+  },
+  {
+    "id": "faq-03",
+    "topic": "khurgelt",
+    "q": {
+      "mn": "Ням гарагт хүргэдэг үү?",
+      "en": "Do you deliver on Sundays?"
+    },
+    "a": {
+      "mn": "Үгүй. Бид Даваа–Бямба гарагт хүргэнэ. Бямба гарагт 14:00-өөс хойш өгсөн захиалга Даваа гарагт очно.",
+      "en": "No. We deliver Monday to Saturday; orders placed after 14:00 on Saturday arrive on Monday."
+    }
+  },
+  {
+    "id": "faq-04",
+    "topic": "khurgelt",
+    "q": {
+      "mn": "Дэлгүүрээс очиж авч болох уу?",
+      "en": "Can I collect from a store?"
+    },
+    "a": {
+      "mn": "Болно. Төв дэлгүүр болон Зайсан дэлгүүрээс үнэгүй авна. 14:00-өөс өмнө захиалбал тэр өдөртөө бэлэн болж, SMS ирнэ.",
+      "en": "Yes, for free at the flagship or in Zaisan. Orders placed before 14:00 are ready the same day and we send you an SMS."
+    }
+  },
+  {
+    "id": "faq-05",
+    "topic": "khurgelt",
+    "q": {
+      "mn": "Захиалга маань хаана явааг яаж мэдэх вэ?",
+      "en": "How can I track my order?"
+    },
+    "a": {
+      "mn": "«Захиалга шалгах» хуудаснаас захиалгын дугаар (TAL-…) болон утасны дугаараа оруулна, эсвэл чатаар захиалгын дугаараа хэлээрэй.",
+      "en": "Use the Track an order page with your order number (TAL-…) and phone number, or give us the order number in the chat."
+    }
+  },
+  {
+    "id": "faq-06",
+    "topic": "butsaalt",
+    "q": {
+      "mn": "Хэдэн хоногийн дотор буцааж болох вэ?",
+      "en": "How long do I have to return something?"
+    },
+    "a": {
+      "mn": "Бараагаа хүлээн авснаас хойш 14 хоногийн дотор, өмсөөгүй, шошготой бол буцааж эсвэл сольж болно.",
+      "en": "14 days from delivery, as long as it is unworn with its tags attached."
+    }
+  },
+  {
+    "id": "faq-07",
+    "topic": "butsaalt",
+    "q": {
+      "mn": "Мөнгө хэзээ буцаж орох вэ?",
+      "en": "When will I get my money back?"
+    },
+    "a": {
+      "mn": "Буцаасан барааг хүлээн авснаас хойш 3 ажлын өдөрт төлсөн хэлбэрээр нь буцаана.",
+      "en": "Within 3 working days of us receiving the return, to the way you paid."
+    }
+  },
+  {
+    "id": "faq-08",
+    "topic": "butsaalt",
+    "q": {
+      "mn": "Хямдралтай барааг буцааж болох уу?",
+      "en": "Can I return sale items?"
+    },
+    "a": {
+      "mn": "Болно, бусад бараатай адил 14 хоногийн дотор.",
+      "en": "Yes, within 14 days like everything else."
+    }
+  },
+  {
+    "id": "faq-09",
+    "topic": "butsaalt",
+    "q": {
+      "mn": "Хэмжээ таарахгүй бол солиулж болох уу?",
+      "en": "Can I exchange for another size?"
+    },
+    "a": {
+      "mn": "Болно. Өөр хэмжээ, өнгөөр солих нь үнэгүй, Улаанбаатарт хүргэгчээр солиход хүргэлтийн төлбөр авахгүй.",
+      "en": "Yes. Exchanges for another size or colour are free, and a courier exchange in Ulaanbaatar has no delivery fee."
+    }
+  },
+  {
+    "id": "faq-10",
+    "topic": "butsaalt",
+    "q": {
+      "mn": "Юуг буцааж болохгүй вэ?",
+      "en": "What can't be returned?"
+    },
+    "a": {
+      "mn": "Бэлгийн карт, хэмжээгээр оёсон болон монограмм хатгасан бүтээгдэхүүнийг буцаахгүй.",
+      "en": "Gift cards, made-to-measure pieces and monogrammed items."
+    }
+  },
+  {
+    "id": "faq-11",
+    "topic": "tulbur",
+    "q": {
+      "mn": "Ямар төлбөрийн хэлбэр байдаг вэ?",
+      "en": "How can I pay?"
+    },
+    "a": {
+      "mn": "QPay, карт (Visa, Mastercard), банкны шилжүүлэг, Улаанбаатарт хүргэлтээр бэлнээр.",
+      "en": "QPay, card (Visa, Mastercard), bank transfer, and cash on delivery in Ulaanbaatar."
+    }
+  },
+  {
+    "id": "faq-12",
+    "topic": "tulbur",
+    "q": {
+      "mn": "Шилжүүлгийн данс хэд вэ?",
+      "en": "What are the bank transfer details?"
+    },
+    "a": {
+      "mn": "Тест банк, данс 5000 123 456, хүлээн авагч ТАЛ ХХК. Гүйлгээний утгад захиалгын дугаараа бичнэ үү.",
+      "en": "Test Bank, account 5000 123 456, payee ТАЛ LLC. Use your order number as the reference."
+    }
+  },
+  {
+    "id": "faq-13",
+    "topic": "tulbur",
+    "q": {
+      "mn": "Шилжүүлгээ хэдий хугацаанд хийх вэ?",
+      "en": "How long do I have to make the transfer?"
+    },
+    "a": {
+      "mn": "24 цагийн дотор. Хугацаандаа төлөгдөөгүй захиалга цуцлагдана.",
+      "en": "24 hours. Orders not paid in time are cancelled."
+    }
+  },
+  {
+    "id": "faq-14",
+    "topic": "tulbur",
+    "q": {
+      "mn": "Хүргэлтээр бэлнээр төлж болох уу?",
+      "en": "Can I pay cash on delivery?"
+    },
+    "a": {
+      "mn": "Улаанбаатарын дүүргүүдэд болно. Орон нутагт урьдчилан төлнө.",
+      "en": "In the Ulaanbaatar districts, yes. Outside Ulaanbaatar, please pay in advance."
+    }
+  },
+  {
+    "id": "faq-15",
+    "topic": "tulbur",
+    "q": {
+      "mn": "Карт хэрхэн баталгаажуулах вэ?",
+      "en": "How are card payments secured?"
+    },
+    "a": {
+      "mn": "Картын төлбөр 3-D Secure-ээр баталгаажна: банкнаас ирсэн нэг удаагийн кодыг оруулна.",
+      "en": "With 3-D Secure: you enter the one-time code from your bank."
+    }
+  },
+  {
+    "id": "faq-16",
+    "topic": "khemjee",
+    "q": {
+      "mn": "Хэмжээгээ яаж сонгох вэ?",
+      "en": "How do I choose my size?"
+    },
+    "a": {
+      "mn": "«Хэмжээ сонгох» хуудасны хүснэгтээр өндөр, жин, цээжний тойргоо харьцуулна. Хоёр хэмжээний дунд байвал чөлөөтэй бол томыг, биед таарсан бол жижгийг авна.",
+      "en": "Compare your height, weight and chest with the charts on the Choosing a size page. Between two sizes, size up for a relaxed fit or down for a closer one."
+    }
+  },
+  {
+    "id": "faq-17",
+    "topic": "khemjee",
+    "q": {
+      "mn": "165 см, 58 кг бол ямар хэмжээ вэ?",
+      "en": "I am 165 cm and 58 kg — which size?"
+    },
+    "a": {
+      "mn": "Эмэгтэй загварт ихэвчлэн M тохирно. Чөлөөтэй өмсөх бол L-г авч болно.",
+      "en": "Usually M in our women's styles; take L for a relaxed fit."
+    }
+  },
+  {
+    "id": "faq-18",
+    "topic": "khemjee",
+    "q": {
+      "mn": "Ноолууран цамц угаахад агшдаг уу?",
+      "en": "Does cashmere shrink in the wash?"
+    },
+    "a": {
+      "mn": "Зааврын дагуу хүйтэн усаар гараар угааж, хэвтээ хатаавал агшихгүй.",
+      "en": "Not if you hand-wash it cold and dry it flat, as the care label says."
+    }
+  },
+  {
+    "id": "faq-19",
+    "topic": "khemjee",
+    "q": {
+      "mn": "Хүүхдийн хэмжээг яаж сонгох вэ?",
+      "en": "How do I choose kids' sizes?"
+    },
+    "a": {
+      "mn": "Насаараа сонгоно; өсөлтөд нь зориулж бага зэрэг том хийсэн. Өндрөөр нь хүснэгттэй тулгавал илүү нарийн.",
+      "en": "By age; they are cut with room to grow. Checking the child's height against the chart is more precise."
+    }
+  },
+  {
+    "id": "faq-20",
+    "topic": "khemjee",
+    "q": {
+      "mn": "Хэмжээ авахуулж болох уу?",
+      "en": "Can someone measure me?"
+    },
+    "a": {
+      "mn": "Төв дэлгүүрт «Хувийн стайлинг» үйлчилгээгээр (45 минут, үнэгүй) хэмжээгээ авахуулж болно.",
+      "en": "Yes, during a free 45-minute Personal styling appointment at the flagship store."
+    }
+  },
+  {
+    "id": "faq-21",
+    "topic": "archilgaa",
+    "q": {
+      "mn": "Ноолуурыг яаж угаах вэ?",
+      "en": "How do I wash cashmere?"
+    },
+    "a": {
+      "mn": "Гараар, 30°C-аас хүйтэн усаар, зөөлөн угаагчаар угааж, мушгихгүйгээр алчуурт шингээгээд хэвтээ хатаана.",
+      "en": "By hand in water under 30°C with a gentle detergent; roll it in a towel instead of wringing, and dry it flat."
+    }
+  },
+  {
+    "id": "faq-22",
+    "topic": "archilgaa",
+    "q": {
+      "mn": "Хөөвөр гарвал яах вэ?",
+      "en": "What do I do about pilling?"
+    },
+    "a": {
+      "mn": "Эхний өмсөлтүүдэд хөөвөр гарах нь хэвийн. Ноолуурын самаар зөөлөн самнаад арилгана.",
+      "en": "A little pilling early on is normal. Brush it away gently with a cashmere comb."
+    }
+  },
+  {
+    "id": "faq-23",
+    "topic": "archilgaa",
+    "q": {
+      "mn": "Ноолуураа хэрхэн хадгалах вэ?",
+      "en": "How should I store cashmere?"
+    },
+    "a": {
+      "mn": "Эвхэж хадгална. Хуш модны блок эсвэл лаванда эрвээхэйнээс хамгаална.",
+      "en": "Folded, not hung. Cedar or lavender keeps moths away."
+    }
+  },
+  {
+    "id": "faq-24",
+    "topic": "archilgaa",
+    "q": {
+      "mn": "Эсгий хивсийг угааж болох уу?",
+      "en": "Can I wash a felt rug?"
+    },
+    "a": {
+      "mn": "Машинд угаахгүй. Сэгсэрч тоосыг нь арилгаад, толбыг хүйтэн устай алчуураар арчина.",
+      "en": "Not in a machine. Shake it out and dab stains with a towel and cold water."
+    }
+  },
+  {
+    "id": "faq-25",
+    "topic": "archilgaa",
+    "q": {
+      "mn": "Засвар хийдэг үү?",
+      "en": "Do you repair cashmere?"
+    },
+    "a": {
+      "mn": "Төв дэлгүүрт «Ноолуурын арчилгаа, засвар» үйлчилгээ 30 минут, 20,000₮. Цагаа чатаар захиална.",
+      "en": "Yes: Cashmere care and repair at the flagship, 30 minutes, 20,000₮. Book in the chat."
+    }
+  },
+  {
+    "id": "faq-26",
+    "topic": "belgiin-kart",
+    "q": {
+      "mn": "Бэлгийн карт ямар дүнтэй вэ?",
+      "en": "What amounts do gift cards come in?"
+    },
+    "a": {
+      "mn": "50,000₮, 100,000₮, 200,000₮, 500,000₮.",
+      "en": "50,000₮, 100,000₮, 200,000₮ and 500,000₮."
+    }
+  },
+  {
+    "id": "faq-27",
+    "topic": "belgiin-kart",
+    "q": {
+      "mn": "Бэлгийн карт хэр удаан хүчинтэй вэ?",
+      "en": "How long is a gift card valid?"
+    },
+    "a": {
+      "mn": "Худалдан авснаас хойш 1 жил.",
+      "en": "1 year from purchase."
+    }
+  },
+  {
+    "id": "faq-28",
+    "topic": "belgiin-kart",
+    "q": {
+      "mn": "Цахим карт хэзээ очих вэ?",
+      "en": "When does an e-gift card arrive?"
+    },
+    "a": {
+      "mn": "Төлбөр баталгаажмагц имэйлээр шууд очно. Хэвлэмэл карт 1–2 хоногт хүргэгдэнэ.",
+      "en": "By e-mail as soon as the payment is confirmed. Printed cards take 1–2 days."
+    }
+  },
+  {
+    "id": "faq-29",
+    "topic": "belgiin-kart",
+    "q": {
+      "mn": "Бэлгийн картыг дэлгүүрт ашиглаж болох уу?",
+      "en": "Can I use a gift card in a store?"
+    },
+    "a": {
+      "mn": "Болно, онлайн дэлгүүр болон бүх дэлгүүрт.",
+      "en": "Yes, online and in every store."
+    }
+  },
+  {
+    "id": "faq-30",
+    "topic": "belgiin-kart",
+    "q": {
+      "mn": "Бэлгийн картын үлдэгдлийг яаж шалгах вэ?",
+      "en": "How do I check a gift card balance?"
+    },
+    "a": {
+      "mn": "Чатаар эсвэл 9900 0081 дугаараар картын кодоо хэлж шалгана.",
+      "en": "In the chat or on 9900 0081 with the card's code."
+    }
+  },
+  {
+    "id": "faq-31",
+    "topic": "delguur",
+    "q": {
+      "mn": "Дэлгүүрүүд хаана байдаг вэ?",
+      "en": "Where are your stores?"
+    },
+    "a": {
+      "mn": "Төв дэлгүүр — Энхтайваны өргөн чөлөө 15; Зайсан — Их Монгол гудамж 7; Дархан — 3-р баг, Худалдааны төв 2 давхар.",
+      "en": "Flagship — 15 Peace Avenue; Zaisan — 7 Ikh Mongol Street; Darkhan — 3rd bag, Shopping Centre, 2nd floor."
+    }
+  },
+  {
+    "id": "faq-32",
+    "topic": "delguur",
+    "q": {
+      "mn": "Төв дэлгүүр хэдэн цагт хаадаг вэ?",
+      "en": "When does the flagship store close?"
+    },
+    "a": {
+      "mn": "Даваа–Бямба 20:00, Ням 18:00 цагт хаадаг. Даваа–Бямба 10:00, Ням 11:00 цагт нээнэ.",
+      "en": "At 20:00 Monday to Saturday and 18:00 on Sunday. It opens at 10:00, or 11:00 on Sunday."
+    }
+  },
+  {
+    "id": "faq-33",
+    "topic": "delguur",
+    "q": {
+      "mn": "Дэлгүүрүүд Цагаан сараар ажиллах уу?",
+      "en": "Are the stores open during Tsagaan Sar?"
+    },
+    "a": {
+      "mn": "Цагаан сарын гурван өдөр бүх дэлгүүр амарна. 12-р сарын 29-нд тооллогын улмаас хаалттай.",
+      "en": "All stores close for the three days of Tsagaan Sar, and on 29 December for the stock count."
+    }
+  },
+  {
+    "id": "faq-34",
+    "topic": "delguur",
+    "q": {
+      "mn": "Бараа дэлгүүрт байгаа эсэхийг яаж мэдэх вэ?",
+      "en": "How do I know if a store has something?"
+    },
+    "a": {
+      "mn": "Барааны хуудсанд дууссан хэмжээний дэлгүүр дэх үлдэгдлийг харуулдаг. Чатаар барааны кодоо хэлж бас шалгана.",
+      "en": "Product pages show store stock for sold-out options, or ask in the chat with the product code."
+    }
+  },
+  {
+    "id": "faq-35",
+    "topic": "delguur",
+    "q": {
+      "mn": "Ямар үйлчилгээ цаг товлон авдаг вэ?",
+      "en": "Which services can I book?"
+    },
+    "a": {
+      "mn": "Төв дэлгүүрт: хувийн стайлинг (үнэгүй), хэмжээгээр оёх (50,000₮), арчилгаа засвар (20,000₮), монограмм (15,000₮). Зайсанд стайлинг. Цагаа чатаар захиална.",
+      "en": "At the flagship: personal styling (free), made-to-measure fitting (50,000₮), care and repair (20,000₮), monogramming (15,000₮). Styling in Zaisan too. Book in the chat."
+    }
+  },
+  {
+    "id": "faq-36",
+    "topic": "gishuunchlel",
+    "q": {
+      "mn": "Оноо яаж цуглуулах вэ?",
+      "en": "How do I earn points?"
+    },
+    "a": {
+      "mn": "Бүртгэлтэй бол худалдан авалт бүрийн 1,000₮ тутамд 1 оноо цуглуулна.",
+      "en": "Registered customers earn 1 point for every 1,000₮ spent."
+    }
+  },
+  {
+    "id": "faq-37",
+    "topic": "gishuunchlel",
+    "q": {
+      "mn": "Нэг оноо хэдэн төгрөг вэ?",
+      "en": "What is a point worth?"
+    },
+    "a": {
+      "mn": "1 оноо = 10₮. 100 онооноос эхлэн ашиглана.",
+      "en": "1 point = 10₮, usable from 100 points."
+    }
+  },
+  {
+    "id": "faq-38",
+    "topic": "gishuunchlel",
+    "q": {
+      "mn": "Оноо хэзээ дуусах вэ?",
+      "en": "Do points expire?"
+    },
+    "a": {
+      "mn": "Оноо цуглуулснаас хойш 2 жил хүчинтэй.",
+      "en": "Points are valid for 2 years."
+    }
+  },
+  {
+    "id": "faq-39",
+    "topic": "gishuunchlel",
+    "q": {
+      "mn": "Онооныхоо үлдэгдлийг яаж мэдэх вэ?",
+      "en": "How do I check my points?"
+    },
+    "a": {
+      "mn": "«Миний бүртгэл» хуудаснаас эсвэл чатаар утасны дугаараа хэлж шалгана.",
+      "en": "On the My account page, or ask in the chat with your phone number."
+    }
+  },
+  {
+    "id": "faq-40",
+    "topic": "gishuunchlel",
+    "q": {
+      "mn": "Бэлгийн карт авахад оноо бодогдох уу?",
+      "en": "Do gift cards earn points?"
+    },
+    "a": {
+      "mn": "Үгүй. Бэлгийн картын худалдан авалтад оноо бодогдохгүй.",
+      "en": "No, gift card purchases do not earn points."
+    }
+  }
+]

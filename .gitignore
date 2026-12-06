@@ -36,3 +36,7 @@ coverage/
 
 # milestone screenshots (sent with each report, not versioned)
 /screenshots/
+/.tmp/
+
+# generated product pictures (pnpm media; deterministic, rebuilt by `pnpm build`)
+/public/media/products/

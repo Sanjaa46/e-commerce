@@ -20,3 +20,6 @@ compose.yaml
 Dockerfile
 *.log
 .fontdebug*
+public/media/products
+.tmp
+screenshots
