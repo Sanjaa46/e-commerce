@@ -29,6 +29,12 @@ const settingsInput = z.object({
     .max(300)
     .refine((v) => v === "" || (v.length >= 16 && noSpaces.test(v)), "identity_secret"),
   clear_identity_secret: z.boolean(),
+  api_key: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || (v.length >= 8 && noSpaces.test(v)), "api_key"),
+  clear_api_key: z.boolean(),
 });
 
 const switchesInput = z.array(z.enum(IDENTITY_SWITCHES)).max(IDENTITY_SWITCHES.length);
@@ -39,6 +45,11 @@ export async function POST(request: Request) {
   if (!(await hasLabAccess())) return new Response("Unauthorized", { status: 401 });
   const data = await request.formData().catch(() => null);
   if (!data) return new Response("Bad request", { status: 400 });
+
+  if (data.get("action") === "signup") {
+    await writeLabSetting(LAB_SETTING.signupCustomers, data.get("signup_customers") === "1" ? "1" : null);
+    return seeOther("/lab/voicollo?saved=signup#public-api");
+  }
 
   if (data.get("action") === "switches") {
     const parsed = switchesInput.safeParse(data.getAll("switch"));
@@ -52,14 +63,18 @@ export async function POST(request: Request) {
     widget_key: String(data.get("widget_key") ?? ""),
     identity_secret: String(data.get("identity_secret") ?? ""),
     clear_identity_secret: data.get("clear_identity_secret") === "1",
+    api_key: String(data.get("api_key") ?? ""),
+    clear_api_key: data.get("clear_api_key") === "1",
   });
   if (!parsed.success) {
     return seeOther(`/lab/voicollo?error=${encodeURIComponent(parsed.error.issues[0]?.message ?? "invalid")}`);
   }
-  const { api_url, widget_key, identity_secret, clear_identity_secret } = parsed.data;
+  const { api_url, widget_key, identity_secret, clear_identity_secret, api_key, clear_api_key } = parsed.data;
   await writeLabSetting(LAB_SETTING.voicolloApiUrl, api_url || null);
   await writeLabSetting(LAB_SETTING.voicolloWidgetKey, widget_key || null);
   if (clear_identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, null);
   else if (identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, identity_secret);
+  if (clear_api_key) await writeLabSetting(LAB_SETTING.voicolloApiKey, null);
+  else if (api_key) await writeLabSetting(LAB_SETTING.voicolloApiKey, api_key);
   return seeOther("/lab/voicollo?saved=settings");
 }

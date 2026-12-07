@@ -257,8 +257,9 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 - [x] Webhook receiver (§5): `t`/`v1` signatures within 300 s, stored first and processed after, repeats ignored,
       /lab failure injection (500, a 12 s wait); the orders, bookings and customers mirrors; handoff banners and
       ratings in `/lab/webhooks` with a signed test event; the mock SMS gateway (§8) with its key in /lab/outbox (D-050)
-- [ ] Public API client (§2.4): `products/bulk` (≤ 500 per call, Idempotency-Key), orders PATCH, customers POST,
-      FAQ PUT
+- [x] Public API client (§2.4): `products/bulk` (≤ 500 per call, Idempotency-Key, per-row results) and a stock-only
+      push, orders PATCH, customers POST at signup behind a /lab switch, FAQ PUT; the API key in /lab/voicollo with
+      the last calls (D-051). The push and status buttons come with /admin
 - [ ] /admin: products and stock, orders (including cancelling unpaid ones), the mirrors, sync, Excel exports
       (stock-only and with-errors)
 - [ ] /lab: status, settings, scenarios, webhooks, tool calls, outbox, feeds, analytics, reset — every request in

@@ -240,7 +240,8 @@
         "api_url": "API хаяг https://-ээр эхэлнэ (эсвэл энэ компьютер дээрх http://localhost).",
         "widget_key": "Түлхүүрт хоосон зай байж болохгүй.",
         "identity_secret": "Нууц түлхүүр 16-аас доошгүй тэмдэгт, хоосон зайгүй байна.",
-        "invalid": "Утга буруу байна."
+        "invalid": "Утга буруу байна.",
+        "api_key": "API түлхүүр 8-аас доошгүй тэмдэгт, хоосон зайгүй байна."
       },
       "widget": "Виджет",
       "mode": {
@@ -303,7 +304,14 @@
       "context": "Сүүлд илгээсэн контекст",
       "contextNone": "Дэлгүүрийн хуудас хараахан нээгдээгүй.",
       "identityIs": "таних: {who}",
-      "anonymous": "нэвтрээгүй"
+      "anonymous": "нэвтрээгүй",
+      "apiKey": "Нийтийн API түлхүүр (cb_live_…)",
+      "apiKeyHint": "Voicollo → Тохиргоо → API түлхүүр: catalog:write, orders:write, customers:write, knowledge:write эрхтэй. Хоосон орхивол одоогийнх хэвээр.",
+      "clearApiKey": "Лабд хадгалсан API түлхүүрийг устгах",
+      "publicApi": "Нийтийн API",
+      "apiLast": "Сүүлийн дуудлага: {kind} · {status} · {at}",
+      "apiNone": "Нийтийн API-г хараахан дуудаагүй. Каталогийг /admin/sync-ээс илгээнэ.",
+      "signupCustomers": "Бүртгүүлэхэд Voicollo-д харилцагч үүсгэх (POST /customers)"
     },
     "feeds": {
       "title": "Фийдүүд",

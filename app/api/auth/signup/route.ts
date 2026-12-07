@@ -9,7 +9,9 @@ import { getDb } from "@/lib/db/client";
 import { customers } from "@/lib/db/schema";
 import { formErrors, formOk, type FieldErrors } from "@/lib/http/form";
 import { isSameOrigin } from "@/lib/http/request";
+import { later } from "@/lib/http/later";
 import { queueMail } from "@/lib/mail/outbox";
+import { createCustomer, signupCreatesCustomer } from "@/lib/voicollo/public-api";
 import { absoluteUrl } from "@/lib/site";
 
 const form = z.object({
@@ -71,6 +73,10 @@ export async function POST(request: Request) {
     // Two sign-ups racing for the same number or address: the unique index decides.
     if (String(error).includes("UNIQUE")) return formErrors(request, back, { phone: "taken" });
     throw error;
+  }
+  // /lab can make a new account exist in Voicollo before the person ever chats (docs/03 §9).
+  if (await signupCreatesCustomer()) {
+    later(() => createCustomer({ id, name, phone: phone!, email, marketingConsent: input.marketing === "on" }));
   }
   if (email) {
     const t = await getTranslations({ locale, namespace: "mail.welcome" });

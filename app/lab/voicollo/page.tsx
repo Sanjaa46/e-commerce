@@ -1,15 +1,16 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, like } from "drizzle-orm";
 import { decodeJwt, decodeProtectedHeader, jwtVerify } from "jose";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { getDb } from "@/lib/db/client";
-import { contextLogs, customers } from "@/lib/db/schema";
+import { contextLogs, customers, outboundCalls } from "@/lib/db/schema";
 import { formatDateTime, formatMnt } from "@/lib/i18n/format";
 import { LAB_SETTING, labSetting, maskSecret } from "@/lib/lab/settings";
 import { siteUrl } from "@/lib/site";
 import { widgetPlan } from "@/lib/voicollo/config";
 import { identityFor, identitySecret, identitySwitches } from "@/lib/voicollo/identity";
+import { publicApi, signupCreatesCustomer } from "@/lib/voicollo/public-api";
 import { IDENTITY_SWITCHES } from "@/lib/voicollo/identity-claims";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-const ERRORS = ["api_url", "widget_key", "identity_secret"];
+const ERRORS = ["api_url", "widget_key", "identity_secret", "api_key"];
 
 /** Whether Voicollo would accept the token: checked here with the same secret, HS256. */
 async function verdict(
@@ -47,17 +48,28 @@ export default async function LabVoicolloPage({
   searchParams: Promise<Record<string, string | undefined>>;
 }) {
   const db = getDb();
-  const [t, params, plan, labApiUrl, labWidgetKey, secret, switches, lastContext, batbold] = await Promise.all([
-    getTranslations("lab.voicollo"),
-    searchParams,
-    widgetPlan(),
-    labSetting(LAB_SETTING.voicolloApiUrl),
-    labSetting(LAB_SETTING.voicolloWidgetKey),
-    identitySecret(),
-    identitySwitches(),
-    db.select().from(contextLogs).orderBy(desc(contextLogs.id)).limit(1).get(),
-    db.select().from(customers).where(eq(customers.persona, "batbold")).get(),
-  ]);
+  const [t, params, plan, labApiUrl, labWidgetKey, secret, switches, lastContext, batbold, api, signup, apiCalls] =
+    await Promise.all([
+      getTranslations("lab.voicollo"),
+      searchParams,
+      widgetPlan(),
+      labSetting(LAB_SETTING.voicolloApiUrl),
+      labSetting(LAB_SETTING.voicolloWidgetKey),
+      identitySecret(),
+      identitySwitches(),
+      db.select().from(contextLogs).orderBy(desc(contextLogs.id)).limit(1).get(),
+      db.select().from(customers).where(eq(customers.persona, "batbold")).get(),
+      publicApi(),
+      signupCreatesCustomer(),
+      db
+        .select()
+        .from(outboundCalls)
+        .where(like(outboundCalls.kind, "public_api.%"))
+        .orderBy(desc(outboundCalls.id))
+        .limit(10)
+        .all(),
+    ]);
+  const lastApi = apiCalls[0];
   const contextName = lastContext?.identity
     ? (await db.select({ name: customers.name }).from(customers).where(eq(customers.id, lastContext.identity)).get())
         ?.name
@@ -173,6 +185,27 @@ export default async function LabVoicolloPage({
                 <input type="checkbox" name="clear_identity_secret" value="1" /> <span>{t("clearSecret")}</span>
               </label>
             ) : null}
+            <div className="field">
+              <label htmlFor="api_key">{t("apiKey")}</label>
+              <input
+                id="api_key"
+                name="api_key"
+                type="password"
+                className="input"
+                autoComplete="off"
+                placeholder={maskSecret(api.key ?? undefined) ?? "cb_live_…"}
+                aria-describedby="api_key-hint"
+              />
+              <p id="api_key-hint" className="field-hint" data-testid="api-key-source">
+                {t(`source.${api.keySource}`)}
+                {api.key ? ` · ${maskSecret(api.key)}` : ""} · {t("apiKeyHint")}
+              </p>
+            </div>
+            {api.keySource === "lab" ? (
+              <label className="check">
+                <input type="checkbox" name="clear_api_key" value="1" /> <span>{t("clearApiKey")}</span>
+              </label>
+            ) : null}
             <button type="submit" className="btn btn-ink btn-sm">
               {t("save")}
             </button>
@@ -237,6 +270,52 @@ export default async function LabVoicolloPage({
               {t(`noToken.${sample?.token === null ? sample.reason : "anonymous"}`)}
             </p>
           )}
+        </section>
+
+        <section className="panel lab-card" id="public-api" aria-labelledby="api-title">
+          <h2 id="api-title" className="lab-card-title">
+            {t("publicApi")}
+          </h2>
+          <p
+            className="lab-status"
+            data-testid="api-state"
+            data-ok={lastApi ? String(lastApi.status !== null && lastApi.status < 300) : "none"}
+          >
+            <span
+              className="lab-light"
+              data-tone={!lastApi ? "idle" : lastApi.status !== null && lastApi.status < 300 ? "ok" : "bad"}
+              aria-hidden="true"
+            />
+            {lastApi
+              ? t("apiLast", {
+                  kind: lastApi.kind,
+                  status: lastApi.status ?? lastApi.error ?? "—",
+                  at: formatDateTime(lastApi.at),
+                })
+              : t("apiNone")}
+          </p>
+          <form action="/api/lab/voicollo" method="post" className="lab-form-stack">
+            <input type="hidden" name="action" value="signup" />
+            <label className="check">
+              <input type="checkbox" name="signup_customers" value="1" defaultChecked={signup} />{" "}
+              <span>{t("signupCustomers")}</span>
+            </label>
+            <button type="submit" className="btn btn-line btn-sm">
+              {t("save")}
+            </button>
+          </form>
+          {apiCalls.length ? (
+            <ul className="lab-mini-list" data-testid="api-calls">
+              {apiCalls.map((c) => (
+                <li key={c.id}>
+                  <span className="t-code">{formatDateTime(c.at)}</span> · {c.kind} · {c.method} ·{" "}
+                  <strong>{c.status ?? c.error}</strong>
+                  {c.durationMs !== null ? ` · ${c.durationMs} ms` : ""}
+                  {c.note ? ` · ${c.note}` : ""}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
         <section className="panel lab-card" aria-labelledby="context-title">

@@ -240,7 +240,8 @@
         "api_url": "The API address starts with https:// (or http://localhost on this computer).",
         "widget_key": "The key cannot contain spaces.",
         "identity_secret": "The secret has at least 16 characters and no spaces.",
-        "invalid": "This value is not valid."
+        "invalid": "This value is not valid.",
+        "api_key": "The API key has at least 8 characters and no spaces."
       },
       "widget": "Widget",
       "mode": {
@@ -303,7 +304,14 @@
       "context": "Last context sent",
       "contextNone": "No storefront page has been opened yet.",
       "identityIs": "identity: {who}",
-      "anonymous": "not logged in"
+      "anonymous": "not logged in",
+      "apiKey": "Public API key (cb_live_…)",
+      "apiKeyHint": "Voicollo → Settings → API keys: with catalog:write, orders:write, customers:write, knowledge:write. Leave blank to keep the current one.",
+      "clearApiKey": "Remove the API key saved in the lab",
+      "publicApi": "Public API",
+      "apiLast": "Last call: {kind} · {status} · {at}",
+      "apiNone": "The public API has not been called yet. The catalog is sent from /admin/sync.",
+      "signupCustomers": "Create the customer in Voicollo at signup (POST /customers)"
     },
     "feeds": {
       "title": "Feeds",

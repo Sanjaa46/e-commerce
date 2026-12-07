@@ -1,8 +1,8 @@
-import { after } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db/client";
 import { voicolloEvents } from "@/lib/db/schema";
 import { cappedText } from "@/lib/http/form";
+import { later } from "@/lib/http/later";
 import {
   INJECTED_WAIT_MS,
   processEvent,
@@ -21,15 +21,6 @@ const envelope = z.object({
 });
 
 const MAX_BODY = 1024 * 1024;
-
-/** After the answer (Next's `after`); outside a request (tests), on the next tick. */
-function later(task: () => Promise<void>) {
-  try {
-    after(task);
-  } catch {
-    setTimeout(() => void task(), 0);
-  }
-}
 
 function wait(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve) => {

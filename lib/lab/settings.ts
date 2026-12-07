@@ -32,6 +32,9 @@ export const LAB_SETTING = {
   webhookInject: "webhook.inject",
   /** SMS_KEY made in /lab for the mock SMS gateway (docs/03 §8). */
   smsKey: "secret.sms_key",
+  /** VOICOLLO_API_KEY pasted from Voicollo, and whether signup also creates the customer there (docs/03 §9). */
+  voicolloApiKey: "voicollo.api_key",
+  signupCustomers: "voicollo.signup_customers",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];
