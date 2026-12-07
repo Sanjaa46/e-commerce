@@ -84,3 +84,16 @@ export function handoffLink(data: Doc): string | null {
   const link = text(first(data, "url", "conversation_url", "link", "conversation.url"));
   return link && /^https:\/\//.test(link) ? link : null;
 }
+
+/** A short reference for an event list ("CB-10007", "BK-2041", a conversation id). */
+export function eventRef(type: string | null, data: Doc): string | null {
+  if (!type) return null;
+  if (type.startsWith("order.")) return orderMirror(data).number ?? orderMirror(data).id;
+  if (type.startsWith("booking.")) return bookingMirror(data).number ?? bookingMirror(data).id;
+  if (type.startsWith("customer.")) return customerMirror(data).name ?? customerMirror(data).id;
+  if (type === "csat.submitted") {
+    const rating = csatRating(data);
+    return rating === null ? null : `${rating}/5`;
+  }
+  return text(first(data, "conversation_id", "conversation.id", "id"));
+}

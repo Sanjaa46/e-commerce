@@ -42,6 +42,21 @@ export function formatTime(input: Date | string | number): string {
   return `${pad(p.hour)}:${pad(p.minute)}`;
 }
 
+/** HH:MM:SS in Ulaanbaatar — for event logs, where seconds matter. */
+export function formatClock(input: Date | string | number): string {
+  const date = input instanceof Date ? input : new Date(input);
+  return `${formatTime(date)}:${pad(date.getUTCSeconds())}`;
+}
+
+/** Whole minutes, hours or days since an instant, for "2 min ago". */
+export function elapsed(from: Date, now = new Date()): { unit: "now" | "minutes" | "hours" | "days"; n: number } {
+  const minutes = Math.floor((now.getTime() - from.getTime()) / 60_000);
+  if (minutes < 1) return { unit: "now", n: 0 };
+  if (minutes < 60) return { unit: "minutes", n: minutes };
+  if (minutes < 48 * 60) return { unit: "hours", n: Math.floor(minutes / 60) };
+  return { unit: "days", n: Math.floor(minutes / (24 * 60)) };
+}
+
 export function formatDateTime(input: Date | string | number): string {
   return `${formatDate(input)} ${formatTime(input)}`;
 }

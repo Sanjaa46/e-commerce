@@ -18,8 +18,6 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   indexing" audit fails for Googlebot.
 - The desktop buy box is not sticky in windows shorter than about 810 px (890 px where it reaches the widget's
   corner): it stays in the page rather than pin part of itself out of reach (D-028).
-- `next build` warns that jose's JWE deflate code uses `CompressionStream`, which the Edge runtime lacks. The
-  middleware only verifies the signed lab cookie (HS256); that code path is never called.
 - next/font is patched (D-005) until Next handles Google's extension-less font URLs.
 - The Docker image still carries sharp's native libraries (about 37 MB), which nothing uses at run time since
   D-019; trimming them belongs to M5.
@@ -264,6 +262,9 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
       webhook), site orders (status with texts to the customer; cancelling gives stock back; a sweep for unpaid
       orders past their window), the chat-order, booking and customer mirrors (chat orders moved on through the
       public API), sync with per-row results, and the five export files (D-052)
-- [ ] /lab: status, settings, scenarios, webhooks, tool calls, outbox, feeds, analytics, reset — every request in
-      and out
+- [x] /lab: the overview with Voicollo's lights, the context sent, the six scenario buttons and the last requests
+      in and out (D-053); `/lab/scenarios` with each shortcut's options, state, undo and playbook rows — cart value,
+      persona login, new visitor, the return-policy edit, retiring a help page (410, out of the sitemap), breaking
+      the feed (D-054); `/lab/analytics` counting chat-link visits by channel and page; `/lab/reset` re-pushing the
+      catalog when the API is set up (D-055). Settings, webhooks, tool calls, outbox and feeds came with their slices
 - [ ] Contract suite green; verification and report

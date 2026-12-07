@@ -7,19 +7,35 @@ export async function LabShell({
   active,
   children,
 }: {
-  active: "overview" | "voicollo" | "webhooks" | "feeds" | "woo" | "tools" | "payments" | "outbox" | "glyphs";
+  active:
+    | "overview"
+    | "voicollo"
+    | "scenarios"
+    | "webhooks"
+    | "tools"
+    | "outbox"
+    | "feeds"
+    | "woo"
+    | "payments"
+    | "analytics"
+    | "reset"
+    | "glyphs";
   children: ReactNode;
 }) {
   const t = await getTranslations("lab");
   const items = [
+    // docs/02 §10.10's order, with the WooCommerce and payment pages beside their kin.
     { key: "overview", href: "/lab", label: t("nav.overview") },
     { key: "voicollo", href: "/lab/voicollo", label: t("nav.voicollo") },
+    { key: "scenarios", href: "/lab/scenarios", label: t("nav.scenarios") },
     { key: "webhooks", href: "/lab/webhooks", label: t("nav.webhooks") },
+    { key: "tools", href: "/lab/tool-calls", label: t("nav.tools") },
+    { key: "outbox", href: "/lab/outbox", label: t("nav.outbox") },
     { key: "feeds", href: "/lab/feeds", label: t("nav.feeds") },
     { key: "woo", href: "/lab/woo", label: t("nav.woo") },
-    { key: "tools", href: "/lab/tool-calls", label: t("nav.tools") },
     { key: "payments", href: "/lab/payments", label: t("nav.payments") },
-    { key: "outbox", href: "/lab/outbox", label: t("nav.outbox") },
+    { key: "analytics", href: "/lab/analytics", label: t("nav.analytics") },
+    { key: "reset", href: "/lab/reset", label: t("nav.reset") },
     { key: "glyphs", href: "/lab/glyphs", label: t("nav.glyphs") },
   ] as const;
   return (

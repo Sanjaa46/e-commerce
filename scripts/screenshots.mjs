@@ -128,6 +128,42 @@ const PAGES = [
     },
   },
   { name: "track", before: async (page) => `/order/track?number=${await placeOrder(page, "cod")}` },
+  // M3.8: the console's overview, scenarios, analytics and reset — phones too, since a
+  // tester may watch /lab on a phone while chatting on a computer.
+  {
+    name: "lab",
+    lane: false, // /lab never loads the widget (docs/03 §1.1)
+    before: async (page) => {
+      await loginPersona(page); // so the context names an identity
+      await page.goto(`${base}/cart`);
+      await page.waitForTimeout(400);
+      await page.goto(`${base}/feeds/stock.json`); // so there is a request to list
+      await labLogin(page);
+      return "/lab";
+    },
+  },
+  {
+    name: "lab-scenarios",
+    lane: false,
+    before: async (page) => (await labLogin(page), "/lab/scenarios"),
+  },
+  {
+    name: "lab-analytics",
+    widths: [360, 768, 1280, 1600],
+    lane: false,
+    before: async (page) => {
+      for (const medium of ["telegram", "web", "messenger"])
+        await page.goto(`${base}/product/goviin-noolooran-tsamts?utm_source=chatbridge&utm_medium=${medium}`);
+      await labLogin(page);
+      return "/lab/analytics";
+    },
+  },
+  {
+    name: "lab-reset",
+    widths: [360, 1280],
+    lane: false,
+    before: async (page) => (await labLogin(page), "/lab/reset"),
+  },
   {
     name: "lab-voicollo",
     widths: [768, 1280, 1600],

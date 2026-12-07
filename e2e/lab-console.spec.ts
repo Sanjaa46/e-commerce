@@ -1,0 +1,188 @@
+import { expect, test, type Page } from "@playwright/test";
+import { expectAccessible, labLogin, voicolloState } from "./helpers";
+
+/*
+ * The /lab console (docs/02 §10.10): status lights, the context sent, the last events,
+ * the six scenarios — each one undone again — and /lab/analytics (docs/03 §9).
+ */
+
+const ORIGIN = { origin: "http://localhost:3200" };
+
+async function scenario(page: Page, fields: Record<string, string>) {
+  return page.request.post("/api/lab/scenarios", { form: { from: "/lab/scenarios", ...fields }, headers: ORIGIN });
+}
+
+/** Site-wide scenarios are put back after every test, even a failed one: the other specs read the same site. */
+test.afterEach(async ({ page }) => {
+  await labLogin(page);
+  await scenario(page, { scenario: "feed", mode: "none" });
+  await scenario(page, { scenario: "return-policy", action: "restore" });
+  await scenario(page, { scenario: "retire", topic: "belgiin-kart", action: "restore" });
+  await scenario(page, { scenario: "retire", topic: "gishuunchlel", action: "restore" });
+});
+
+test.describe("/lab overview", () => {
+  test("shows the lights, the context sent and the last requests", async ({ page }) => {
+    await page.goto("/");
+    await voicolloState(page);
+    await page.request.get("/feeds/stock.json");
+    await labLogin(page);
+    const status = page.getByTestId("voicollo-status");
+    await expect(status.locator("[data-light=widget]")).toHaveAttribute("data-state", "ready");
+    await expect(status.locator("[data-light=origin]")).toHaveAttribute("data-state", "stub");
+    await expect(status.locator("[data-light=lastWebhook]")).toBeVisible();
+    await expect(page.getByTestId("last-context")).toContainText("cart_value 0₮");
+    await expect(page.getByTestId("last-context")).toContainText("нэргүй зочин");
+    const events = page.getByTestId("last-events");
+    await expect(events.locator(".lab-event").first()).toContainText("/feeds/stock.json");
+    await expect(events.locator(".lab-event").first()).toContainText("200");
+    await expectAccessible(page);
+  });
+
+  test("/lab/voicollo shows the pre-flight check", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/voicollo");
+    const lights = page.getByTestId("preflight").locator("li[data-light]");
+    await expect(lights).toHaveCount(5);
+    await expect(page.getByTestId("preflight").locator("[data-light=identity]")).toHaveAttribute("data-state", "stub");
+  });
+});
+
+test.describe("/lab scenarios", () => {
+  test("fill the cart to 250,000₮: /cart opens and the widget gets that cart_value", async ({ page }) => {
+    await labLogin(page);
+    await Promise.all([page.waitForURL(/\/cart$/), page.getByTestId("scenario-fill-cart").click()]);
+    const value = (await voicolloState(page)).context.cart_value;
+    expect(value).toBeGreaterThanOrEqual(250_000);
+    expect(value).toBeLessThan(260_000);
+    await page.goto("/lab");
+    await expect(page.getByTestId("last-context")).toContainText(`cart_value ${value.toLocaleString("en-US")}₮`);
+  });
+
+  test("other cart values come from /lab/scenarios, on the right side of R2's 150,000₮", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/scenarios");
+    await page.selectOption("#cart-target", "140000");
+    await Promise.all([page.waitForURL(/\/cart$/), page.getByTestId("fill-cart").click()]);
+    expect((await voicolloState(page)).context.cart_value).toBeLessThan(150_000);
+    await page.goto("/lab/scenarios");
+    await page.fill("#cart-custom", "160000");
+    await Promise.all([page.waitForURL(/\/cart$/), page.locator("#cart-custom").press("Enter")]);
+    const value = (await voicolloState(page)).context.cart_value;
+    expect(value).toBeGreaterThanOrEqual(160_000);
+    await page.goto("/lab/scenarios");
+    await expect(page.getByTestId("cart-now")).toContainText(`${value.toLocaleString("en-US")}₮`);
+  });
+
+  test("log in as Батболд, then become a new visitor (the console login stays)", async ({ page }) => {
+    await labLogin(page);
+    await Promise.all([page.waitForURL(/\/account$/), page.getByTestId("scenario-login").click()]);
+    await expect(page.locator("main")).toContainText("Батболд");
+    await expect(page.locator("script[data-identity-token]")).toHaveCount(1);
+    await page.goto("/lab");
+    await Promise.all([page.waitForURL(/\/$/), page.getByTestId("scenario-new-visitor").click()]);
+    await expect(page.locator("script[data-identity-token]")).toHaveCount(0);
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/login/);
+    await page.goto("/lab");
+    await expect(page).toHaveURL(/\/lab$/);
+    await expect(page.locator("h1")).toBeVisible();
+  });
+
+  test("edit the return policy: only its sentence changes, then restore it", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/scenarios");
+    await Promise.all([page.waitForURL(/done=return-edit/), page.getByTestId("policy-toggle").click()]);
+    await expect(page.getByTestId("policy-state")).toHaveAttribute("data-state", "edited");
+    await page.goto("/help/butsaalt");
+    await expect(page.locator("main")).toContainText("1–2 ажлын өдөрт ирж авна. Үнэгүй.");
+    await expect(page.locator("main")).not.toContainText("Төлбөр 5,000₮");
+    await expect(page.locator("main")).toContainText("14 хоногийн дотор");
+    await page.goto("/lab/scenarios");
+    await Promise.all([page.waitForURL(/done=return-restore/), page.getByTestId("policy-toggle").click()]);
+    await page.goto("/help/butsaalt");
+    await expect(page.locator("main")).toContainText("Төлбөр 5,000₮");
+  });
+
+  test("retire a help page: 410, out of the sitemap and the help centre; then back", async ({ page }) => {
+    await labLogin(page);
+    await Promise.all([page.waitForURL(/done=retire-belgiin-kart/), page.getByTestId("scenario-retire").click()]);
+    const gone = await page.request.get("/help/belgiin-kart");
+    expect(gone.status()).toBe(410);
+    expect(await gone.text()).toContain("Хуудас хасагдсан");
+    expect((await page.request.get("/help/belgiin-kart?lang=en")).status()).toBe(410);
+    expect(await (await page.request.get("/sitemap.xml")).text()).not.toContain("/help/belgiin-kart<");
+    await page.goto("/help");
+    await expect(page.locator('main a[href="/help/belgiin-kart"]')).toHaveCount(0);
+    await page.goto("/lab/scenarios");
+    await expect(page.getByTestId("retire-belgiin-kart")).toHaveAttribute("data-state", "retired");
+    await Promise.all([
+      page.waitForURL(/done=restore-belgiin-kart/),
+      page.getByTestId("retire-belgiin-kart").getByRole("button").click(),
+    ]);
+    expect((await page.request.get("/help/belgiin-kart")).status()).toBe(200);
+    expect(await (await page.request.get("/sitemap.xml")).text()).toContain("/help/belgiin-kart</loc>");
+  });
+
+  test("break the feed and fix it", async ({ page }) => {
+    await labLogin(page);
+    await Promise.all([page.waitForURL(/done=feed-html/), page.getByTestId("scenario-feed").click()]);
+    const broken = await page.request.get("/feeds/products.json");
+    expect(broken.headers()["content-type"]).toContain("text/html");
+    await expect(page.getByTestId("scenario-feed")).toHaveAttribute("data-active", "1");
+    await Promise.all([page.waitForURL(/done=feed-fixed/), page.getByTestId("scenario-feed").click()]);
+    expect((await page.request.get("/feeds/products.json")).headers()["content-type"]).toContain("application/json");
+  });
+
+  test("the scenario route refuses cross-site, anonymous and malformed posts", async ({ page, request }) => {
+    const crossSite = await request.post("/api/lab/scenarios", {
+      form: { scenario: "feed", mode: "html" },
+      headers: { origin: "https://evil.example" },
+    });
+    expect(crossSite.status()).toBe(403);
+    const anonymous = await request.post("/api/lab/scenarios", {
+      form: { scenario: "feed", mode: "html" },
+      headers: ORIGIN,
+    });
+    expect(anonymous.status()).toBe(401);
+    await labLogin(page);
+    expect((await scenario(page, { scenario: "drop-tables" })).status()).toBe(400);
+    expect((await scenario(page, { scenario: "retire", topic: "khurgelt" })).status()).toBe(400);
+    expect((await scenario(page, { scenario: "fill-cart", target: "5" })).status()).toBe(400);
+    expect((await scenario(page, { scenario: "login", persona: "admin" })).status()).toBe(400);
+  });
+
+  test("/lab/scenarios is accessible", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/scenarios");
+    await expectAccessible(page);
+  });
+});
+
+test.describe("/lab/analytics", () => {
+  test("counts a visit from a chat link, by channel and page", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/analytics");
+    const before = Number((await page.getByTestId("chat-visits").locator("dd").first().textContent()) ?? "0");
+    await page.goto("/product/goviin-noolooran-tsamts?utm_source=chatbridge&utm_medium=telegram&utm_campaign=e2e");
+    await expect(page.locator("h1")).toBeVisible();
+    await page.goto("/lab/analytics");
+    await expect(page.getByTestId("visits-total")).toHaveText(String(before + 1));
+    await expect(page.getByTestId("recent-visits").locator("tbody tr").first()).toContainText(
+      "/product/goviin-noolooran-tsamts",
+    );
+    await expect(page.getByTestId("by-medium")).toContainText("telegram");
+    await expectAccessible(page);
+  });
+});
+
+test.describe("/lab/reset", () => {
+  test("resets the data; without an API key the catalog push is off", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/reset");
+    await expect(page.locator("input[name=push]")).toBeDisabled();
+    await Promise.all([page.waitForURL(/reset=done.*push=skipped/), page.getByTestId("reset-data").click()]);
+    await expect(page.getByTestId("reset-done")).toContainText("70");
+    await expectAccessible(page);
+  });
+});

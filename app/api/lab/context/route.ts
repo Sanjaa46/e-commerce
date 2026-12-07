@@ -11,7 +11,7 @@ import { contextLogs } from "@/lib/db/schema";
 const body = z.object({
   cart_value: z.number().int().min(0).max(1_000_000_000),
   path: z.string().max(300),
-  reason: z.enum(["load", "change"]),
+  reason: z.enum(["load", "change", "timeout"]),
   widget_ready: z.boolean(),
   identity: z
     .string()

@@ -43,8 +43,9 @@ test.describe("/lab", () => {
 
   test("resets the data in one click", async ({ page }) => {
     await labLogin(page);
+    await page.goto("/lab/reset");
     await Promise.all([page.waitForURL(/reset=done/), page.click("[data-testid=reset-data]")]);
-    await expect(page.locator(".lab-flash")).toContainText("70");
+    await expect(page.getByTestId("reset-done")).toContainText("70");
   });
 
   test("lab API routes refuse cross-site and unauthenticated posts", async ({ request }) => {
@@ -59,7 +60,9 @@ test.describe("/lab", () => {
     await expectAccessible(page);
     await labLogin(page);
     await expectAccessible(page);
-    await page.goto("/lab/glyphs");
-    await expectAccessible(page);
+    for (const path of ["/lab/glyphs", "/lab/scenarios", "/lab/analytics", "/lab/reset"]) {
+      await page.goto(path);
+      await expectAccessible(page);
+    }
   });
 });

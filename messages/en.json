@@ -122,7 +122,10 @@
       "feeds": "Feeds",
       "woo": "WooCommerce",
       "tools": "Tool calls",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "scenarios": "Scenarios",
+      "analytics": "Analytics",
+      "reset": "Reset"
     },
     "login": {
       "title": "Log in to the test console",
@@ -145,7 +148,7 @@
       "rendered": "Shown on storefront pages",
       "notRendered": "Not shown on storefront pages",
       "reason": {
-        "no_key": "No widget key. Set VOICOLLO_WIDGET_KEY in .env (or paste it here from M3 on).",
+        "no_key": "No widget key. Set VOICOLLO_WIDGET_KEY in .env or on /lab/voicollo.",
         "no_api_url": "VOICOLLO_API_URL is not set.",
         "bad_api_url": "VOICOLLO_API_URL must be an https:// address.",
         "off": "Switched off here."
@@ -155,10 +158,6 @@
       "apiUrl": "API URL",
       "notSet": "not set",
       "set": "set",
-      "context": "Last context sent",
-      "contextNone": "Nothing sent yet. Open any storefront page.",
-      "widgetReady": "widget ready",
-      "widgetMissing": "no widget",
       "secrets": "Secrets",
       "secretsNote": "Values are never shown — only whether each one is set.",
       "data": "Data",
@@ -168,11 +167,34 @@
       "customers": "Customers",
       "resetAt": "Last reset",
       "never": "never",
-      "reset": "Reset the data",
-      "resetLogs": "Also clear the logs and the Voicollo mirrors",
-      "resetNote": "Restores products, orders and customers to the fixtures. Console settings stay.",
-      "resetDone": "Data restored: {products} products, {variants} variants, {orders} orders.",
-      "saved": "Saved."
+      "saved": "Saved.",
+      "voicollo": "Voicollo",
+      "contextSent": "Context sent",
+      "contextNone": "Nothing sent yet — open any shop page.",
+      "identity": "identity",
+      "anonymous": "anonymous visitor",
+      "scenariosAll": "All scenarios, and undo",
+      "events": "Last events",
+      "eventsNone": "No requests between the shop and Voicollo yet.",
+      "signature": "signature",
+      "direction": {
+        "in": "Request in",
+        "out": "Request out"
+      },
+      "kinds": {
+        "webhook": "webhook",
+        "tool": "tool",
+        "feed": "feed",
+        "woo": "Woo",
+        "sms": "SMS",
+        "public_api.products": "catalog",
+        "public_api.stock": "stock",
+        "public_api.order": "order",
+        "public_api.customer": "customer",
+        "public_api.faq": "FAQ",
+        "woo_webhook": "Woo webhook"
+      },
+      "resetLink": "Reset the data"
     },
     "glyphs": {
       "title": "Glyph check",
@@ -311,7 +333,8 @@
       "publicApi": "Public API",
       "apiLast": "Last call: {kind} · {status} · {at}",
       "apiNone": "The public API has not been called yet. The catalog is sent from /admin/sync.",
-      "signupCustomers": "Create the customer in Voicollo at signup (POST /customers)"
+      "signupCustomers": "Create the customer in Voicollo at signup (POST /customers)",
+      "preflight": "Pre-flight check"
     },
     "feeds": {
       "title": "Feeds",
@@ -497,6 +520,190 @@
       "duplicate": "a repeat, ignored",
       "processed": "processed",
       "payload": "Payload"
+    },
+    "status": {
+      "tone": {
+        "ok": "OK",
+        "warn": "Attention",
+        "bad": "Problem",
+        "idle": "No data"
+      },
+      "ago": {
+        "now": "just now",
+        "minutes": "{n} min ago",
+        "hours": "{n} h ago",
+        "days": "{n} days ago"
+      },
+      "widget": {
+        "ready": "Widget ready",
+        "timeout": "Widget did not start",
+        "waiting": "Waiting for the widget",
+        "off": "Widget not rendered"
+      },
+      "widgetDetail": {
+        "ready": "Ready {ago}.",
+        "timeout": "Not ready 20 seconds after the page opened ({ago}) — check the key and the allowed origins.",
+        "waiting": "Updates when a shop page opens.",
+        "off": ""
+      },
+      "origin": {
+        "allowed": "Origin allowed",
+        "blocked": "Origin probably not allowed",
+        "unknown": "Origin not checked yet",
+        "stub": "Stub: no origin check",
+        "off": "No origin check"
+      },
+      "originDetail": {
+        "allowed": "The widget ran on {origin}.",
+        "blocked": "Add {origin} to Voicollo's allowed origins.",
+        "unknown": "Confirmed once the live widget reports ready.",
+        "stub": "For the live widget, Voicollo must allow {origin}.",
+        "off": "The widget is off."
+      },
+      "identity": {
+        "set": "Identity secret set",
+        "stub": "Identity secret: stub",
+        "missing": "No identity secret"
+      },
+      "identityDetail": {
+        "set": "Logged-in visitors carry an identity token.",
+        "stub": "The stub widget's tokens are signed with a test secret.",
+        "missing": "Logged-in people show as anonymous visitors."
+      },
+      "apiKey": {
+        "ok": "API key OK",
+        "refused": "API key refused",
+        "failing": "API answering with errors",
+        "unused": "API key not tried yet",
+        "missing": "No API key"
+      },
+      "apiKeyDetail": {
+        "ok": "Last call {status}, {ago}.",
+        "refused": "Voicollo answered {status} ({ago}) — update the key on /lab/voicollo.",
+        "failing": "Last call {status}, {ago}.",
+        "unused": "Checked by the first call from /admin/sync.",
+        "missing": "Enter it on /lab/voicollo."
+      },
+      "webhookSecret": {
+        "set": "Webhook secret set",
+        "missing": "No webhook secret"
+      },
+      "webhookSecretDetail": {
+        "set": "Every incoming webhook's signature is checked.",
+        "missing": "Paste Voicollo's secret on /lab/webhooks."
+      },
+      "lastWebhook": {
+        "valid": "Last webhook {ago}",
+        "invalid": "Last webhook's signature did not match",
+        "none": "No webhook yet"
+      },
+      "lastWebhookDetail": {
+        "valid": "{type}",
+        "invalid": "{type}, {ago} — check the secret.",
+        "none": "Register the webhook address in Voicollo."
+      }
+    },
+    "scenarios": {
+      "title": "Scenarios",
+      "intro": "One press sets up a test's starting state. The cart, login and new visitor affect only your browser; the return policy, help pages and the feed affect every visitor.",
+      "fillCart": "Fill cart to {value}",
+      "loginAs": "Log in as {name}",
+      "newVisitor": "New visitor",
+      "editPolicy": "Edit return policy",
+      "restorePolicy": "Restore return policy",
+      "retirePage": "Retire a help page",
+      "restorePage": "Bring the page back",
+      "breakFeed": "Break the feed",
+      "fixFeed": "Fix the feed",
+      "cart": {
+        "title": "Cart value",
+        "body": "Fills your cart to the chosen value and opens /cart. Prices end in 9,000₮ or 90,000₮, so the cart lands up to 10,000₮ above the target.",
+        "now": "Your cart now",
+        "target": "Target",
+        "custom": "Another value (₮)",
+        "fill": "Fill the cart"
+      },
+      "login": {
+        "title": "Log in as a persona",
+        "body": "Signs you in as the chosen person and opens /account. The next page loads the widget with their identity token.",
+        "now": "You are",
+        "nobody": "not logged in",
+        "persona": "Persona",
+        "phoneOnly": "phone only",
+        "go": "Log in"
+      },
+      "visitor": {
+        "title": "New visitor",
+        "body": "Clears the login and the cart, wipes the browser's storage (the widget's visitor id) and opens the home page. The console login stays. If the browser keeps its storage, use a private window."
+      },
+      "policy": {
+        "title": "Return policy",
+        "body": "Makes courier returns free — only /help/butsaalt changes. On «Одоо дахин унших» Voicollo should show «1 өөрчлөгдсөн».",
+        "before": "Before",
+        "after": "After",
+        "original": "Original",
+        "edited": "Edited · {at}",
+        "view": "View the page"
+      },
+      "retire": {
+        "title": "Retire a help page",
+        "body": "A retired page answers 410 and leaves the sitemap and the help centre. After a complete read Voicollo should drop it.",
+        "live": "live",
+        "gone": "retired (410)",
+        "go": "Retire"
+      },
+      "feed": {
+        "title": "Break the feed",
+        "body": "Breaks /feeds/products.json on purpose, without changing the address set in Voicollo.",
+        "mode": "State",
+        "apply": "Apply",
+        "more": "All feeds and their last reads"
+      },
+      "done": {
+        "generic": "Scenario applied.",
+        "cart-empty": "No products could fill the cart.",
+        "login-missing": "This persona is not in the data — reset the data.",
+        "return-edit": "Return policy edited: courier returns are free.",
+        "return-restore": "Return policy restored.",
+        "retire": "«{page}» retired: it now answers 410.",
+        "restore": "«{page}» is back.",
+        "feed": "Feed broken: {mode}.",
+        "feedFixed": "The feed is back to normal."
+      }
+    },
+    "analytics": {
+      "title": "Analytics",
+      "intro": "The chat's «Үзэх» button adds utm_source=chatbridge&utm_medium=<channel> to product links. Every page opened through such a link is counted here; prefetches and in-page navigation are not.",
+      "total": "Total",
+      "day": "Last 24 hours",
+      "week": "Last 7 days",
+      "tryIt": "Try it:",
+      "none": "No visits from the chat yet. Press «Үзэх» on a product card in the chat.",
+      "byMedium": "By channel",
+      "byPath": "By page",
+      "medium": "Channel",
+      "noMedium": "(no channel)",
+      "path": "Page",
+      "visits": "Visits",
+      "recent": "Recent visits",
+      "when": "When",
+      "campaign": "Campaign",
+      "otherSources": "Other utm_source values"
+    },
+    "reset": {
+      "title": "Reset the data",
+      "what": "What happens",
+      "restores": "Products, stock, orders, customers, carts, the return policy and the help pages go back to the fixtures.",
+      "keeps": "Console settings, keys and secrets stay.",
+      "logs": "Logs and the Voicollo mirrors are cleared only when you tick it.",
+      "last": "Last reset",
+      "never": "never",
+      "clearLogs": "Also clear the logs and the Voicollo mirrors",
+      "push": "Push the catalog to Voicollo again afterwards",
+      "pushOff": "The catalog is not pushed to Voicollo — no API address or key",
+      "go": "Reset the data",
+      "done": "Data reset: {products} products, {variants} variants, {orders} orders.",
+      "pushStarted": "Pushing the catalog to Voicollo — results:"
     }
   },
   "catalog": {

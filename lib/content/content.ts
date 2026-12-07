@@ -100,18 +100,27 @@ function file(...parts: string[]) {
   return path.join(dataDir(), ...parts);
 }
 
-async function load(key: string, relative: string, locale: Locale): Promise<Page | null> {
+/** A content file's Markdown source (front matter included), or null. */
+export function contentSource(relative: string, locale: Locale): string | null {
   const full = file(`${relative}.${locale}.md`);
-  if (!existsSync(full)) return null;
-  const { meta, body } = parse(readFileSync(full, "utf8"));
+  return existsSync(full) ? readFileSync(full, "utf8") : null;
+}
+
+async function load(key: string, relative: string, locale: Locale): Promise<Page | null> {
+  const source = contentSource(relative, locale);
+  if (source === null) return null;
+  const original = parse(source);
   const o = await override(key);
-  const replaced = locale === "en" ? o?.bodyEn : o?.bodyMn;
+  // An override is a whole Markdown file: its front matter (title, description) wins too.
+  const text = locale === "en" ? o?.bodyEn : o?.bodyMn;
+  const replaced = text ? parse(text) : null;
+  const meta = { ...original.meta, ...replaced?.meta };
   return {
     key,
     title: meta.title ?? key,
     description: meta.description ?? "",
     meta,
-    segments: segments(replaced ?? body, locale),
+    segments: segments(replaced ? replaced.body : original.body, locale),
     retired: Boolean(o?.retired),
     overridden: Boolean(replaced),
   };

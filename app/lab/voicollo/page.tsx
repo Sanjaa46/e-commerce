@@ -2,11 +2,13 @@ import { desc, eq, like } from "drizzle-orm";
 import { decodeJwt, decodeProtectedHeader, jwtVerify } from "jose";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
+import { StatusLights } from "@/components/lab/StatusLights";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { getDb } from "@/lib/db/client";
 import { contextLogs, customers, outboundCalls } from "@/lib/db/schema";
 import { formatDateTime, formatMnt } from "@/lib/i18n/format";
 import { LAB_SETTING, labSetting, maskSecret } from "@/lib/lab/settings";
+import { labStatus } from "@/lib/lab/status";
 import { siteUrl } from "@/lib/site";
 import { widgetPlan } from "@/lib/voicollo/config";
 import { identityFor, identitySecret, identitySwitches } from "@/lib/voicollo/identity";
@@ -75,6 +77,8 @@ export default async function LabVoicolloPage({
         ?.name
     : null;
   const origin = new URL(siteUrl()).origin;
+  // The playbook's first check (docs/05): these five green before any scenario.
+  const preflight = (await labStatus(origin)).lights.filter((l) => l.key !== "lastWebhook");
   const envApiUrl = process.env.VOICOLLO_API_URL?.trim() || null;
   const envWidgetKey = process.env.VOICOLLO_WIDGET_KEY?.trim() || null;
   const sample = batbold ? await identityFor(batbold, plan) : null;
@@ -97,6 +101,13 @@ export default async function LabVoicolloPage({
           </p>
         ) : null}
       </header>
+
+      <section className="panel lab-card lab-band" aria-labelledby="preflight-title" data-testid="preflight">
+        <h2 id="preflight-title" className="lab-card-title">
+          {t("preflight")}
+        </h2>
+        <StatusLights lights={preflight} />
+      </section>
 
       <div className="lab-grid">
         <section className="panel lab-card" aria-labelledby="widget-title">

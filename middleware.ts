@@ -1,6 +1,8 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 import { LAB_COOKIE, verifyLabToken } from "@/lib/auth/lab-token";
+import { goneHtml, isRetiredPath } from "@/lib/content/gone";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, isLocale } from "@/lib/i18n/config";
+import { isPageView, recordVisit, utmFrom } from "@/lib/lab/visits";
 
 const YEAR = 60 * 60 * 24 * 365;
 
@@ -21,7 +23,7 @@ function rememberLanguage(response: NextResponse, request: NextRequest) {
   return response;
 }
 
-export async function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
   // /lab and /admin: passcode gate, no locale rewrite, never a widget.
@@ -46,6 +48,25 @@ export async function middleware(request: NextRequest) {
   const fromQuery = languageFromQuery(request);
   const fromCookie = request.cookies.get(LOCALE_COOKIE)?.value;
   const locale = fromQuery ?? (isLocale(fromCookie) ? fromCookie : DEFAULT_LOCALE);
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    // A help page retired from /lab is gone for people and crawlers alike (docs/03 §6.1).
+    if (await isRetiredPath(pathname)) {
+      const gone = new NextResponse(request.method === "GET" ? goneHtml(locale) : null, {
+        status: 410,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "no-store",
+          "Content-Language": locale,
+        },
+      });
+      return rememberLanguage(gone, request);
+    }
+    // Campaign links (the chat's «Үзэх» adds utm_source=chatbridge) are counted for /lab/analytics.
+    const utm = request.method === "GET" ? utmFrom(request.nextUrl.searchParams) : null;
+    if (utm && isPageView(request.headers)) event.waitUntil(recordVisit(pathname, utm).catch(() => {}));
+  }
+
   const target = request.nextUrl.clone();
   target.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   const response = NextResponse.rewrite(target);
@@ -54,6 +75,8 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
+  // Node.js, not Edge: retired pages and visits are looked up in SQLite (libSQL needs Node).
+  runtime: "nodejs",
   matcher: [
     "/((?!api/|feeds/|wp-json/|_next/|media/|voicollo-stub/|favicon\\.ico|icon\\.|apple-icon\\.|robots\\.txt|sitemap\\.xml|.*\\.[A-Za-z0-9]{2,5}$).*)",
   ],
