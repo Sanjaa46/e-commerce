@@ -4897,3 +4897,38 @@
     white-space: pre;
   }
 }
+
+/* /lab/feeds */
+@layer components {
+  .lab-reveal {
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+    border: 1px dashed var(--ochre);
+    border-radius: 2px;
+  }
+  .lab-reveal p {
+    margin: 0;
+  }
+  .lab-feed-list {
+    display: grid;
+    gap: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .lab-feed {
+    display: grid;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lab-feed p {
+    margin: 0;
+  }
+  .lab-broken {
+    color: var(--madder);
+    font-weight: 600;
+  }
+}

@@ -245,7 +245,9 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
       expired, no e-mail, no phone, none) and a preview of what Voicollo will do; `/lab/voicollo` for the keys and
       the origin to add; the bridge reports whose identity went out (D-046). `setContext`, the `open()` buttons and
       the «Энэ бараа» Open Graph tags were done in M0–M2
-- [ ] Product feeds (§2.2) and the Excel/CSV file for upload (§2.1), listed in /lab → feeds
+- [x] Product feeds (§2.2): JSON, Merchant RSS, Atom, CSV, Excel, stock, private (X-Feed-Token) and the four
+      broken ones, in Voicollo's template columns where it has them; /lab/feeds with each address, its last reads,
+      a show-once token and a switch that breaks the main feed (D-047)
 - [ ] WooCommerce-compatible API (§2.3) with its keys, and its signed outgoing product webhooks
 - [ ] Tools API (§4): delivery quote, order status and the rest, every call logged in /lab → tool calls
 - [ ] Webhook receiver (§5) with signature checks; the Voicollo orders and bookings mirrors (§3, §7); the mock SMS

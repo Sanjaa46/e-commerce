@@ -16,6 +16,10 @@ export const LAB_SETTING = {
   voicolloIdentitySecret: "voicollo.identity_secret",
   /** Comma-separated test switches for the identity token (lib/voicollo/identity.ts). */
   identitySwitches: "voicollo.identity_switches",
+  /** FEED_TOKEN made in /lab (lib/lab/site-secrets.ts). */
+  feedToken: "secret.feed_token",
+  /** How /feeds/products.json misbehaves on purpose ("" = it does not). */
+  feedBreak: "feed.break",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];

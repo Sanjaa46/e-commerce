@@ -140,6 +140,16 @@ const PAGES = [
     },
   },
   {
+    name: "lab-feeds",
+    widths: [768, 1280, 1600],
+    lane: false, // /lab never loads the widget (docs/03 §1.1)
+    before: async (page) => {
+      await page.goto(`${base}/feeds/stock.json`); // so there is a read to list
+      await labLogin(page);
+      return "/lab/feeds";
+    },
+  },
+  {
     name: "lab-payments",
     widths: [768, 1280, 1600],
     // /lab never loads the widget (docs/03 §1.1), so it has no lane; checked below instead.

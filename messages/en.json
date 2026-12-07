@@ -118,7 +118,8 @@
       "logout": "Log out",
       "outbox": "Outbox",
       "payments": "Payments",
-      "voicollo": "Voicollo"
+      "voicollo": "Voicollo",
+      "feeds": "Feeds"
     },
     "login": {
       "title": "Log in to the test console",
@@ -289,6 +290,52 @@
       "contextNone": "No storefront page has been opened yet.",
       "identityIs": "identity: {who}",
       "anonymous": "not logged in"
+    },
+    "feeds": {
+      "title": "Feeds",
+      "body": "The addresses to give Voicollo's «Product file» source (docs/03 §2.2). All read the database directly: an edit in /admin shows at once.",
+      "saved": "Saved.",
+      "private": "Private feed",
+      "privateNote": "/feeds/private/products.json answers 401 without the X-Feed-Token header. Give this token in the Voicollo source's login headers.",
+      "revealNote": "A new token. Copy it now — it will not be shown again, only its last 4 characters.",
+      "tokenLabel": "X-Feed-Token",
+      "copy": "Copy",
+      "copied": "Copied",
+      "source": {
+        "lab": "Made in the lab",
+        "env": "From .env",
+        "none": "Not set: the private feed answers 401 to everyone"
+      },
+      "rotate": "Make a new token",
+      "break": "Break the main feed",
+      "breakNote": "Breaks /feeds/products.json on purpose, to test failures without changing the address set in Voicollo.",
+      "breaks": {
+        "none": "Normal",
+        "html": "Answer an HTML page",
+        "empty": "An empty list",
+        "half": "Under half of the catalog",
+        "slow": "Wait 60 seconds",
+        "error": "A 500 error"
+      },
+      "save": "Save",
+      "feeds": "Feeds",
+      "purpose": {
+        "json": "The full catalog with variants",
+        "merchant": "The XML path; a sale price becomes the price, the regular price the old price",
+        "atom": "The Atom path",
+        "csv": "The CSV path, in Voicollo's template columns",
+        "xlsx": "The Excel path, in Voicollo's template columns",
+        "stock": "Stock only: partial updates",
+        "private": "The source's login headers",
+        "brokenHtml": "An HTML page: must be refused as not a feed",
+        "brokenEmpty": "Nothing hidden after an empty answer",
+        "brokenHalf": "Nothing hidden when more than half would go",
+        "brokenSlow": "Answers after 60 seconds: a timed-out read"
+      },
+      "lastRead": "Last read: {at} · {status} · {ms} ms · {count} in all",
+      "neverRead": "Not read yet.",
+      "reads": "Latest reads",
+      "noReads": "Nobody has read a feed yet."
     }
   },
   "catalog": {
