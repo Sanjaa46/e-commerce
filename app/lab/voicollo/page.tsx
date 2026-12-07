@@ -1,0 +1,265 @@
+import { desc, eq } from "drizzle-orm";
+import { decodeJwt, decodeProtectedHeader, jwtVerify } from "jose";
+import { getTranslations } from "next-intl/server";
+import { LabShell } from "@/components/lab/LabShell";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { getDb } from "@/lib/db/client";
+import { contextLogs, customers } from "@/lib/db/schema";
+import { formatDateTime, formatMnt } from "@/lib/i18n/format";
+import { LAB_SETTING, labSetting, maskSecret } from "@/lib/lab/settings";
+import { siteUrl } from "@/lib/site";
+import { widgetPlan } from "@/lib/voicollo/config";
+import { identityFor, identitySecret, identitySwitches } from "@/lib/voicollo/identity";
+import { IDENTITY_SWITCHES } from "@/lib/voicollo/identity-claims";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata() {
+  const t = await getTranslations("lab.voicollo");
+  return { title: t("title") };
+}
+
+const ERRORS = ["api_url", "widget_key", "identity_secret"];
+
+/** Whether Voicollo would accept the token: checked here with the same secret, HS256. */
+async function verdict(
+  token: string,
+  secret: string | null,
+): Promise<"ok" | "expired" | "bad_signature" | "unchecked"> {
+  if (!secret) return "unchecked";
+  try {
+    await jwtVerify(token, new TextEncoder().encode(secret), { algorithms: ["HS256"] });
+    return "ok";
+  } catch (error) {
+    return (error as { code?: string }).code === "ERR_JWT_EXPIRED" ? "expired" : "bad_signature";
+  }
+}
+
+/**
+ * /lab/voicollo — the widget's keys (docs/03 §10: set here or in .env, secrets shown
+ * only by their last characters), the origin Voicollo must allow (§1.1), and the
+ * identity token's test switches with a preview of what a persona's page would carry
+ * (§1.2).
+ */
+export default async function LabVoicolloPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  const db = getDb();
+  const [t, params, plan, labApiUrl, labWidgetKey, secret, switches, lastContext, batbold] = await Promise.all([
+    getTranslations("lab.voicollo"),
+    searchParams,
+    widgetPlan(),
+    labSetting(LAB_SETTING.voicolloApiUrl),
+    labSetting(LAB_SETTING.voicolloWidgetKey),
+    identitySecret(),
+    identitySwitches(),
+    db.select().from(contextLogs).orderBy(desc(contextLogs.id)).limit(1).get(),
+    db.select().from(customers).where(eq(customers.persona, "batbold")).get(),
+  ]);
+  const contextName = lastContext?.identity
+    ? (await db.select({ name: customers.name }).from(customers).where(eq(customers.id, lastContext.identity)).get())
+        ?.name
+    : null;
+  const origin = new URL(siteUrl()).origin;
+  const envApiUrl = process.env.VOICOLLO_API_URL?.trim() || null;
+  const envWidgetKey = process.env.VOICOLLO_WIDGET_KEY?.trim() || null;
+  const sample = batbold ? await identityFor(batbold, plan) : null;
+  const check = sample?.token ? await verdict(sample.token, secret.value) : null;
+  const error = params.error ? (ERRORS.includes(params.error) ? params.error : "invalid") : null;
+
+  return (
+    <LabShell active="voicollo">
+      <header className="lab-head">
+        <h1 className="t-h1">{t("title")}</h1>
+        <p className="lab-muted prose-tal">{t("body")}</p>
+        {params.saved ? (
+          <p className="lab-flash" role="status">
+            {t("saved")}
+          </p>
+        ) : null}
+        {error ? (
+          <p className="form-alert" role="alert">
+            {t(`errors.${error}`)}
+          </p>
+        ) : null}
+      </header>
+
+      <div className="lab-grid">
+        <section className="panel lab-card" aria-labelledby="widget-title">
+          <h2 id="widget-title" className="lab-card-title">
+            {t("widget")}
+          </h2>
+          <p className="lab-status" data-testid="voicollo-widget" data-state={plan.render ? plan.mode : "off"}>
+            <span className="lab-light" data-tone={plan.render ? "ok" : "warn"} aria-hidden="true" />
+            {plan.render ? t(`mode.${plan.mode}`) : t(`reason.${plan.reason}`)}
+          </p>
+          <dl className="lab-dl">
+            <dt>{t("script")}</dt>
+            <dd className="t-code">{plan.render ? plan.src : "—"}</dd>
+            <dt>{t("key")}</dt>
+            <dd className="t-code">{plan.render ? plan.key : "—"}</dd>
+          </dl>
+          <div className="lab-origin">
+            <p className="label" id="origin-label">
+              {t("origin")}
+            </p>
+            <p className="lab-copy-row">
+              <span className="t-code" data-testid="origin" aria-labelledby="origin-label">
+                {origin}
+              </span>
+              <CopyButton value={origin} what={t("origin")} copy={t("copy")} copied={t("copied")} />
+            </p>
+            <p className="t-small lab-muted">{t("originNote")}</p>
+          </div>
+        </section>
+
+        <section className="panel lab-card" aria-labelledby="keys-title">
+          <h2 id="keys-title" className="lab-card-title">
+            {t("settings")}
+          </h2>
+          <form action="/api/lab/voicollo" method="post" className="lab-form lab-form-stack">
+            <input type="hidden" name="action" value="settings" />
+            <div className="field">
+              <label htmlFor="api_url">{t("apiUrl")}</label>
+              <input
+                id="api_url"
+                name="api_url"
+                className="input"
+                inputMode="url"
+                autoComplete="off"
+                defaultValue={labApiUrl ?? ""}
+                placeholder={envApiUrl ?? "https://api.voicollo.example"}
+                aria-describedby="api_url-source"
+              />
+              <p id="api_url-source" className="field-hint">
+                {labApiUrl ? t("source.lab") : envApiUrl ? t("source.env") : t("source.none")}
+              </p>
+            </div>
+            <div className="field">
+              <label htmlFor="widget_key">{t("widgetKey")}</label>
+              <input
+                id="widget_key"
+                name="widget_key"
+                className="input"
+                autoComplete="off"
+                defaultValue={labWidgetKey ?? ""}
+                placeholder={envWidgetKey ?? "pk_live_…"}
+                aria-describedby="widget_key-source"
+              />
+              <p id="widget_key-source" className="field-hint">
+                {labWidgetKey ? t("source.lab") : envWidgetKey ? t("source.env") : t("source.none")}
+              </p>
+            </div>
+            <div className="field">
+              <label htmlFor="identity_secret">{t("identitySecret")}</label>
+              <input
+                id="identity_secret"
+                name="identity_secret"
+                type="password"
+                className="input"
+                autoComplete="off"
+                placeholder={maskSecret(secret.value ?? undefined) ?? ""}
+                aria-describedby="identity_secret-hint"
+              />
+              <p id="identity_secret-hint" className="field-hint" data-testid="secret-source">
+                {t(`source.${secret.source}`)}
+                {secret.value ? ` · ${maskSecret(secret.value)}` : ""} · {t("identitySecretHint")}
+              </p>
+            </div>
+            {secret.source === "lab" ? (
+              <label className="check">
+                <input type="checkbox" name="clear_identity_secret" value="1" /> <span>{t("clearSecret")}</span>
+              </label>
+            ) : null}
+            <button type="submit" className="btn btn-ink btn-sm">
+              {t("save")}
+            </button>
+          </form>
+        </section>
+
+        <section className="panel lab-card" id="identity" aria-labelledby="identity-title">
+          <h2 id="identity-title" className="lab-card-title">
+            {t("identity")}
+          </h2>
+          <p className="t-small">{t("identityNote")}</p>
+          <form action="/api/lab/voicollo" method="post" className="lab-form-stack">
+            <input type="hidden" name="action" value="switches" />
+            <fieldset className="lab-switches">
+              <legend className="visually-hidden">{t("identity")}</legend>
+              {IDENTITY_SWITCHES.map((s) => (
+                <label key={s} className="check">
+                  <input type="checkbox" name="switch" value={s} defaultChecked={switches.has(s)} />{" "}
+                  <span>{t(`switch.${s}`)}</span>
+                </label>
+              ))}
+            </fieldset>
+            <button type="submit" className="btn btn-line btn-sm">
+              {t("save")}
+            </button>
+          </form>
+        </section>
+
+        <section className="panel lab-card" aria-labelledby="preview-title">
+          <h2 id="preview-title" className="lab-card-title">
+            {t("preview")}
+          </h2>
+          {sample?.token ? (
+            <>
+              <p className="lab-status" data-testid="identity-verdict" data-verdict={check ?? "unchecked"}>
+                <span
+                  className="lab-light"
+                  data-tone={check === "ok" ? "ok" : check === "unchecked" ? "idle" : "bad"}
+                  aria-hidden="true"
+                />
+                {t(`verify.${check ?? "unchecked"}`)}
+              </p>
+              <p className="t-small lab-muted">
+                {t(`signedWith.${sample.signedWith}`)} · {t("previewNote")}
+              </p>
+              <pre
+                className="lab-json"
+                data-testid="identity-preview"
+                tabIndex={0}
+                role="region"
+                aria-label={t("previewJson")}
+              >
+                {JSON.stringify(
+                  { header: decodeProtectedHeader(sample.token), payload: decodeJwt(sample.token) },
+                  null,
+                  2,
+                )}
+              </pre>
+            </>
+          ) : (
+            <p className="lab-muted" data-testid="identity-preview-none">
+              {t(`noToken.${sample?.token === null ? sample.reason : "anonymous"}`)}
+            </p>
+          )}
+        </section>
+
+        <section className="panel lab-card" aria-labelledby="context-title">
+          <h2 id="context-title" className="lab-card-title">
+            {t("context")}
+          </h2>
+          {lastContext ? (
+            <p className="lab-context" data-testid="voicollo-context">
+              <span className="t-code">cart_value {formatMnt(lastContext.cartValue)}</span>
+              <span>
+                {" · "}
+                {t("identityIs", { who: contextName ?? t("anonymous") })}
+              </span>
+              <span className="lab-muted">
+                {" · "}
+                {lastContext.path} · {formatDateTime(lastContext.at)}
+              </span>
+            </p>
+          ) : (
+            <p className="lab-muted">{t("contextNone")}</p>
+          )}
+        </section>
+      </div>
+    </LabShell>
+  );
+}

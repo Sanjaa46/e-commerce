@@ -14,6 +14,8 @@ export const LAB_SETTING = {
   voicolloApiUrl: "voicollo.api_url",
   voicolloWidgetKey: "voicollo.widget_key",
   voicolloIdentitySecret: "voicollo.identity_secret",
+  /** Comma-separated test switches for the identity token (lib/voicollo/identity.ts). */
+  identitySwitches: "voicollo.identity_switches",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];

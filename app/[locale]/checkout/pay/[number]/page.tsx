@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import QRCode from "qrcode";
 import type { ReactNode } from "react";
-import { CopyButton } from "@/components/checkout/CopyButton";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { PayWatch } from "@/components/checkout/PayWatch";
 import { TestCardFill } from "@/components/checkout/TestCardFill";
 import { AuthField, AuthForm, FileField, SubmitButton } from "@/components/forms/AuthForm";

@@ -538,6 +538,8 @@ export const contextLogs = sqliteTable("context_log", {
   path: text("path").notNull(),
   reason: text("reason").notNull(),
   widgetReady: integer("widget_ready", { mode: "boolean" }).notNull(),
+  /** The `sub` of the identity token the page carried (a site customer id), or null. */
+  identity: text("identity"),
 });
 
 export const voicolloOrders = sqliteTable("voicollo_order", {

@@ -5,9 +5,15 @@ import { useEffect, useRef } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import { whenVoicolloReady } from "./bridge";
 
-/** Reports what the site told the widget, for /lab ("Context sent: cart_value …"). */
-function report(cartValue: number, path: string, reason: "load" | "change", widgetReady: boolean) {
-  const body = JSON.stringify({ cart_value: cartValue, path, reason, widget_ready: widgetReady });
+/** Reports what the site told the widget, for /lab ("Context sent: cart_value … · identity: …"). */
+function report(
+  cartValue: number,
+  path: string,
+  reason: "load" | "change",
+  widgetReady: boolean,
+  identity: string | null,
+) {
+  const body = JSON.stringify({ cart_value: cartValue, path, reason, widget_ready: widgetReady, identity });
   try {
     if (navigator.sendBeacon?.("/api/lab/context", new Blob([body], { type: "text/plain;charset=UTF-8" }))) return;
   } catch {}
@@ -22,8 +28,9 @@ function report(cartValue: number, path: string, reason: "load" | "change", widg
 /**
  * Sends `setContext({ cart_value })` after `voicollo:ready`, on every page load and
  * every cart change (docs/03 §1.3). `cart_value` is whole tugrik, 0 when empty.
+ * `identity` is the `sub` of the identity token the page carried (never the token).
  */
-export function VoicolloBridge({ enabled }: { enabled: boolean }) {
+export function VoicolloBridge({ enabled, identity = null }: { enabled: boolean; identity?: string | null }) {
   const { valueMnt } = useCart();
   const pathname = usePathname() ?? "/";
   const last = useRef<{ path: string; value: number } | null>(null);
@@ -32,14 +39,14 @@ export function VoicolloBridge({ enabled }: { enabled: boolean }) {
     const reason = last.current && last.current.path === pathname ? "change" : "load";
     last.current = { path: pathname, value: valueMnt };
     if (!enabled) {
-      report(valueMnt, pathname, reason, false);
+      report(valueMnt, pathname, reason, false, identity);
       return;
     }
     return whenVoicolloReady((api) => {
       api.setContext({ cart_value: valueMnt });
-      report(valueMnt, pathname, reason, true);
+      report(valueMnt, pathname, reason, true, identity);
     });
-  }, [enabled, pathname, valueMnt]);
+  }, [enabled, identity, pathname, valueMnt]);
 
   return null;
 }

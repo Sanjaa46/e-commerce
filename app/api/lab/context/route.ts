@@ -13,6 +13,11 @@ const body = z.object({
   path: z.string().max(300),
   reason: z.enum(["load", "change"]),
   widget_ready: z.boolean(),
+  identity: z
+    .string()
+    .regex(/^cust_[0-9A-Z]{14}$/)
+    .nullable()
+    .optional(),
 });
 
 const KEEP = 500;
@@ -37,6 +42,7 @@ export async function POST(request: Request) {
       path: parsed.data.path,
       reason: parsed.data.reason,
       widgetReady: parsed.data.widget_ready,
+      identity: parsed.data.identity ?? null,
     })
     .returning({ id: contextLogs.id });
   if (row && row.id % 50 === 0) {

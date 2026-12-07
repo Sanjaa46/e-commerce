@@ -241,9 +241,10 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 
-- [ ] Widget and identity: the signed identity token for logged-in customers (§1.2), `window.Voicollo` and the
-      bridge on every page (`setContext`, `open()` buttons), the «Энэ бараа» card data (§1.4), proactive-rule hooks
-      (§1.5); keys set in /lab, never in chat
+- [x] Widget and identity: the signed identity token for logged-in customers with /lab switches (wrong secret,
+      expired, no e-mail, no phone, none) and a preview of what Voicollo will do; `/lab/voicollo` for the keys and
+      the origin to add; the bridge reports whose identity went out (D-046). `setContext`, the `open()` buttons and
+      the «Энэ бараа» Open Graph tags were done in M0–M2
 - [ ] Product feeds (§2.2) and the Excel/CSV file for upload (§2.1), listed in /lab → feeds
 - [ ] WooCommerce-compatible API (§2.3) with its keys, and its signed outgoing product webhooks
 - [ ] Tools API (§4): delivery quote, order status and the rest, every call logged in /lab → tool calls

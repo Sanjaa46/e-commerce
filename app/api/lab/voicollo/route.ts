@@ -1,0 +1,65 @@
+import { z } from "zod";
+import { hasLabAccess } from "@/lib/auth/lab-access";
+import { isSameOrigin, seeOther } from "@/lib/http/request";
+import { LAB_SETTING, writeLabSetting } from "@/lib/lab/settings";
+import { IDENTITY_SWITCHES } from "@/lib/voicollo/identity-claims";
+
+/** An https:// address, or http:// on this machine (the stub's development setup). */
+function usableUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
+  } catch {
+    return false;
+  }
+}
+
+const noSpaces = /^\S*$/;
+const settingsInput = z.object({
+  api_url: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || usableUrl(v), "api_url"),
+  widget_key: z.string().trim().max(200).regex(noSpaces, "widget_key"),
+  // Blank keeps the stored secret; it is never sent back to the page.
+  identity_secret: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || (v.length >= 16 && noSpaces.test(v)), "identity_secret"),
+  clear_identity_secret: z.boolean(),
+});
+
+const switchesInput = z.array(z.enum(IDENTITY_SWITCHES)).max(IDENTITY_SWITCHES.length);
+
+/** POST /api/lab/voicollo — the widget's keys and the identity token's test switches (lab only). */
+export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return new Response("Forbidden", { status: 403 });
+  if (!(await hasLabAccess())) return new Response("Unauthorized", { status: 401 });
+  const data = await request.formData().catch(() => null);
+  if (!data) return new Response("Bad request", { status: 400 });
+
+  if (data.get("action") === "switches") {
+    const parsed = switchesInput.safeParse(data.getAll("switch"));
+    if (!parsed.success) return new Response("Bad request", { status: 400 });
+    await writeLabSetting(LAB_SETTING.identitySwitches, [...new Set(parsed.data)].join(",") || null);
+    return seeOther("/lab/voicollo?saved=switches#identity");
+  }
+
+  const parsed = settingsInput.safeParse({
+    api_url: String(data.get("api_url") ?? ""),
+    widget_key: String(data.get("widget_key") ?? ""),
+    identity_secret: String(data.get("identity_secret") ?? ""),
+    clear_identity_secret: data.get("clear_identity_secret") === "1",
+  });
+  if (!parsed.success) {
+    return seeOther(`/lab/voicollo?error=${encodeURIComponent(parsed.error.issues[0]?.message ?? "invalid")}`);
+  }
+  const { api_url, widget_key, identity_secret, clear_identity_secret } = parsed.data;
+  await writeLabSetting(LAB_SETTING.voicolloApiUrl, api_url || null);
+  await writeLabSetting(LAB_SETTING.voicolloWidgetKey, widget_key || null);
+  if (clear_identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, null);
+  else if (identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, identity_secret);
+  return seeOther("/lab/voicollo?saved=settings");
+}

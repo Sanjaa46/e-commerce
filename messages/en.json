@@ -117,7 +117,8 @@
       "store": "To the shop",
       "logout": "Log out",
       "outbox": "Outbox",
-      "payments": "Payments"
+      "payments": "Payments",
+      "voicollo": "Voicollo"
     },
     "login": {
       "title": "Log in to the test console",
@@ -215,6 +216,79 @@
         "failed": "Payment #{id} marked as failed.",
         "stale": "Payment #{id} was already settled."
       }
+    },
+    "voicollo": {
+      "title": "Voicollo",
+      "body": "The widget's keys and the identity token of a logged-in customer (docs/03 §1). Secrets stay on the server and show here only by their last 4 characters.",
+      "saved": "Saved.",
+      "errors": {
+        "api_url": "The API address starts with https:// (or http://localhost on this computer).",
+        "widget_key": "The key cannot contain spaces.",
+        "identity_secret": "The secret has at least 16 characters and no spaces.",
+        "invalid": "This value is not valid."
+      },
+      "widget": "Widget",
+      "mode": {
+        "live": "The real widget is on the pages",
+        "stub": "The local stub is on the pages"
+      },
+      "reason": {
+        "no_key": "Not on the pages: no widget key",
+        "no_api_url": "Not on the pages: no API address",
+        "bad_api_url": "Not on the pages: the API address is not https",
+        "off": "Not on the pages: switched off"
+      },
+      "script": "Script",
+      "key": "Key",
+      "origin": "Origin to add in Voicollo",
+      "originNote": "Add exactly this address under Voicollo → Channels → Web widget → Settings → Allowed origins. Without it the widget does nothing.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "settings": "Keys",
+      "apiUrl": "Voicollo API address",
+      "widgetKey": "Widget public key (pk_…)",
+      "identitySecret": "Identified-customer secret",
+      "identitySecretHint": "Voicollo → widget Settings → Identified-customer secret → Show. Leave blank to keep the current one.",
+      "clearSecret": "Remove the secret saved in the lab (the .env one stays)",
+      "source": {
+        "lab": "Saved in the lab",
+        "env": "From .env",
+        "none": "Not set"
+      },
+      "save": "Save",
+      "identity": "Identity token tests",
+      "identityNote": "The server signs a logged-in customer's token (HS256, one hour). Switch on the cases Voicollo must refuse:",
+      "switch": {
+        "wrong_secret": "Sign with a wrong secret",
+        "expired": "An expired token",
+        "no_email": "A token without e-mail",
+        "no_phone": "A token without phone",
+        "omit": "Send no token for a logged-in customer"
+      },
+      "preview": "The token Батболд's pages carry now",
+      "previewNote": "Header and payload; the signature is not shown.",
+      "previewJson": "Token header and payload (JSON)",
+      "signedWith": {
+        "secret": "Signed with the configured secret",
+        "stub": "Signed with the stub's local secret (the stub does not verify)",
+        "wrong": "Signed with a wrong secret on purpose"
+      },
+      "verify": {
+        "ok": "Voicollo accepts it: the signature matches and it has not expired",
+        "expired": "Voicollo refuses it: expired",
+        "bad_signature": "Voicollo refuses it: the signature does not match",
+        "unchecked": "Not checked: no identity secret set"
+      },
+      "noToken": {
+        "anonymous": "No token.",
+        "no_widget": "The widget is not on the pages, so no token is sent.",
+        "no_secret": "No identity secret is set, so the real widget gets no token.",
+        "omitted": "The token is left out by the switch."
+      },
+      "context": "Last context sent",
+      "contextNone": "No storefront page has been opened yet.",
+      "identityIs": "identity: {who}",
+      "anonymous": "not logged in"
     }
   },
   "catalog": {

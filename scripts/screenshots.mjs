@@ -129,6 +129,17 @@ const PAGES = [
   },
   { name: "track", before: async (page) => `/order/track?number=${await placeOrder(page, "cod")}` },
   {
+    name: "lab-voicollo",
+    widths: [768, 1280, 1600],
+    lane: false, // /lab never loads the widget (docs/03 §1.1)
+    before: async (page) => {
+      await loginPersona(page); // so the context and the preview show an identity
+      await page.goto(`${base}/`);
+      await labLogin(page);
+      return "/lab/voicollo";
+    },
+  },
+  {
     name: "lab-payments",
     widths: [768, 1280, 1600],
     // /lab never loads the widget (docs/03 §1.1), so it has no lane; checked below instead.

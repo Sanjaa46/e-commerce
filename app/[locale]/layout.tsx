@@ -12,11 +12,13 @@ import { THEME_INIT_SCRIPT } from "@/components/shell/theme-script";
 import { VoicolloBridge } from "@/components/voicollo/VoicolloBridge";
 import { VoicolloWidget } from "@/components/voicollo/VoicolloWidget";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { currentCustomer } from "@/lib/auth/session";
 import { readCart } from "@/lib/cart/cart";
 import { fontClassNames, fontStackStyle } from "@/lib/fonts";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/site";
 import { widgetCorner, widgetPlan } from "@/lib/voicollo/config";
+import { identityFor } from "@/lib/voicollo/identity";
 import "../globals.css";
 
 export const dynamic = "force-dynamic";
@@ -54,13 +56,16 @@ export default async function StorefrontLayout({
   const locale: Locale = raw;
   setRequestLocale(locale);
 
-  const [t, messages, cart, plan, corner] = await Promise.all([
+  const [t, messages, cart, plan, corner, customer] = await Promise.all([
     getTranslations("shell"),
     getMessages(),
     readCart(locale),
     widgetPlan(),
     widgetCorner(),
+    currentCustomer(),
   ]);
+  // Signed on the server for a logged-in customer (docs/03 §1.2); null otherwise.
+  const identity = await identityFor(customer, plan);
   // Client components only need the shell strings; the rest stays on the server.
   const clientMessages = {
     shell: messages.shell,
@@ -103,10 +108,10 @@ export default async function StorefrontLayout({
             <Footer locale={locale} />
             <CartDrawer locale={locale} />
             <StitchObserver />
-            <VoicolloBridge enabled={plan.render} />
+            <VoicolloBridge enabled={plan.render} identity={identity.sub} />
           </CartProvider>
         </NextIntlClientProvider>
-        <VoicolloWidget plan={plan} />
+        <VoicolloWidget plan={plan} identityToken={identity.token} />
       </body>
     </html>
   );

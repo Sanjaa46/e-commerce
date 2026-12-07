@@ -4852,3 +4852,48 @@
     margin: 0;
   }
 }
+
+/* /lab/voicollo */
+@layer components {
+  .lab-form-stack {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    margin: 0;
+  }
+  .lab-form-stack .field {
+    width: 100%;
+  }
+  .lab-switches {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .lab-origin {
+    display: grid;
+    gap: 6px;
+  }
+  .lab-origin p {
+    margin: 0;
+  }
+  .lab-copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    overflow-wrap: anywhere;
+  }
+  .lab-json {
+    margin: 0;
+    max-height: 340px;
+    overflow: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--felt);
+    font: 500 12.5px/1.55 var(--font-mono-stack);
+    white-space: pre;
+  }
+}
