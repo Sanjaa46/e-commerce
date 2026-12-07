@@ -291,5 +291,18 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 | Same HTML twice | 8 crawlable pages fetched as VoicolloBot, 65 s apart | byte-identical, so a /lab edit is the only change Voicollo sees (N-03) |
 | Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.91, catalog 0.93, product 0.91; accessibility and best practices 1.00 on all three; SEO 0.66–0.69 by design |
 | Screenshots | `pnpm shots m3`, `pnpm shots m3 --corner=left` | 42 page states (/lab and /admin at their own widths), 2 themes, 2 corners: 608 shots with no sideways scroll, no pinned UI in the widget lane, no console errors |
-| CI | GitHub Actions, b7cf46d | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
+| CI | GitHub Actions, b7cf46d and b121271 | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
 | Live run | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |
+
+## M4 · Content & test kit (next)
+
+Done when a tester sets up Voicollo from the sheets alone, without asking (docs/01 §7):
+
+- [x] Knowledge assets (docs/03 §6.2), generated from the fixtures: the PDF price list, the DOCX care guide, the FAQ
+      as Markdown, the size charts, care symbols and store map as pictures, and the widget logo (§1.1) (D-057)
+- [ ] `docs/VOICOLLO-SETUP.md`: docs/03 §11's setup sheets, every value generated from `data/` and the site's
+      configuration, with a test that keeps them in step
+- [ ] `/lab` shortcuts for the docs/05 scenarios: each playbook row with the starting state the site can set in one
+      click, the page to open and what to check
+- [ ] Final help-centre and journal copy (mn + en) against what the playbook asks the bot
+- [ ] Verification and report

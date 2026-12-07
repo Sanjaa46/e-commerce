@@ -40,3 +40,7 @@ coverage/
 
 # generated product pictures (pnpm media; deterministic, rebuilt by `pnpm build`)
 /public/media/products/
+# generated knowledge assets (pnpm media; scripts/knowledge, from data/ and assets/fonts)
+/public/media/docs/
+/public/media/knowledge/
+/public/media/brand/

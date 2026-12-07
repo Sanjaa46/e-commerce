@@ -21,5 +21,8 @@ Dockerfile
 *.log
 .fontdebug*
 public/media/products
+public/media/docs
+public/media/knowledge
+public/media/brand
 .tmp
 screenshots

@@ -24,6 +24,16 @@ problems").
 - Cormorant Garamond, Onest, IBM Plex Mono — Google Fonts, SIL Open Font License 1.1, self-hosted by next/font.
 - `app/fonts/tal-tugrik.woff2` — a one-glyph (₮) subset of Manrope, SIL Open Font License 1.1
   (`app/fonts/OFL-Manrope.txt`).
+- `assets/fonts/` — Onest (Regular, SemiBold) and Manrope (Regular, SemiBold) as TrueType, converted losslessly
+  from the WOFF files Google Fonts serves; SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). They draw the
+  generated knowledge assets below and are not served to visitors.
+
+## Knowledge assets
+
+Generated at build time from the fixtures (`scripts/knowledge`, D-057), with no outside material: the price list
+`/media/docs/tal-une-2026.pdf`, the care guide `/media/docs/tal-archilgaa.docx`, the FAQ `/media/docs/tal-faq.md`,
+the size charts, care symbols and store map under `/media/knowledge/`, and the widget logo `/media/brand/tal-mark.png`.
+The store map is a schematic drawing, not a survey map.
 
 ## Icons
 
