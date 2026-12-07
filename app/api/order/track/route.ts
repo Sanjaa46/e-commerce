@@ -3,8 +3,9 @@ import { orderByNumberAndPhone } from "@/lib/account/orders";
 import { parsePhone } from "@/lib/auth/identity-fields";
 import { requestLocale } from "@/lib/cart/http";
 import { ORDER_NUMBER, ordersCookie } from "@/lib/checkout/access";
-import { delay, formErrors, formOk, zodFieldErrors } from "@/lib/http/form";
+import { delay, formErrors, formOk, formRateLimited, zodFieldErrors } from "@/lib/http/form";
 import { localeHref } from "@/lib/i18n/href";
+import { clientAddress, LIMITS, recordMiss, retryAfter } from "@/lib/http/rate-limit";
 import { isSameOrigin } from "@/lib/http/request";
 
 /** `tal-10057`, `TAL 10057` or just `10057` → `TAL-10057`. */
@@ -39,8 +40,13 @@ export async function POST(request: Request) {
   });
   if (!parsed.success) return formErrors(request, back, zodFieldErrors(parsed.error));
 
+  const address = clientAddress(request);
+  const key = address === "unknown" ? null : `track:ip:${address}`;
+  const wait = key ? retryAfter(key, LIMITS.trackByAddress) : 0;
+  if (wait > 0) return formRateLimited(request, back, wait);
   const detail = await orderByNumberAndPhone(parsed.data.number, parsed.data.phone);
   if (!detail) {
+    if (key) recordMiss(key, LIMITS.trackByAddress);
     await delay(400); // guessing phone numbers should be slow
     return formErrors(request, back, { form: "not_found" });
   }

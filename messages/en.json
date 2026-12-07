@@ -1069,7 +1069,8 @@
       "invalid": "That value isn't valid.",
       "building__too_short": "Please give the full address: district block, street, building.",
       "form__too_many": "An account keeps up to 10 addresses.",
-      "current__wrong": "Your current password is not right."
+      "current__wrong": "Your current password is not right.",
+      "form__rate": "Too many wrong attempts, so this is paused. Please try again in 15 minutes."
     }
   },
   "mail": {
@@ -1509,7 +1510,8 @@
       "phone__invalid": "The phone number has 8 digits.",
       "form__not_found": "No order matches that number and phone. Please check them and try again.",
       "form__network": "The connection dropped. Please try again.",
-      "form__unknown": "Something went wrong. Please try again."
+      "form__unknown": "Something went wrong. Please try again.",
+      "form__rate": "Too many attempts, so this is paused. Please try again in 15 minutes."
     }
   },
   "admin": {

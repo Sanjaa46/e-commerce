@@ -37,6 +37,24 @@ export function formErrors(request: Request, back: string, errors: FieldErrors):
   return seeOther(`${url.pathname}${url.search}`);
 }
 
+/**
+ * Too many failed tries (lib/http/rate-limit.ts): 429 with Retry-After for scripts; plain
+ * forms go back with the `rate` code, which says when to try again.
+ */
+export function formRateLimited(request: Request, back: string, retryAfterSeconds: number): Response {
+  if (wantsJson(request)) {
+    return new Response(JSON.stringify({ ok: false, errors: { form: "rate" } }), {
+      status: 429,
+      headers: {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "retry-after": String(retryAfterSeconds),
+      },
+    });
+  }
+  return formErrors(request, back, { form: "rate" });
+}
+
 /** The first problem per field from a zod error; messages that are codes pass through. */
 export function zodFieldErrors(error: { issues: { path: PropertyKey[]; message: string }[] }): FieldErrors {
   const errors: FieldErrors = {};
