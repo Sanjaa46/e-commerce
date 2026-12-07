@@ -9,7 +9,8 @@ feeds, a WooCommerce-compatible API and Voicollo's public API), ordering in chat
 bookings, the knowledge-base crawl, webhooks and the SMS integration. Nothing is really sold: accounts, payments and
 stock are mock, the data is seeded and can be reset in one click.
 
-> **Status: planning.** This repository holds the plan; the site is built from it milestone by milestone.
+> **Status:** built (M0–M4 done, M5 in progress) and verified against local stand-ins; the run against a live
+> Voicollo waits on a public domain and a Voicollo test workspace. Progress: [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## The plan
 
@@ -22,6 +23,10 @@ stock are mock, the data is seeded and can be reset in one click.
 | [05 · Test playbook](docs/05-test-playbook.md) | Feature-by-feature scenarios with steps and expected results, and how to run a full pass |
 | [Style tile](design/style-tile.html) | A one-page visual reference: palette, type, buttons, product card, the stitch (open it in a browser) |
 | [Build prompt](docs/BUILD-PROMPT.md) | The prompt that builds the site from this plan, milestone by milestone |
+| [Progress](docs/PROGRESS.md) · [Decisions](docs/DECISIONS.md) | What is done, how it was verified, known issues; every deviation from the plan and why |
+| [Voicollo setup sheets](docs/VOICOLLO-SETUP.md) | Every value to enter in Voicollo, generated from the data (`/lab/setup` shows them with the live address) |
+| [Deploying](docs/DEPLOY.md) | Docker + Caddy on a server, the first-run checklist, a tunnel for laptop testing, other hosts |
+| [Playbook runs](docs/runs/) | Each pass of docs/05: the local run, and the live run once Voicollo is connected |
 
 ## Building the site
 
@@ -33,6 +38,36 @@ stock are mock, the data is seeded and can be reset in one click.
 
 Secrets (widget key, identity secret, API key, webhook secret) never go into the chat: they go into `.env` or the
 site's `/lab` page.
+
+## Running it
+
+Node 22 and pnpm 10.
+
+```bash
+pnpm install
+```
+
+```bash
+pnpm dev
+```
+
+`pnpm dev` generates the pictures and knowledge documents, then serves `http://localhost:3000` with a fresh SQLite
+database in `.data/` (seeded on first start). Set `VOICOLLO_USE_STUB=1` to load the local widget stub; `/lab` needs
+`LAB_PASSCODE`. Checks, as CI runs them:
+
+```bash
+pnpm lint && pnpm typecheck && pnpm format:check && pnpm test
+```
+
+```bash
+pnpm build && pnpm test:e2e
+```
+
+`pnpm test:e2e` starts the built server on port 3200 with a fresh database and the widget stub. Also:
+`pnpm shots <label>` (screenshots at 360/768/1280/1600 in both themes, checking sideways scroll, the widget's corner
+and console errors; `--corner=left` for the other corner), `pnpm lhci` (Lighthouse mobile on Home, Catalog and
+Product), `pnpm setup-sheet` and `pnpm run-sheet` (regenerate `docs/VOICOLLO-SETUP.md` and the local playbook run
+after changing `data/`), `pnpm db:reset` (restore the fixtures). To deploy, see [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## At a glance
 

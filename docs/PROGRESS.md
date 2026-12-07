@@ -1,7 +1,7 @@
 # Progress
 
-**Milestone:** M5 · Full pass & polish — **next** (M4 done 2026-12-07, M3 done 2026-12-07, M2 done 2026-12-07, M1 done
-2026-12-06).
+**Milestone:** all five built and verified locally (M5 done 2026-12-07). What remains is the live pass of docs/05,
+which waits on a public domain and a Voicollo test workspace (Blockers).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
@@ -35,6 +35,11 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   Firefox and Safari are unchecked. The scenario says to use a private window when the welcome bubble (R4) does not
   come back.
 - /lab's "origin allowed" light is inferred from the widget starting, not read from Voicollo (D-053).
+- An intermittent hydration error (React #418, "server rendered HTML didn't match the client") appeared once on the
+  bank-transfer pay page during the M5 screenshot run (360 px, widget on the left) and not in about 85 other loads
+  of that page, 54 of them aimed at it. Its cause is not known: no client component there renders from the clock,
+  storage or the window before hydrating. If it shows again, run the page with a development build to get React's
+  full diff.
 - The Mongolian copy has not been read by a native speaker yet (docs/02 §12 asks for one); facts are checked by
   tests, wording is not.
 
@@ -322,13 +327,29 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
 | CI | GitHub Actions, 78d6157, 059efba, 30b95dd | lint, types, unit tests, Docker image (which now generates the knowledge files without system fonts), build, Playwright and Lighthouse green |
 | Live setup | — | not possible yet: the sheets are ready, the workspace and keys are not (Blockers) |
 
-## M5 · Full pass & polish (next)
+## M5 · Full pass & polish (done 2026-12-07; the live pass waits on the blockers)
 
 - [x] docs/05 run against the local stand-ins: `docs/runs/2026-12-07-local.md` (`pnpm run-sheet`) — every row with
       the tests that prove the site's side and what only the live run can show; a unit test keeps every cited test
       real (D-062). The one uncovered site behaviour, the site's own chat buttons (W-05), got its test
 - [x] Guessing stopped: wrong passwords per account and per address, unmatched order lookups per address (D-063)
 - [x] sharp and its libvips builds kept out of the standalone server: 92 → 55 MB of dependencies (D-064)
-- [ ] Final accessibility and performance pass
-- [ ] `docs/DEPLOY.md`, README run instructions; verification and the final report
+- [x] Final accessibility and performance pass: an axe sweep of every storefront template in the day and the night
+      theme and in English, the cart and the account area (30 tests, all clean); Lighthouse unchanged
+- [x] `docs/DEPLOY.md` (server, first run, configuration, operations, security, tunnel, other hosts), README run
+      instructions; verification and the final report
+
+### How M5 was verified (2026-12-07)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint, types, format | `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 209 passed: M4's 199 and 10 new — the local run record (4), rate limits (6) |
+| e2e | `pnpm build && pnpm test:e2e` | 164 passed: M4's 128 and 36 new — the accessibility sweep (30), the site's chat buttons (3), rate limits (3) |
+| Playbook, local | `pnpm run-sheet` → `docs/runs/2026-12-07-local.md` | 99 rows: 10 done here, 66 with the site's side proven and the live run pending, 23 inside Voicollo only |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.92, catalog 0.93, product 0.92; accessibility and best practices 1.00 |
+| Screenshots | `pnpm shots m5`, `pnpm shots m5 --corner=left` | 43 page states, 2 themes, 2 corners: 616 shots with no sideways scroll and no pinned UI in the widget lane. One shot logged a console error: a React hydration error (#418) on the bank-transfer pay page at 360 px with the widget on the left, after which React re-rendered the page and dropped the corner the script had set. It did not come back in 54 further loads of that page (3 re-shoots and a 30-load stress run) — see Known issues |
+| Image size | standalone dependencies | 92 → 55 MB without sharp |
+| CI | GitHub Actions, 973ecef | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
+| Live pass | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |
 
