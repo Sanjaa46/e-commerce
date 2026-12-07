@@ -21,7 +21,6 @@ export type PriceSection = { title: string; rows: PriceRow[] };
 
 export type PriceListInput = {
   sections: PriceSection[];
-  siteUrl: string;
   phone: string;
   stores: string[];
   fonts: { regular: Uint8Array; semibold: Uint8Array; tugrik: Uint8Array; tugrikSemibold: Uint8Array };
@@ -111,15 +110,7 @@ export async function priceListPdf(input: PriceListInput): Promise<Uint8Array> {
       y -= 40;
       draw(page, "Ноолуур, эсгий бүтээгдэхүүн. Үнэ төгрөгөөр, НӨАТ орсон.", MARGIN, y, 10, regular, STONE);
       y -= 14;
-      draw(
-        page,
-        `Хямдралтай барааны хуучин үнийг баруун талд харууллаа. ${input.siteUrl}`,
-        MARGIN,
-        y,
-        10,
-        regular,
-        STONE,
-      );
+      draw(page, "Хямдралтай барааны хуучин үнийг баруун талд харууллаа.", MARGIN, y, 10, regular, STONE);
       y -= 24;
     } else {
       draw(page, "ТАЛ · Үнийн жагсаалт 2026", MARGIN, y - 10, 10, regular, STONE);

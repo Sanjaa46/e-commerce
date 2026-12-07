@@ -1,6 +1,7 @@
 # Progress
 
-**Milestone:** M4 · Content & test kit — **next** (M3 done 2026-12-07, M2 done 2026-12-07, M1 done 2026-12-06).
+**Milestone:** M5 · Full pass & polish — **next** (M4 done 2026-12-07, M3 done 2026-12-07, M2 done 2026-12-07, M1 done
+2026-12-06).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
@@ -296,7 +297,7 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 | CI | GitHub Actions, b7cf46d and b121271 | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
 | Live run | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |
 
-## M4 · Content & test kit (next)
+## M4 · Content & test kit (done 2026-12-07; "set up from the sheets alone" waits on a Voicollo workspace)
 
 Done when a tester sets up Voicollo from the sheets alone, without asking (docs/01 §7):
 
@@ -308,4 +309,19 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
       click, the page to open and what to check (D-059)
 - [x] Final help-centre and journal copy (mn + en) against what the playbook asks the bot: facts tied to the fixtures
       by tests, the payee's exact name and Nalaikh's threshold corrected, list markers restored (D-060)
-- [ ] Verification and report
+- [x] Verification and report
+
+### How M4 was verified (2026-12-07)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `pnpm lint` | 0 problems |
+| Types | `pnpm typecheck` | 0 errors |
+| Format | `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 199 passed: M3's 168 and 31 new — knowledge assets (10: each file's facts, byte-identical rebuilds, outlined text), setup sheets (5: the committed file equals the fixtures' output), the playbook (6: every row read, every button accepted by the route), content facts (10: fees, thresholds, bank, gift cards, points, phone, formal «та») |
+| e2e | `pnpm build && pnpm test:e2e` | 128 passed: M3's 117 and 11 new — the eight knowledge files served with their types, /lab/setup with the server's address, the playbook's shortcuts and their undo |
+| Documents read back | `pdftotext`, python-docx | the price list's text extracts with ₮; the care guide opens with 58 styled paragraphs |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.92, catalog 0.93, product 0.92; accessibility and best practices 1.00 on all three |
+| Screenshots | `pnpm shots m4`, `pnpm shots m4 --corner=left` | 43 page states, 2 themes, 2 corners: 616 shots with no sideways scroll, no pinned UI in the widget lane, no console errors |
+| CI | GitHub Actions, 78d6157, 059efba, 30b95dd | lint, types, unit tests, Docker image (which now generates the knowledge files without system fonts), build, Playwright and Lighthouse green |
+| Live setup | — | not possible yet: the sheets are ready, the workspace and keys are not (Blockers) |

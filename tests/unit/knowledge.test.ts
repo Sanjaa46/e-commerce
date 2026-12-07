@@ -25,7 +25,6 @@ const fonts = {
   tugrik: font("Manrope-Regular"),
   tugrikSemibold: font("Manrope-SemiBold"),
 };
-const SITE = "https://shop-test.example.mn";
 
 let files: KnowledgeFile[];
 const bytes = (p: string) => {
@@ -54,7 +53,6 @@ beforeAll(async () => {
       mn: readFileSync(path.join(root, "data", "pages", "help", "archilgaa.mn.md"), "utf8"),
       en: readFileSync(path.join(root, "data", "pages", "help", "archilgaa.en.md"), "utf8"),
     },
-    siteUrl: SITE,
     fonts,
   });
 });
@@ -82,7 +80,6 @@ describe("the files of docs/03 §6.2", () => {
         mn: readFileSync(path.join(root, "data", "pages", "help", "archilgaa.mn.md"), "utf8"),
         en: readFileSync(path.join(root, "data", "pages", "help", "archilgaa.en.md"), "utf8"),
       },
-      siteUrl: SITE,
       fonts,
     });
     for (const f of again) {
@@ -157,7 +154,9 @@ describe("the FAQ", () => {
     }
     expect(md.indexOf("## Хүргэлт")).toBeLessThan(md.indexOf("## Буцаалт"));
     expect(md.indexOf(faq[0]!.q.mn)).toBeLessThan(md.indexOf(faq[0]!.q.en));
-    expect(md).toContain(`${SITE}/help`);
+    // Built before the server knows its address: no domain at all, rather than a wrong one.
+    expect(md).not.toMatch(/https?:\/\//);
+    expect(md).toContain("9900 0081");
   });
 });
 

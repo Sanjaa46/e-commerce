@@ -28,7 +28,6 @@ async function main() {
       mn: readFileSync(path.join(process.cwd(), "data", "pages", "help", "archilgaa.mn.md"), "utf8"),
       en: readFileSync(path.join(process.cwd(), "data", "pages", "help", "archilgaa.en.md"), "utf8"),
     },
-    siteUrl: (process.env.SITE_URL ?? "https://shop-test.example.mn").replace(/\/+$/, ""),
     fonts: {
       regular: font("Onest-Regular"),
       semibold: font("Onest-SemiBold"),

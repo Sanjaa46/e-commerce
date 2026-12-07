@@ -23,7 +23,11 @@ export const FAQ_TOPICS: Record<string, { mn: string; en: string }> = {
   gishuunchlel: { mn: "Гишүүнчлэл", en: "Membership" },
 };
 
-export function faqMarkdown(items: FaqItem[], siteUrl: string): string {
+/**
+ * No web address: the file is built before the server knows its SITE_URL, and a wrong
+ * domain in Voicollo's Documents would be worse than none.
+ */
+export function faqMarkdown(items: FaqItem[], phone: string): string {
   const topics = [
     ...Object.keys(FAQ_TOPICS).filter((t) => items.some((i) => i.topic === t)),
     ...new Set(items.map((i) => i.topic).filter((t) => !(t in FAQ_TOPICS))),
@@ -41,14 +45,14 @@ export function faqMarkdown(items: FaqItem[], siteUrl: string): string {
       .join("\n");
   return `# ТАЛ — Түгээмэл асуулт, хариулт
 
-Ноолуур, эсгий бүтээгдэхүүний ТАЛ дэлгүүрийн ${items.length} асуулт, хариулт. Дэлгэрэнгүйг ${siteUrl}/help хуудаснаас үзнэ үү.
+Ноолуур, эсгий бүтээгдэхүүний ТАЛ дэлгүүрийн ${items.length} асуулт, хариулт. Дэлгэрэнгүйг вэб сайтын «Тусламж» хэсгээс эсвэл ${phone} утсаар лавлана уу.
 
 ${section("mn")}
 ---
 
 # ТАЛ — Frequently asked questions (English)
 
-The ${items.length} answers of ТАЛ's help centre, in English. More at ${siteUrl}/help?lang=en.
+The ${items.length} answers of ТАЛ's help centre, in English. More in the website's Help section, or call ${phone}.
 
 ${section("en")}`;
 }

@@ -19,7 +19,6 @@ export type KnowledgeInput = {
   fixtures: Fixtures;
   faq: FaqItem[];
   careMarkdown: { mn: string; en: string };
-  siteUrl: string;
   fonts: { regular: Uint8Array; semibold: Uint8Array; tugrik: Uint8Array; tugrikSemibold: Uint8Array };
 };
 
@@ -79,6 +78,7 @@ export async function buildKnowledge(input: KnowledgeInput): Promise<KnowledgeFi
       hours: hoursText(s.hours, "mn"),
     };
   };
+  const flagship = f.stores.find((s) => s.slug === "tuv-delguur") ?? f.stores[0]!;
   const charts = f.sizeCharts as unknown as Record<string, SizeChart> & { how_to_measure: { mn: string } };
   const care = input.faq.filter((q) => q.topic === "archilgaa");
   const enc = new TextEncoder();
@@ -88,8 +88,7 @@ export async function buildKnowledge(input: KnowledgeInput): Promise<KnowledgeFi
       kind: "bytes",
       bytes: await priceListPdf({
         sections: priceSections(f),
-        siteUrl: input.siteUrl,
-        phone: formatPhone(f.stores[0]!.phone),
+        phone: formatPhone(flagship.phone),
         stores: f.stores.map((s) => s.name.mn),
         fonts: input.fonts,
       }),
@@ -102,7 +101,11 @@ export async function buildKnowledge(input: KnowledgeInput): Promise<KnowledgeFi
         en: { markdown: input.careMarkdown.en, faq: care.map((q) => ({ q: q.q.en, a: q.a.en })) },
       }),
     },
-    { path: KNOWLEDGE_PATHS.faq, kind: "bytes", bytes: enc.encode(faqMarkdown(input.faq, input.siteUrl)) },
+    {
+      path: KNOWLEDGE_PATHS.faq,
+      kind: "bytes",
+      bytes: enc.encode(faqMarkdown(input.faq, formatPhone(flagship.phone))),
+    },
     { path: KNOWLEDGE_PATHS.sizeWomen, kind: "svg", svg: sizeChartSvg(charts.women!, faces, charts.how_to_measure.mn) },
     { path: KNOWLEDGE_PATHS.sizeMen, kind: "svg", svg: sizeChartSvg(charts.men!, faces, charts.how_to_measure.mn) },
     { path: KNOWLEDGE_PATHS.careSymbols, kind: "svg", svg: careSymbolsSvg(faces) },
