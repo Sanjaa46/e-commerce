@@ -38,6 +38,8 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   Firefox and Safari are unchecked. The scenario says to use a private window when the welcome bubble (R4) does not
   come back.
 - /lab's "origin allowed" light is inferred from the widget starting, not read from Voicollo (D-053).
+- The Mongolian copy has not been read by a native speaker yet (docs/02 §12 asks for one); facts are checked by
+  tests, wording is not.
 
 ## M0 · Scaffold
 
@@ -304,5 +306,6 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
       configuration, with a test that keeps them in step; `/lab/setup` shows them with the server's own address (D-058)
 - [x] `/lab` shortcuts for the docs/05 scenarios: each playbook row with the starting state the site can set in one
       click, the page to open and what to check (D-059)
-- [ ] Final help-centre and journal copy (mn + en) against what the playbook asks the bot
+- [x] Final help-centre and journal copy (mn + en) against what the playbook asks the bot: facts tied to the fixtures
+      by tests, the payee's exact name and Nalaikh's threshold corrected, list markers restored (D-060)
 - [ ] Verification and report

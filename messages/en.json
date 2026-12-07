@@ -1088,7 +1088,7 @@
       "pay": {
         "qpay": "Please pay with QPay by {deadline}.",
         "card": "Please pay by card by {deadline}.",
-        "transfer": "Bank transfer: Test Bank, account 5000 123 456, to ТАЛ LLC, reference {number}, amount {total}. Please pay by {deadline}.",
+        "transfer": "Bank transfer: Test Bank, account 5000 123 456, payee ТАЛ ХХК (ТАЛ LLC), reference {number}, amount {total}. Please pay by {deadline}.",
         "cod": "Pay the courier in cash on delivery."
       },
       "footer": "See your order here: {link}\n\nТАЛ — a test shop",
@@ -1105,7 +1105,7 @@
       "sms": "TAL: the payment for order {number} was not confirmed. Pay again: {link}"
     },
     "otp": {
-      "sms": "Test Bank: your one-time code to pay {total} to TAL LLC is {code}. Do not share it with anyone."
+      "sms": "Test Bank: your one-time code to pay {total} to ТАЛ ХХК is {code}. Do not share it with anyone."
     }
   },
   "account": {
@@ -1465,7 +1465,7 @@
       "bankName": "Test Bank",
       "account": "Account",
       "holder": "Account holder",
-      "holderName": "TAL LLC",
+      "holderName": "ТАЛ ХХК",
       "window": "Time to pay",
       "windowValue": "24 hours, until {date}",
       "copy": "Copy",

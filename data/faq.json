@@ -19,8 +19,8 @@
       "en": "How much is delivery?"
     },
     "a": {
-      "mn": "Улаанбаатарт 5,000₮ (Сонгинохайрхан 7,000₮, Налайх 12,000₮). Дархан, Эрдэнэт 15,000₮, Өмнөговь 20,000₮. 150,000₮-с дээш захиалга Улаанбаатарт үнэгүй.",
-      "en": "5,000₮ in Ulaanbaatar (7,000₮ to Songinokhairkhan, 12,000₮ to Nalaikh), 15,000₮ to Darkhan and Erdenet, 20,000₮ to Ömnögovi. Orders from 150,000₮ ship free within Ulaanbaatar."
+      "mn": "Улаанбаатарт 5,000₮ (Сонгинохайрхан 7,000₮, Налайх 12,000₮). Дархан, Эрдэнэт 15,000₮, Өмнөговь 20,000₮. 150,000₮-с дээш захиалга Улаанбаатарт үнэгүй (Налайхад 300,000₮-с); Дархан, Эрдэнэтэд 300,000₮-с дээш бол үнэгүй.",
+      "en": "5,000₮ in Ulaanbaatar (7,000₮ to Songinokhairkhan, 12,000₮ to Nalaikh), 15,000₮ to Darkhan and Erdenet, 20,000₮ to Ömnögovi. Orders from 150,000₮ ship free within Ulaanbaatar (from 300,000₮ to Nalaikh), and from 300,000₮ to Darkhan and Erdenet."
     }
   },
   {
@@ -140,7 +140,7 @@
     },
     "a": {
       "mn": "Тест банк, данс 5000 123 456, хүлээн авагч ТАЛ ХХК. Гүйлгээний утгад захиалгын дугаараа бичнэ үү.",
-      "en": "Test Bank, account 5000 123 456, payee ТАЛ LLC. Use your order number as the reference."
+      "en": "Test Bank, account 5000 123 456, payee ТАЛ ХХК (ТАЛ LLC). Use your order number as the reference."
     }
   },
   {

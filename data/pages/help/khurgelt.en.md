@@ -1,6 +1,6 @@
 ---
 title: Delivery
-description: Delivery fees, times and store pick-up. Orders from 150,000₮ ship free within Ulaanbaatar.
+description: Delivery fees, times and store pick-up. Orders from 150,000₮ ship free within Ulaanbaatar (Nalaikh from 300,000₮).
 ---
 
 We deliver **Monday to Saturday**. There are no deliveries on Sundays or on the days the shop is closed (the three days of Tsagaan Sar and the stock count on 29 December).

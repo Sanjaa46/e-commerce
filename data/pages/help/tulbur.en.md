@@ -9,7 +9,7 @@ description: QPay, card, bank transfer, or cash on delivery. Bank transfers must
 
 - **QPay** — scan the QR code with your bank's app. Payment is confirmed within seconds.
 - **Card** — Visa and Mastercard, with 3-D Secure.
-- **Bank transfer** — Test Bank, account **5000 123 456**, payee **ТАЛ LLC**. Use your order number (for example TAL-10027) as the payment reference. Orders not paid within **24 hours** are cancelled. You can upload a photo of your receipt on the order page.
+- **Bank transfer** — Test Bank, account **5000 123 456**, payee **ТАЛ ХХК** (ТАЛ LLC). Use your order number (for example TAL-10027) as the payment reference. Orders not paid within **24 hours** are cancelled. You can upload a photo of your receipt on the order page.
 - **Cash on delivery** — in the Ulaanbaatar districts only.
 
 ## VAT and receipts
