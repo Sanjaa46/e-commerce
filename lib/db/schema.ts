@@ -570,6 +570,17 @@ export const voicolloBookings = sqliteTable("voicollo_booking", {
   createdAt: createdAt(),
 });
 
+/** Voicollo's customers as `customer.updated` reports them, linked to a site account by e-mail or phone (docs/03 §5). */
+export const voicolloCustomers = sqliteTable("voicollo_customer", {
+  id: text("id").primaryKey(),
+  siteCustomerId: text("site_customer_id").references(() => customers.id, { onDelete: "set null" }),
+  name: text("name"),
+  email: text("email"),
+  phone: text("phone"),
+  raw: text("raw").notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 export const labSettings = sqliteTable("lab_setting", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),

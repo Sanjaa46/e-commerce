@@ -7,13 +7,14 @@ export async function LabShell({
   active,
   children,
 }: {
-  active: "overview" | "voicollo" | "feeds" | "woo" | "tools" | "payments" | "outbox" | "glyphs";
+  active: "overview" | "voicollo" | "webhooks" | "feeds" | "woo" | "tools" | "payments" | "outbox" | "glyphs";
   children: ReactNode;
 }) {
   const t = await getTranslations("lab");
   const items = [
     { key: "overview", href: "/lab", label: t("nav.overview") },
     { key: "voicollo", href: "/lab/voicollo", label: t("nav.voicollo") },
+    { key: "webhooks", href: "/lab/webhooks", label: t("nav.webhooks") },
     { key: "feeds", href: "/lab/feeds", label: t("nav.feeds") },
     { key: "woo", href: "/lab/woo", label: t("nav.woo") },
     { key: "tools", href: "/lab/tool-calls", label: t("nav.tools") },

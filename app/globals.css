@@ -1729,7 +1729,8 @@
   .lab-counts dd {
     margin: 0;
     font: 400 32px/1.1 var(--font-display-stack);
-    font-variant-numeric: tabular-nums;
+    /* Lining figures: Cormorant's old-style 1 and 0 read as I and O. */
+    font-variant-numeric: lining-nums tabular-nums;
   }
   .lab-login {
     min-height: 100dvh;
@@ -4937,5 +4938,28 @@
 @layer components {
   .lab-dl-row {
     display: contents;
+  }
+}
+
+/* /lab/webhooks and the SMS gateway card */
+@layer components {
+  .lab-handoff {
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--madder);
+    border-inline-start-width: 4px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--madder) 8%, transparent);
+  }
+  .lab-mini-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+  }
+  .lab-gateway {
+    margin-bottom: 24px;
   }
 }

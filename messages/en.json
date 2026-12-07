@@ -121,7 +121,8 @@
       "voicollo": "Voicollo",
       "feeds": "Feeds",
       "woo": "WooCommerce",
-      "tools": "Tool calls"
+      "tools": "Tool calls",
+      "webhooks": "Webhooks"
     },
     "login": {
       "title": "Log in to the test console",
@@ -195,7 +196,18 @@
       "text": "Text",
       "link": "Link",
       "open": "Open",
-      "body_label": "Message"
+      "body_label": "Message",
+      "gateway": "SMS gateway",
+      "gatewayNote": "Give this address and the X-SMS-Key header in Voicollo → Settings → Integrations → SMS gateway. Texts it receives land in the list below.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "revealNote": "A new key. Copy it now — it will not be shown again.",
+      "keySource": {
+        "lab": "Made in the lab",
+        "env": "From .env",
+        "none": "Not set: every request gets 401"
+      },
+      "rotate": "Make a new key"
     },
     "payments": {
       "title": "Payments",
@@ -420,6 +432,63 @@
       "answer": "Answer",
       "callbacks": "Callback requests",
       "none": "None yet."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "Events from Voicollo (docs/03 §5). The signature is checked first; the event is stored and answered at once, then processed. A repeated id is acknowledged and ignored.",
+      "saved": "Saved.",
+      "tested": "Test event sent: the receiver answered {status}.",
+      "testedNoSecret": "Not sent: no webhook secret is set.",
+      "errors": {
+        "secret": "The secret has at least 16 characters and no spaces."
+      },
+      "handoff": "Voicollo asks for a person",
+      "openConversation": "Open the conversation",
+      "setup": "To register in Voicollo",
+      "address": "Webhook address",
+      "events": "All events",
+      "copy": "Copy",
+      "copied": "Copied",
+      "secret": "Webhook secret",
+      "secretHint": "Copy it from Voicollo → Settings → Webhooks. Leave blank to keep the current one.",
+      "source": {
+        "lab": "Saved in the lab",
+        "env": "From .env",
+        "none": "Not set: every request gets 401"
+      },
+      "clear": "Remove the secret saved in the lab",
+      "save": "Save",
+      "inject": "Inject failures",
+      "injectNote": "Fails correctly signed requests on purpose, to watch Voicollo's retries (1 min, 5 min, 15 min, 1 h, …).",
+      "injections": {
+        "none": "Normal",
+        "500": "Answer 500",
+        "timeout": "Wait 12 seconds (Voicollo gives up at 10)"
+      },
+      "test": "Send a test event",
+      "testNote": "Signs a sample event with the configured secret and passes it through the real receiver.",
+      "type": "Type",
+      "wrong": "With a wrong signature (must answer 401)",
+      "send": "Send",
+      "mirrors": "Mirrors",
+      "orders": "Voicollo orders",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "linked": "linked to a site account",
+      "notLinked": "no site account found",
+      "csat": "Satisfaction ratings",
+      "stream": "Event stream",
+      "none": "No events yet.",
+      "signature": {
+        "valid": "signature valid",
+        "invalid": "signature invalid",
+        "stale": "too old",
+        "missing": "unsigned",
+        "unconfigured": "no secret set"
+      },
+      "duplicate": "a repeat, ignored",
+      "processed": "processed",
+      "payload": "Payload"
     }
   },
   "catalog": {

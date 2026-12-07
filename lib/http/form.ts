@@ -78,6 +78,26 @@ export async function cappedFormData(request: Request, limit: number): Promise<F
   return new Response(body, { headers: { "content-type": type } }).formData().catch(() => null);
 }
 
+/** The raw body as text, refusing more than `limit` bytes however it arrives. */
+export async function cappedText(request: Request, limit: number): Promise<string | "too_large"> {
+  if (Number(request.headers.get("content-length") ?? 0) > limit) return "too_large";
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => undefined);
+      return "too_large";
+    }
+    chunks.push(value);
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks));
+}
+
 export const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** Error codes from a redirected plain-form submission (`?e_field=code`). */

@@ -110,6 +110,7 @@ const LOG_TABLES = [
   t.contextLogs,
   t.voicolloOrders,
   t.voicolloBookings,
+  t.voicolloCustomers,
 ] as const;
 
 type Statement = BatchItem<"sqlite">;

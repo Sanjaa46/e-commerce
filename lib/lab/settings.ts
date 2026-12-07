@@ -27,6 +27,11 @@ export const LAB_SETTING = {
   wooWebhookSecret: "woo.webhook_secret",
   /** TOOLS_TOKEN made in /lab: the bearer token Voicollo's HTTP tools send (docs/03 §4). */
   toolsToken: "secret.tools_token",
+  /** VOICOLLO_WEBHOOK_SECRET pasted from Voicollo, and the failure /lab injects (docs/03 §5). */
+  voicolloWebhookSecret: "voicollo.webhook_secret",
+  webhookInject: "webhook.inject",
+  /** SMS_KEY made in /lab for the mock SMS gateway (docs/03 §8). */
+  smsKey: "secret.sms_key",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];

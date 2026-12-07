@@ -254,8 +254,9 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 - [x] Tools API (§4): the eight tools with bearer auth, answers in Mongolian under 4 KB, the order-status failure
       switches (TAL-0000, -SLOW, -HUGE, -ERROR, -MOVED); `/lab/tool-calls` with the token (shown once), each tool's
       setup to copy, every call and the callback requests (D-049)
-- [ ] Webhook receiver (§5) with signature checks; the Voicollo orders and bookings mirrors (§3, §7); the mock SMS
-      gateway (§8)
+- [x] Webhook receiver (§5): `t`/`v1` signatures within 300 s, stored first and processed after, repeats ignored,
+      /lab failure injection (500, a 12 s wait); the orders, bookings and customers mirrors; handoff banners and
+      ratings in `/lab/webhooks` with a signed test event; the mock SMS gateway (§8) with its key in /lab/outbox (D-050)
 - [ ] Public API client (§2.4): `products/bulk` (≤ 500 per call, Idempotency-Key), orders PATCH, customers POST,
       FAQ PUT
 - [ ] /admin: products and stock, orders (including cancelling unpaid ones), the mirrors, sync, Excel exports
