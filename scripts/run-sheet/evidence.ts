@@ -310,7 +310,11 @@ export const EVIDENCE: Record<string, Evidence> = {
   },
   "S-08": { site: [e("payments", "number and phone find an order on any device")], live: null },
   "S-09": {
-    site: [e("shell", "is accessible in both themes"), e("payments", "paying by card works from the keyboard alone")],
+    site: [
+      e("a11y-sweep", "every storefront template is accessible"),
+      e("shell", "is accessible in both themes"),
+      e("payments", "paying by card works from the keyboard alone"),
+    ],
     live: null,
   },
   "S-10": {
