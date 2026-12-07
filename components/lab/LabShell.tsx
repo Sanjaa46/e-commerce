@@ -10,6 +10,7 @@ export async function LabShell({
   active:
     | "overview"
     | "voicollo"
+    | "setup"
     | "scenarios"
     | "webhooks"
     | "tools"
@@ -27,6 +28,7 @@ export async function LabShell({
     // docs/02 §10.10's order, with the WooCommerce and payment pages beside their kin.
     { key: "overview", href: "/lab", label: t("nav.overview") },
     { key: "voicollo", href: "/lab/voicollo", label: t("nav.voicollo") },
+    { key: "setup", href: "/lab/setup", label: t("nav.setup") },
     { key: "scenarios", href: "/lab/scenarios", label: t("nav.scenarios") },
     { key: "webhooks", href: "/lab/webhooks", label: t("nav.webhooks") },
     { key: "tools", href: "/lab/tool-calls", label: t("nav.tools") },

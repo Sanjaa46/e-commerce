@@ -5279,3 +5279,32 @@
     margin: 0 0 6px;
   }
 }
+
+/* /lab/setup: the setup sheets (docs/03 §11) */
+@layer components {
+  .setup-sheet {
+    max-width: 100ch;
+  }
+  .setup-sheet code {
+    font: 500 13px/1.5 var(--font-mono-stack);
+    overflow-wrap: anywhere;
+  }
+  .setup-table {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  .setup-table:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .setup-table table {
+    min-width: 36rem;
+    font-size: 14px;
+  }
+  .setup-table th {
+    font: 500 12px/1.3 var(--font-ui-stack);
+    color: var(--stone);
+  }
+}

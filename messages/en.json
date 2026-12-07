@@ -125,7 +125,8 @@
       "webhooks": "Webhooks",
       "scenarios": "Scenarios",
       "analytics": "Analytics",
-      "reset": "Reset"
+      "reset": "Reset",
+      "setup": "Setup"
     },
     "login": {
       "title": "Log in to the test console",
@@ -723,6 +724,12 @@
       "go": "Reset the data",
       "done": "Data reset: {products} products, {variants} variants, {orders} orders.",
       "pushStarted": "Pushing the catalog to Voicollo — results:"
+    },
+    "setup": {
+      "title": "Set up Voicollo",
+      "intro": "docs/03 §11 with this server's address in every value: copy it into Voicollo from top to bottom. Secrets go into the /lab pages, never into chat. This page and docs/VOICOLLO-SETUP.md come from the same data.",
+      "table": "Table {n}",
+      "site": "Site"
     }
   },
   "catalog": {

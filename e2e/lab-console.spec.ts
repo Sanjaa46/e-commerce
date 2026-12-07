@@ -201,6 +201,19 @@ test.describe("VoicolloBot's reads (docs/03 §0, N-01)", () => {
   });
 });
 
+test.describe("/lab/setup (docs/03 §11)", () => {
+  test("shows the setup sheets with this server's address, and is accessible", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/setup");
+    const sheet = page.getByTestId("setup-sheet");
+    await expect(sheet).toContainText("http://localhost:3200/api/voicollo/webhook");
+    await expect(sheet).toContainText("http://localhost:3200/media/docs/tal-une-2026.pdf");
+    await expect(sheet).not.toContainText("shop-test.example.mn/api");
+    await expect(sheet.locator(".setup-table")).toHaveCount(10);
+    await expectAccessible(page);
+  });
+});
+
 test.describe("/lab/reset", () => {
   test("resets the data; without an API key the catalog push is off", async ({ page }) => {
     await labLogin(page);

@@ -26,7 +26,8 @@
     "media": "tsx scripts/media/generate.ts && tsx scripts/knowledge/generate.ts",
     "shots": "node scripts/screenshots.mjs",
     "lhci": "lhci autorun",
-    "db:check": "tsx scripts/db.ts check"
+    "db:check": "tsx scripts/db.ts check",
+    "setup-sheet": "tsx scripts/setup-sheet.ts"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",

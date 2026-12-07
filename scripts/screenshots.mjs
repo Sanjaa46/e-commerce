@@ -159,6 +159,12 @@ const PAGES = [
     },
   },
   {
+    name: "lab-setup",
+    widths: [360, 1280],
+    lane: false,
+    before: async (page) => (await labLogin(page), "/lab/setup"),
+  },
+  {
     name: "lab-reset",
     widths: [360, 1280],
     lane: false,
