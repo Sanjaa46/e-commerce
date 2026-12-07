@@ -167,6 +167,22 @@ const PAGES = [
     lane: false, // /lab never loads the widget (docs/03 §1.1)
     before: async (page) => (await labLogin(page), "/lab/webhooks"),
   },
+  ...["admin", "admin-products", "admin-product", "admin-orders", "admin-sync", "admin-export"].map((name) => ({
+    name,
+    widths: [768, 1280, 1600],
+    lane: false, // /admin never loads the widget, like /lab
+    before: async (page) => {
+      await labLogin(page);
+      return {
+        admin: "/admin",
+        "admin-products": "/admin/products",
+        "admin-product": "/admin/products/3",
+        "admin-orders": "/admin/orders",
+        "admin-sync": "/admin/sync",
+        "admin-export": "/admin/export",
+      }[name];
+    },
+  })),
   {
     name: "lab-payments",
     widths: [768, 1280, 1600],

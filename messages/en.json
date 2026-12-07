@@ -1259,5 +1259,157 @@
       "form__network": "The connection dropped. Please try again.",
       "form__unknown": "Something went wrong. Please try again."
     }
+  },
+  "admin": {
+    "ribbon": "Admin",
+    "nav": {
+      "label": "Admin menu",
+      "overview": "Overview",
+      "products": "Products",
+      "orders": "Orders",
+      "voicollo-orders": "Chat orders",
+      "bookings": "Bookings",
+      "customers": "Customers",
+      "sync": "Sync",
+      "export": "Export",
+      "lab": "Test console",
+      "store": "To the shop"
+    },
+    "overview": {
+      "title": "Back office",
+      "body": "The test shop's back office: product changes reach Voicollo by webhook; chat orders and bookings arrive as mirrors; the catalog goes out through the public API.",
+      "products": "Active / all products",
+      "orders": "Site orders",
+      "waiting": "Awaiting payment",
+      "expired": "Unpaid past their window",
+      "chatOrders": "Chat orders",
+      "bookings": "Bookings",
+      "linked": "Voicollo customers"
+    },
+    "products": {
+      "title": "Products",
+      "body": "Edit price, old price, status and stock. Every save sends a webhook to Voicollo's WooCommerce source (docs/03 §2.3).",
+      "deleted": "Deleted {sku}. Webhook: {hook}.",
+      "search": "Search (SKU or name)",
+      "find": "Find",
+      "name": "Name",
+      "price": "Price",
+      "status": "Status",
+      "stock": "Stock",
+      "untracked": "not counted"
+    },
+    "productStatus": {
+      "active": "Active",
+      "hidden": "Hidden",
+      "draft": "Draft"
+    },
+    "product": {
+      "created": "Copy created (as a draft). Webhook product.created: {hook}.",
+      "saved": "Saved. Webhook product.updated: {hook}.",
+      "errors": {
+        "price": "Write the price as a whole number.",
+        "compare_at": "The old price must be above the price (or empty).",
+        "status": "Unknown status.",
+        "variants": "Stock and prices are whole numbers from 0.",
+        "confirm": "Type the SKU exactly to delete.",
+        "form": "This value is not valid."
+      },
+      "price": "Price (₮)",
+      "compareAt": "Old price (₮)",
+      "compareAtHint": "Only while on sale; empty means not on sale.",
+      "status": "Status",
+      "variants": "Variants",
+      "option": "Option",
+      "stock": "Stock",
+      "ownPrice": "Own price",
+      "save": "Save",
+      "copyTitle": "Make a copy",
+      "copyNote": "The same product with new SKUs, as a draft: Voicollo receives product.created.",
+      "copy": "Make a copy",
+      "deleteTitle": "Delete",
+      "confirm": "Type {sku} to delete",
+      "delete": "Delete"
+    },
+    "orders": {
+      "title": "Site orders",
+      "body": "Orders placed on the site (TAL-…). Cancelling unpaid orders past their payment window puts their stock back.",
+      "cancelled": "Cancelled {count} orders and put their stock back.",
+      "filter": "Status",
+      "all": "All",
+      "show": "Show",
+      "cancelExpired": "Cancel unpaid orders past their window",
+      "number": "Number",
+      "placed": "Placed",
+      "customer": "Customer",
+      "status": "Status",
+      "total": "Total",
+      "overdue": "overdue"
+    },
+    "order": {
+      "saved": "Status changed. Stock put back: {released}.",
+      "contact": "Customer",
+      "phone": "Phone",
+      "email": "E-mail",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "newStatus": "New status",
+      "change": "Change",
+      "changeNote": "Shipped, delivered and cancelled send the customer a text (Outbox). Cancelling before shipping puts the stock back.",
+      "lines": "Items",
+      "history": "History"
+    },
+    "chatOrders": {
+      "title": "Chat orders",
+      "body": "Orders taken by Voicollo's bot (CB-…) arrive here by webhook (docs/03 §3). A status change calls PATCH /public-api/v1/orders/{id} and Voicollo tells the customer in the chat; the mirror updates when order.status_changed arrives.",
+      "patched": "{id}: Voicollo answered {status}.",
+      "none": "No chat orders yet.",
+      "newStatus": "New status",
+      "send": "Send to Voicollo"
+    },
+    "bookings": {
+      "title": "Bookings",
+      "body": "Bookings made in the Voicollo chat arrive by the booking.created webhook (docs/03 §7).",
+      "none": "No bookings yet."
+    },
+    "customers": {
+      "title": "Customers",
+      "body": "Site accounts, with the Voicollo customer each is linked to by e-mail or phone through customer.updated.",
+      "name": "Name",
+      "contact": "Contact",
+      "orders": "Orders",
+      "points": "Points"
+    },
+    "sync": {
+      "title": "Sync",
+      "body": "Sends to Voicollo's public API: the whole catalog (up to 500 per call, with an Idempotency-Key), stock only, or the FAQ (docs/03 §2.4, §6.2).",
+      "notReady": "No Voicollo API address or key set: enter them in /lab/voicollo.",
+      "catalog": "Send the whole catalog",
+      "stock": "Send stock only",
+      "faq": "Send the FAQ",
+      "result": "Result",
+      "faqResult": "FAQ: Voicollo answered {status}.",
+      "pushResult": "{items} products in {calls} calls.",
+      "rows": "Rows: {ok} accepted, {failed} with errors.",
+      "calls": "Latest calls",
+      "none": "None yet."
+    },
+    "export": {
+      "title": "Export",
+      "body": "In Voicollo's Excel/CSV template columns (docs/03 §2.1). One row per variant; a product's rows share «Бүтээгдэхүүний код».",
+      "files": {
+        "tal-catalog_xlsx": "The whole catalog (Excel).",
+        "tal-catalog_csv": "The whole catalog (UTF-8 CSV).",
+        "tal-stock-only_xlsx": "Only «Код» and «Үлдэгдэл»: Voicollo must update stock and leave everything else.",
+        "tal-with-errors_xlsx": "Deliberate mistakes the import preview must catch.",
+        "tal-google-sheet_csv": "The CSV to put in a public Google Sheet."
+      },
+      "mistakes": {
+        "missing_price": "a row without a price",
+        "foreign_code": "another product's code",
+        "private_picture": "a picture address on a private network",
+        "deep_category": "a category six levels deep"
+      },
+      "sheetSteps": "Sheets → File → Import → this CSV; share as «anyone with the link can view»; add it in Voicollo as a source. Voicollo does not support a private sheet."
+    }
   }
 }

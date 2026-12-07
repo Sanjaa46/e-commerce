@@ -25,8 +25,8 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   D-019; trimming them belongs to M5.
 - Product pictures are generated drawings, not photographs (D-007); the list is below.
 - Цагаан сар 2027 dates are an assumption (D-013).
-- Unpaid orders are never cancelled when their payment window ends, so their stock stays taken until a data reset;
-  cancelling belongs with /admin (M3).
+- Unpaid orders are not cancelled automatically when their payment window ends: /admin/orders has a one-click
+  sweep that cancels them and gives their stock back (M3.7).
 - The Caddyfile's new rule for receipt uploads (6 MB on `/api/pay/*/receipt`, 2 MB for the rest of `/api`) follows
   Caddy's documented matcher syntax but has not been run through Caddy here (no Docker or Caddy binary in this
   environment); `caddy validate` belongs to the deploy check (M5).
@@ -260,8 +260,10 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 - [x] Public API client (§2.4): `products/bulk` (≤ 500 per call, Idempotency-Key, per-row results) and a stock-only
       push, orders PATCH, customers POST at signup behind a /lab switch, FAQ PUT; the API key in /lab/voicollo with
       the last calls (D-051). The push and status buttons come with /admin
-- [ ] /admin: products and stock, orders (including cancelling unpaid ones), the mirrors, sync, Excel exports
-      (stock-only and with-errors)
+- [x] /admin (behind LAB_PASSCODE): products (price, old price, status, stock; copy; delete — each sends its Woo
+      webhook), site orders (status with texts to the customer; cancelling gives stock back; a sweep for unpaid
+      orders past their window), the chat-order, booking and customer mirrors (chat orders moved on through the
+      public API), sync with per-row results, and the five export files (D-052)
 - [ ] /lab: status, settings, scenarios, webhooks, tool calls, outbox, feeds, analytics, reset — every request in
       and out
 - [ ] Contract suite green; verification and report

@@ -181,6 +181,9 @@ export async function pushProducts(options: { stockOnly?: boolean; chunkSize?: n
 
 // ── Orders, customers and the FAQ ────────────────────────────────────────────
 
+/** The statuses the back office can set on a chat order. */
+export const VOICOLLO_ORDER_STATUSES = ["confirmed", "packing", "shipped", "delivered", "cancelled"] as const;
+
 /** PATCH /orders/{id}: the shop moves a chat order on; Voicollo tells the customer in the chat (docs/03 §3). */
 export function patchOrderStatus(voicolloOrderId: string, status: string) {
   return call(

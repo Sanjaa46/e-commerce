@@ -4963,3 +4963,130 @@
     margin-bottom: 24px;
   }
 }
+
+/* /admin — the mock back office, in the console's clothes */
+@layer components {
+  .admin-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .admin-tile {
+    display: grid;
+    gap: 6px;
+    min-height: 110px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .admin-tile:hover {
+    border-color: var(--stone);
+  }
+  .admin-tile:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .admin-tile-value {
+    font: 400 32px/1.1 var(--font-display-stack);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .admin-tile-label {
+    font-size: 14px;
+    color: var(--stone);
+  }
+  .admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+  }
+  .admin-toolbar form {
+    margin: 0;
+  }
+  .admin-search {
+    margin-bottom: 20px;
+  }
+  .admin-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  .admin-table-wrap:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .admin-table caption {
+    padding: 12px 14px 4px;
+    text-align: start;
+    font: 600 12px/1.4 var(--font-ui-stack);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+    vertical-align: middle;
+  }
+  .admin-table thead th {
+    font: 500 12px/1.3 var(--font-ui-stack);
+    color: var(--stone);
+    white-space: nowrap;
+  }
+  .admin-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .admin-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .admin-status[data-status="active"] {
+    border-color: color-mix(in oklab, var(--moss) 60%, var(--line));
+  }
+  .admin-status[data-status="draft"] {
+    border-style: dashed;
+  }
+  .admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+  }
+  .admin-product-form {
+    margin-bottom: 28px;
+  }
+  .admin-product-form .admin-table-wrap {
+    width: 100%;
+  }
+  .admin-number {
+    max-width: 130px;
+    min-height: 40px;
+  }
+  .admin-actions {
+    margin-top: 8px;
+  }
+  .admin-danger {
+    border-color: var(--madder);
+    color: var(--madder);
+  }
+}
