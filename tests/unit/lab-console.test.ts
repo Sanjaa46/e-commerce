@@ -35,6 +35,8 @@ const { LAB_SETTING, writeLabSetting } = await import("@/lib/lab/settings");
 const { elapsed, formatClock } = await import("@/lib/i18n/format");
 const { middleware } = await import("@/middleware");
 const sitemap = await import("@/app/sitemap.xml/route");
+const robots = await import("@/app/robots.txt/route");
+const crawl = await import("@/lib/lab/crawl");
 
 beforeAll(async () => {
   await migrateDatabase();
@@ -188,7 +190,7 @@ describe("retiring a help page (N-04)", () => {
   });
 
   it("the sitemap drops it, and the help centre's <lastmod> moves", async () => {
-    const xml = await (await sitemap.GET()).text();
+    const xml = await (await sitemap.GET(new Request("http://localhost:3000/sitemap.xml"))).text();
     expect(xml).not.toContain("/help/belgiin-kart<");
     expect(xml).toContain("/help/gishuunchlel</loc>");
     const retiredAt = (await overrides.contentState("help/belgiin-kart"))!.updatedAt;
@@ -200,7 +202,9 @@ describe("retiring a help page (N-04)", () => {
     await overrides.setHelpRetired("belgiin-kart", false);
     expect(await isRetiredPath("/help/belgiin-kart")).toBe(false);
     expect((await get("/help/belgiin-kart")).status).not.toBe(410);
-    expect(await (await sitemap.GET()).text()).toContain("/help/belgiin-kart</loc>");
+    expect(await (await sitemap.GET(new Request("http://localhost:3000/sitemap.xml"))).text()).toContain(
+      "/help/belgiin-kart</loc>",
+    );
     expect((await overrides.contentScenarioState()).retired).toEqual([]);
   });
 
@@ -219,7 +223,7 @@ describe("the sitemap after an edit", () => {
     await overrides.setReturnPolicyEdited(true);
     const at = (await overrides.contentState(overrides.RETURN_POLICY.key))!.updatedAt;
     const stamp = at.toISOString().replace(/\.\d{3}Z$/, "+00:00");
-    const xml = await (await sitemap.GET()).text();
+    const xml = await (await sitemap.GET(new Request("http://localhost:3000/sitemap.xml"))).text();
     const stamped = [...xml.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)]
       .filter((m) => m[2] === stamp)
       .map((m) => new URL(m[1]!).pathname);
@@ -271,6 +275,58 @@ describe("campaign visits (K-03)", () => {
     expect(stats.byPath[0]).toEqual({ path: "/product/noolooran-tsamts-classic", n: 2 });
     expect(stats.otherSources).toEqual([{ source: "newsletter", n: 1 }]);
     expect(stats.recent[0]?.utmMedium).toBe("web");
+  });
+});
+
+describe("the crawl log (docs/03 §0, playbook N-01)", () => {
+  const BOT = { "user-agent": "Mozilla/5.0 (compatible; VoicolloBot/1.0; +https://voicollo.example/bot)" };
+
+  it("knows what robots.txt closes", () => {
+    for (const path of [
+      "/cart",
+      "/checkout",
+      "/checkout/pay/TAL-10001",
+      "/account/orders",
+      "/lab",
+      "/admin/sync",
+      "/api/tools/v1/stores",
+    ])
+      expect(crawl.isClosedPath(path)).toBe(true);
+    for (const path of ["/", "/help/khurgelt", "/cartoon", "/accounts-faq", "/laboratory", "/product/x"])
+      expect(crawl.isClosedPath(path)).toBe(false);
+  });
+
+  it("logs robots.txt, the sitemap and every page the crawler asks for, flagging closed ones", async () => {
+    const before = await crawl.crawlStats();
+    expect((await robots.GET(new Request("http://localhost:3000/robots.txt", { headers: BOT }))).status).toBe(200);
+    expect((await sitemap.GET(new Request("http://localhost:3000/sitemap.xml", { headers: BOT }))).status).toBe(200);
+    await get("/help/khurgelt", BOT);
+    await get("/help/khurgelt?lang=en", BOT);
+    await get("/cart", BOT);
+    expect((await get("/lab", BOT)).status).toBe(307);
+    await get("/help/khurgelt"); // a person: not the crawler's business
+    await Promise.all(pending);
+    const stats = await crawl.crawlStats();
+    expect(stats.robotsAt).not.toBeNull();
+    expect(stats.sitemapAt).not.toBeNull();
+    expect(stats.day).toBe(before.day + 6);
+    expect(stats.closed.map((c) => c.path).slice(0, 2)).toEqual(["/lab", "/cart"]);
+    expect(stats.closed[0]).toMatchObject({ status: 307, note: "closed by robots.txt" });
+    const page = stats.recent.find((c) => c.path === "/help/khurgelt" && c.query === "lang=en");
+    expect(page).toMatchObject({ method: "GET", status: crawl.HANDED_TO_PAGE });
+    expect(stats.recent.find((c) => c.path === "/sitemap.xml")).toMatchObject({ status: 200 });
+  });
+
+  it("a retired page shows as the 410 the crawler got", async () => {
+    await overrides.setHelpRetired("gishuunchlel", true);
+    await get("/help/gishuunchlel", BOT);
+    await Promise.all(pending);
+    expect((await crawl.crawlStats()).recent[0]).toMatchObject({ path: "/help/gishuunchlel", status: 410 });
+    await overrides.setHelpRetired("gishuunchlel", false);
+  });
+
+  it("stays out of the overview's event list", async () => {
+    expect((await lastEvents(50)).some((e) => e.kind === "crawl")).toBe(false);
   });
 });
 

@@ -9,6 +9,7 @@ import { getDb } from "@/lib/db/client";
 import { customers, orders, products, variants, voicolloEvents } from "@/lib/db/schema";
 import { feedBreak } from "@/lib/feeds/respond";
 import { formatClock, formatDateTime, formatMnt } from "@/lib/i18n/format";
+import { crawlStats } from "@/lib/lab/crawl";
 import { lastEvents, type LabEvent } from "@/lib/lab/events";
 import { DEFAULT_CART_TARGET } from "@/lib/lab/scenarios";
 import { LAB_SETTING, labSetting } from "@/lib/lab/settings";
@@ -93,38 +94,40 @@ export default async function LabOverviewPage({
   const db = getDb();
   const now = new Date();
   const origin = new URL(siteUrl()).origin;
-  const [plan, mode, corner, resetAt, status, events, content, broken, handoffs, counts, batbold] = await Promise.all([
-    widgetPlan(),
-    widgetMode(),
-    widgetCorner(),
-    labSetting(LAB_SETTING.dataResetAt),
-    labStatus(origin),
-    lastEvents(12),
-    contentScenarioState(),
-    feedBreak(),
-    db
-      .select()
-      .from(voicolloEvents)
-      .where(
-        and(
-          eq(voicolloEvents.type, "conversation.handoff"),
-          eq(voicolloEvents.signature, "valid"),
-          eq(voicolloEvents.duplicate, false),
-          gte(voicolloEvents.receivedAt, new Date(now.getTime() - DAY)),
+  const [plan, mode, corner, resetAt, status, events, content, broken, handoffs, counts, batbold, crawl] =
+    await Promise.all([
+      widgetPlan(),
+      widgetMode(),
+      widgetCorner(),
+      labSetting(LAB_SETTING.dataResetAt),
+      labStatus(origin),
+      lastEvents(12),
+      contentScenarioState(),
+      feedBreak(),
+      db
+        .select()
+        .from(voicolloEvents)
+        .where(
+          and(
+            eq(voicolloEvents.type, "conversation.handoff"),
+            eq(voicolloEvents.signature, "valid"),
+            eq(voicolloEvents.duplicate, false),
+            gte(voicolloEvents.receivedAt, new Date(now.getTime() - DAY)),
+          ),
+        )
+        .orderBy(desc(voicolloEvents.seq))
+        .limit(3),
+      Promise.all(
+        [products, variants, orders, customers].map((table) =>
+          db
+            .select({ n: sql<number>`count(*)` })
+            .from(table)
+            .get(),
         ),
-      )
-      .orderBy(desc(voicolloEvents.seq))
-      .limit(3),
-    Promise.all(
-      [products, variants, orders, customers].map((table) =>
-        db
-          .select({ n: sql<number>`count(*)` })
-          .from(table)
-          .get(),
       ),
-    ),
-    db.select({ name: customers.name }).from(customers).where(eq(customers.persona, "batbold")).get(),
-  ]);
+      db.select({ name: customers.name }).from(customers).where(eq(customers.persona, "batbold")).get(),
+      crawlStats(now),
+    ]);
   const [nProducts, nVariants, nOrders, nCustomers] = counts.map((c) => c?.n ?? 0);
   const firstName = batbold?.name.split(" ")[0] ?? "Батболд";
   const retiredTopic = content.retired[0];
@@ -293,6 +296,24 @@ export default async function LabOverviewPage({
         ) : (
           <p className="lab-muted">{t("eventsNone")}</p>
         )}
+        <p className="lab-crawl t-small" data-testid="crawl-summary" data-closed={crawl.closed.length}>
+          <span
+            className="lab-light"
+            data-tone={crawl.closed.length ? "bad" : crawl.day ? "ok" : "idle"}
+            aria-hidden="true"
+          />
+          <span>
+            {t("crawl", {
+              n: crawl.day,
+              robots: crawl.robotsAt ? formatDateTime(crawl.robotsAt) : t("crawlNever"),
+              sitemap: crawl.sitemapAt ? formatDateTime(crawl.sitemapAt) : t("crawlNever"),
+            })}
+            {crawl.closed.length ? <strong> · {t("crawlClosed", { n: crawl.closed.length })}</strong> : null}{" "}
+            <Link href="/lab/analytics#crawl" className="link">
+              {t("crawlMore")}
+            </Link>
+          </span>
+        </p>
       </section>
 
       <div className="lab-grid">

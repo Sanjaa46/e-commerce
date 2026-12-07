@@ -5259,4 +5259,23 @@
   .lab-break {
     overflow-wrap: anywhere;
   }
+  .lab-crawl {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 10px 0 0;
+  }
+  .lab-crawl .lab-light {
+    transform: translateY(1px);
+  }
+  .lab-crawl strong {
+    color: var(--madder);
+  }
+  .lab-reason-bad {
+    border-inline-start-color: var(--madder);
+    background: color-mix(in oklab, var(--madder) 8%, transparent);
+  }
+  .lab-reason-bad p {
+    margin: 0 0 6px;
+  }
 }

@@ -194,7 +194,11 @@
         "public_api.faq": "FAQ",
         "woo_webhook": "Woo webhook"
       },
-      "resetLink": "Reset the data"
+      "resetLink": "Reset the data",
+      "crawl": "VoicolloBot: {n} requests in 24 h · robots.txt {robots} · sitemap {sitemap}",
+      "crawlNever": "not read",
+      "crawlClosed": "{n} requests to closed paths",
+      "crawlMore": "Crawl details"
     },
     "glyphs": {
       "title": "Glyph check",
@@ -688,7 +692,22 @@
       "recent": "Recent visits",
       "when": "When",
       "campaign": "Campaign",
-      "otherSources": "Other utm_source values"
+      "otherSources": "Other utm_source values",
+      "crawl": {
+        "title": "VoicolloBot's reads",
+        "intro": "What Voicollo's knowledge-base crawler read. It must never ask for what robots.txt closes ({closed}).",
+        "never": "not read",
+        "day": "In the last 24 hours",
+        "closed": "{n} requests to closed paths",
+        "closedNone": "No requests to closed paths.",
+        "recent": "The crawler's latest requests",
+        "when": "When",
+        "request": "Request",
+        "status": "Answer",
+        "agent": "Reader",
+        "page": "→ page",
+        "none": "No reads yet."
+      }
     },
     "reset": {
       "title": "Reset the data",

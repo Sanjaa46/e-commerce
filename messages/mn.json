@@ -194,7 +194,11 @@
         "public_api.faq": "FAQ",
         "woo_webhook": "Woo вебхук"
       },
-      "resetLink": "Өгөгдлийг сэргээх хуудас"
+      "resetLink": "Өгөгдлийг сэргээх хуудас",
+      "crawl": "VoicolloBot: 24 цагт {n} хүсэлт · robots.txt {robots} · sitemap {sitemap}",
+      "crawlNever": "уншаагүй",
+      "crawlClosed": "хаалттай хэсэгт {n} удаа хандсан",
+      "crawlMore": "Уншилтын дэлгэрэнгүй"
     },
     "glyphs": {
       "title": "Үсгийн шалгалт",
@@ -688,7 +692,22 @@
       "recent": "Сүүлийн зочлолт",
       "when": "Хэзээ",
       "campaign": "Кампанит ажил",
-      "otherSources": "Бусад utm_source"
+      "otherSources": "Бусад utm_source",
+      "crawl": {
+        "title": "VoicolloBot-ийн уншилт",
+        "intro": "Voicollo-гийн мэдлэгийн сангийн уншигч юу уншсан нь. robots.txt-ийн хаасан хэсэгт ({closed}) хэзээ ч хандах ёсгүй.",
+        "never": "уншаагүй",
+        "day": "Сүүлийн 24 цагт",
+        "closed": "Хаалттай хэсэгт {n} удаа хандсан",
+        "closedNone": "Хаалттай хэсэгт хандаагүй.",
+        "recent": "Уншилтын сүүлийн хүсэлтүүд",
+        "when": "Хэзээ",
+        "request": "Хүсэлт",
+        "status": "Хариу",
+        "agent": "Уншигч",
+        "page": "→ хуудас",
+        "none": "Одоогоор уншилт алга."
+      }
     },
     "reset": {
       "title": "Өгөгдлийг сэргээх",

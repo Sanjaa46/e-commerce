@@ -1,13 +1,15 @@
 # Progress
 
-**Milestone:** M3 · Voicollo integration — **next** (M2 done 2026-12-07, M1 done 2026-12-06).
+**Milestone:** M4 · Content & test kit — **next** (M3 done 2026-12-07, M2 done 2026-12-07, M1 done 2026-12-06).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
 
 - **Public domain and server access** — needed only for the live deploy (Docker + Caddy are ready).
-- **Voicollo credentials** (widget key, identity secret, API key, webhook secret) — needed from M3; they go into
-  `.env` or /lab, never into chat. Until then the local widget stub stands in.
+- **Voicollo credentials** (widget key, identity secret, API key, webhook secret) and a test workspace — needed for
+  M3's live acceptance (widget connects, identified visitor shows by name, feed and Woo imports succeed, tools
+  answer, webhooks verified); they go into `.env` or /lab, never into chat. Until then the local widget stub and the
+  contract tests stand in.
 
 ## Known issues
 
@@ -30,6 +32,12 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   environment); `caddy validate` belongs to the deploy check (M5).
 - Login and the order tracker slow a miss down (300 ms and 400 ms) but have no per-address rate limit yet; M5's
   hardening adds one.
+- The crawl log records pages as the middleware handed them on, not with the page's own status (a 404 for an
+  unknown product shows as "→ page"); robots.txt, the sitemap and retired pages carry their real answers (D-056).
+- «Шинэ зочин» clears the widget's storage with `Clear-Site-Data` on its redirect: e2e shows Chromium honours it;
+  Firefox and Safari are unchecked. The scenario says to use a private window when the welcome bubble (R4) does not
+  come back.
+- /lab's "origin allowed" light is inferred from the widget starting, not read from Voicollo (D-053).
 
 ## M0 · Scaffold
 
@@ -235,7 +243,7 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 | CI | GitHub Actions, 189aa9c | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
 | Docker | — | not run here (no Docker daemon in this environment); CI built the image |
 
-## M3 · Voicollo integration (next)
+## M3 · Voicollo integration (done 2026-12-07; the live run waits on a domain and Voicollo keys)
 
 Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 
@@ -267,4 +275,21 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
       persona login, new visitor, the return-policy edit, retiring a help page (410, out of the sitemap), breaking
       the feed (D-054); `/lab/analytics` counting chat-link visits by channel and page; `/lab/reset` re-pushing the
       catalog when the API is set up (D-055). Settings, webhooks, tool calls, outbox and feeds came with their slices
-- [ ] Contract suite green; verification and report
+- [x] Voicollo's crawler logged like every other request from Voicollo (docs/03 §0): robots.txt and the sitemap
+      with their answers, pages as the middleware decided them, reads of closed paths flagged on /lab (D-056)
+- [x] Contract suite green; verification and report
+
+### How M3 was verified (2026-12-07)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `pnpm lint` | 0 problems |
+| Types | `pnpm typecheck` | 0 errors |
+| Format | `pnpm format:check` | clean |
+| Unit and contract tests | `pnpm test` | 168 passed: M2's 59 and 109 for docs/03 — identity (5), feeds (16), WooCommerce (12), tools (15), webhooks and SMS (12), public API (10), /admin (8), the /lab console, scenarios, 410, sitemap and crawl log (31) |
+| e2e | `pnpm build && pnpm test:e2e` | 117 passed: M2's 81 and 36 new across identity, feeds, Woo, tools, webhooks, the public API, /admin and the /lab console (each scenario undone after itself); axe on every console page |
+| Same HTML twice | 8 crawlable pages fetched as VoicolloBot, 65 s apart | byte-identical, so a /lab edit is the only change Voicollo sees (N-03) |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.91, catalog 0.93, product 0.91; accessibility and best practices 1.00 on all three; SEO 0.66–0.69 by design |
+| Screenshots | `pnpm shots m3`, `pnpm shots m3 --corner=left` | 42 page states (/lab and /admin at their own widths), 2 themes, 2 corners: 608 shots with no sideways scroll, no pinned UI in the widget lane, no console errors |
+| CI | GitHub Actions, b7cf46d | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
+| Live run | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |

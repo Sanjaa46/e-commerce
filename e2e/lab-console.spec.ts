@@ -79,9 +79,12 @@ test.describe("/lab scenarios", () => {
     await Promise.all([page.waitForURL(/\/account$/), page.getByTestId("scenario-login").click()]);
     await expect(page.locator("main")).toContainText("Батболд");
     await expect(page.locator("script[data-identity-token]")).toHaveCount(1);
+    // What the widget remembers a visitor by lives in the browser's storage.
+    await page.evaluate(() => localStorage.setItem("widget-visitor", "returning"));
     await page.goto("/lab");
     await Promise.all([page.waitForURL(/\/$/), page.getByTestId("scenario-new-visitor").click()]);
     await expect(page.locator("script[data-identity-token]")).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("widget-visitor"))).toBeNull();
     await page.goto("/account");
     await expect(page).toHaveURL(/\/login/);
     await page.goto("/lab");
@@ -172,6 +175,28 @@ test.describe("/lab/analytics", () => {
       "/product/goviin-noolooran-tsamts",
     );
     await expect(page.getByTestId("by-medium")).toContainText("telegram");
+    await expectAccessible(page);
+  });
+});
+
+test.describe("VoicolloBot's reads (docs/03 §0, N-01)", () => {
+  test("robots.txt, the sitemap and pages are logged; a closed path is flagged", async ({ page, playwright }) => {
+    const bot = await playwright.request.newContext({
+      baseURL: "http://localhost:3200",
+      userAgent: "Mozilla/5.0 (compatible; VoicolloBot/1.0)",
+    });
+    expect((await bot.get("/robots.txt")).status()).toBe(200);
+    expect((await bot.get("/sitemap.xml")).status()).toBe(200);
+    expect((await bot.get("/help/khurgelt")).status()).toBe(200);
+    await bot.get("/cart");
+    await bot.dispose();
+    await labLogin(page);
+    await expect(page.getByTestId("crawl-summary")).toHaveAttribute("data-closed", /[1-9]/);
+    await page.goto("/lab/analytics#crawl");
+    await expect(page.getByTestId("crawl-robots")).not.toHaveText("уншаагүй");
+    await expect(page.getByTestId("crawl-sitemap")).not.toHaveText("уншаагүй");
+    await expect(page.getByTestId("crawl-closed")).toContainText("/cart");
+    await expect(page.getByTestId("crawl-recent")).toContainText("GET /help/khurgelt");
     await expectAccessible(page);
   });
 });

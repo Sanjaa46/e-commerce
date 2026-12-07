@@ -4,6 +4,7 @@ import { getSnapshot, isListed } from "@/lib/catalog/data";
 import { articleSlugs, COMPANY_PAGES, HELP_TOPICS } from "@/lib/content/content";
 import { helpOverrides, RETIRABLE_TOPICS } from "@/lib/content/overrides";
 import { loadFixtures, dataDir } from "@/lib/fixtures/load";
+import { logged } from "@/lib/lab/inbound";
 import { siteUrl } from "@/lib/site";
 import { getServices, getStores } from "@/lib/stores/data";
 
@@ -31,7 +32,12 @@ function fileDate(relative: string): Date | undefined {
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
-export async function GET() {
+/** Every read is logged for /lab (docs/03 §0), like the rest of what Voicollo fetches. */
+export function GET(request: Request) {
+  return logged("crawl", request, sitemap);
+}
+
+async function sitemap() {
   const base = siteUrl();
   const [snapshot, services, stores, overrides] = await Promise.all([
     getSnapshot(),

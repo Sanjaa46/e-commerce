@@ -1,5 +1,5 @@
 import "server-only";
-import { desc } from "drizzle-orm";
+import { desc, ne } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { inboundCalls, outboundCalls, toolCalls, voicolloEvents } from "@/lib/db/schema";
 import { eventRef } from "@/lib/voicollo/webhook-data";
@@ -63,7 +63,8 @@ export async function lastEvents(limit = 12): Promise<LabEvent[]> {
   const [hooks, tools, ins, outs] = await Promise.all([
     db.select().from(voicolloEvents).orderBy(desc(voicolloEvents.seq)).limit(limit),
     db.select().from(toolCalls).orderBy(desc(toolCalls.id)).limit(limit),
-    db.select().from(inboundCalls).orderBy(desc(inboundCalls.id)).limit(limit),
+    // The crawler has its own summary (a full read is hundreds of requests).
+    db.select().from(inboundCalls).where(ne(inboundCalls.channel, "crawl")).orderBy(desc(inboundCalls.id)).limit(limit),
     db.select().from(outboundCalls).orderBy(desc(outboundCalls.id)).limit(limit),
   ]);
   const events: LabEvent[] = [

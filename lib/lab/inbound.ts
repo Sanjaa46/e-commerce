@@ -9,7 +9,7 @@ import { inboundCalls } from "@/lib/db/schema";
  * the signature matched). Credentials are never stored, only how they fared.
  */
 
-export type InboundChannel = "feed" | "woo" | "tools" | "webhook" | "sms";
+export type InboundChannel = "feed" | "woo" | "tools" | "webhook" | "sms" | "crawl";
 export type InboundMeta = { auth?: string; signature?: string; note?: string };
 
 const KEEP = 5000;

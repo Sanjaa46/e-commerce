@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
 import { formatDateTime } from "@/lib/i18n/format";
+import { CLOSED_PATHS, crawlStats, HANDED_TO_PAGE } from "@/lib/lab/crawl";
 import { CHAT_SOURCE, chatVisitStats } from "@/lib/lab/visits";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,12 @@ const TEST_LINK = `/product/noolooran-tsamts-classic?utm_source=${CHAT_SOURCE}&u
  * through the chat's «Үзэх» button, counted by the middleware from their utm tags.
  */
 export default async function LabAnalyticsPage() {
-  const [t, stats] = await Promise.all([getTranslations("lab.analytics"), chatVisitStats()]);
+  const [t, tc, stats, crawl] = await Promise.all([
+    getTranslations("lab.analytics"),
+    getTranslations("lab.analytics.crawl"),
+    chatVisitStats(),
+    crawlStats(),
+  ]);
   return (
     <LabShell active="analytics">
       <header className="lab-head">
@@ -152,6 +158,71 @@ export default async function LabAnalyticsPage() {
           </ul>
         </section>
       ) : null}
+
+      <section className="lab-section" id="crawl" aria-labelledby="crawl-title">
+        <h2 id="crawl-title" className="t-h3">
+          {tc("title")}
+        </h2>
+        <p className="lab-muted prose-tal">{tc("intro", { closed: CLOSED_PATHS.join(", ") })}</p>
+        <div className="panel lab-card lab-band" data-testid="crawl">
+          <dl className="lab-dl">
+            <dt>robots.txt</dt>
+            <dd data-testid="crawl-robots">{crawl.robotsAt ? formatDateTime(crawl.robotsAt) : tc("never")}</dd>
+            <dt>sitemap.xml</dt>
+            <dd data-testid="crawl-sitemap">{crawl.sitemapAt ? formatDateTime(crawl.sitemapAt) : tc("never")}</dd>
+            <dt>{tc("day")}</dt>
+            <dd data-testid="crawl-day">{crawl.day}</dd>
+          </dl>
+          {crawl.closed.length ? (
+            <div className="lab-reason lab-reason-bad" data-testid="crawl-closed" role="status">
+              <p>
+                <strong>{tc("closed", { n: crawl.closed.length })}</strong>
+              </p>
+              <ul className="lab-mini-list">
+                {crawl.closed.map((c) => (
+                  <li key={c.id}>
+                    {formatDateTime(c.at)} · <span className="t-code">{c.path}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <p className="lab-status" data-testid="crawl-closed-none">
+              <span className="lab-light" data-tone="ok" aria-hidden="true" />
+              {tc("closedNone")}
+            </p>
+          )}
+        </div>
+        {crawl.recent.length ? (
+          <div className="admin-table-wrap" role="region" aria-label={tc("recent")} tabIndex={0}>
+            <table className="admin-table" data-testid="crawl-recent">
+              <thead>
+                <tr>
+                  <th scope="col">{tc("when")}</th>
+                  <th scope="col">{tc("request")}</th>
+                  <th scope="col">{tc("status")}</th>
+                  <th scope="col">{tc("agent")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {crawl.recent.map((c) => (
+                  <tr key={c.id}>
+                    <td className="t-code">{formatDateTime(c.at)}</td>
+                    <td className="t-code lab-break">
+                      {c.method} {c.path}
+                      {c.query ? `?${c.query}` : ""}
+                    </td>
+                    <td className="t-code">{c.status === HANDED_TO_PAGE ? tc("page") : c.status}</td>
+                    <td className="lab-muted lab-break">{c.userAgent ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="lab-muted">{tc("none")}</p>
+        )}
+      </section>
     </LabShell>
   );
 }

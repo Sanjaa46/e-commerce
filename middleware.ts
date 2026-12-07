@@ -2,6 +2,7 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { LAB_COOKIE, verifyLabToken } from "@/lib/auth/lab-token";
 import { goneHtml, isRetiredPath } from "@/lib/content/gone";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_QUERY, isLocale } from "@/lib/i18n/config";
+import { isCrawler, logCrawl, middlewareStatus } from "@/lib/lab/crawl";
 import { isPageView, recordVisit, utmFrom } from "@/lib/lab/visits";
 
 const YEAR = 60 * 60 * 24 * 365;
@@ -24,6 +25,15 @@ function rememberLanguage(response: NextResponse, request: NextRequest) {
 }
 
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
+  const response = await route(request, event);
+  // Voicollo's crawler is logged like every other request from Voicollo (docs/03 §0, §6.1).
+  if (isCrawler(request.headers.get("user-agent"))) {
+    event.waitUntil(logCrawl(request, middlewareStatus(response)).catch(() => {}));
+  }
+  return response;
+}
+
+async function route(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
 
   // /lab and /admin: passcode gate, no locale rewrite, never a widget.
