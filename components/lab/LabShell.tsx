@@ -7,7 +7,7 @@ export async function LabShell({
   active,
   children,
 }: {
-  active: "overview" | "voicollo" | "feeds" | "woo" | "payments" | "outbox" | "glyphs";
+  active: "overview" | "voicollo" | "feeds" | "woo" | "tools" | "payments" | "outbox" | "glyphs";
   children: ReactNode;
 }) {
   const t = await getTranslations("lab");
@@ -16,6 +16,7 @@ export async function LabShell({
     { key: "voicollo", href: "/lab/voicollo", label: t("nav.voicollo") },
     { key: "feeds", href: "/lab/feeds", label: t("nav.feeds") },
     { key: "woo", href: "/lab/woo", label: t("nav.woo") },
+    { key: "tools", href: "/lab/tool-calls", label: t("nav.tools") },
     { key: "payments", href: "/lab/payments", label: t("nav.payments") },
     { key: "outbox", href: "/lab/outbox", label: t("nav.outbox") },
     { key: "glyphs", href: "/lab/glyphs", label: t("nav.glyphs") },

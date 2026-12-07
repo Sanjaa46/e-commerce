@@ -156,6 +156,12 @@ const PAGES = [
     before: async (page) => (await labLogin(page), "/lab/woo"),
   },
   {
+    name: "lab-tool-calls",
+    widths: [768, 1280, 1600],
+    lane: false, // /lab never loads the widget (docs/03 §1.1)
+    before: async (page) => (await labLogin(page), "/lab/tool-calls"),
+  },
+  {
     name: "lab-payments",
     widths: [768, 1280, 1600],
     // /lab never loads the widget (docs/03 §1.1), so it has no lane; checked below instead.

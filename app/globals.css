@@ -4932,3 +4932,10 @@
     font-weight: 600;
   }
 }
+
+/* /lab/tool-calls: grouped rows inside the two-column .lab-dl */
+@layer components {
+  .lab-dl-row {
+    display: contents;
+  }
+}

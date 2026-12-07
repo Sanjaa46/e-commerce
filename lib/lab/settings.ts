@@ -25,6 +25,8 @@ export const LAB_SETTING = {
   wooConsumerSecret: "secret.woo_consumer_secret",
   wooWebhookUrl: "woo.webhook_url",
   wooWebhookSecret: "woo.webhook_secret",
+  /** TOOLS_TOKEN made in /lab: the bearer token Voicollo's HTTP tools send (docs/03 §4). */
+  toolsToken: "secret.tools_token",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];

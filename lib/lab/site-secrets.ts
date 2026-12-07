@@ -11,6 +11,7 @@ export const SITE_SECRETS = {
   feedToken: { setting: LAB_SETTING.feedToken, env: "FEED_TOKEN", prefix: "feed_" },
   wooKey: { setting: LAB_SETTING.wooConsumerKey, env: "WOO_CONSUMER_KEY", prefix: "ck_test_" },
   wooSecret: { setting: LAB_SETTING.wooConsumerSecret, env: "WOO_CONSUMER_SECRET", prefix: "cs_test_" },
+  toolsToken: { setting: LAB_SETTING.toolsToken, env: "TOOLS_TOKEN", prefix: "tools_" },
 } as const satisfies Record<string, { setting: LabSettingKey; env: string; prefix: string }>;
 export type SiteSecretName = keyof typeof SITE_SECRETS;
 

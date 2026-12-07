@@ -120,7 +120,8 @@
       "payments": "Payments",
       "voicollo": "Voicollo",
       "feeds": "Feeds",
-      "woo": "WooCommerce"
+      "woo": "WooCommerce",
+      "tools": "Tool calls"
     },
     "login": {
       "title": "Log in to the test console",
@@ -387,6 +388,38 @@
         "signed": "with the right secret",
         "wrong": "with a wrong secret"
       }
+    },
+    "toolCalls": {
+      "title": "Tool calls",
+      "body": "Voicollo's HTTP tools call this site's /api/tools/v1 (docs/03 §4). Each answer is a small JSON object in Mongolian; every call is logged below.",
+      "token": "Bearer token",
+      "tokenNote": "Every tool sends Authorization: Bearer <TOOLS_TOKEN>. Without it, or with a wrong one, the answer is 401.",
+      "revealNote": "A new token. Copy it now — it will not be shown again.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "source": {
+        "lab": "Made in the lab",
+        "env": "From .env",
+        "none": "Not set: every call gets 401"
+      },
+      "rotate": "Make a new token",
+      "switches": "Failure switches",
+      "switch": {
+        "TAL-0000": "404 — order not found",
+        "TAL-SLOW": "Answers after 6 seconds (past Voicollo's 5)",
+        "TAL-HUGE": "A 40 KB answer (cut at 32 KB)",
+        "TAL-ERROR": "A 500 error",
+        "TAL-MOVED": "A 302 redirect (not followed)"
+      },
+      "wrongToken": "Wrong token",
+      "setup": "Tools to enter in Voicollo",
+      "base": "Base address",
+      "params": "Parameters",
+      "when": "When should the bot use it?",
+      "calls": "Latest calls",
+      "answer": "Answer",
+      "callbacks": "Callback requests",
+      "none": "None yet."
     }
   },
   "catalog": {
