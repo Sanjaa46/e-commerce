@@ -1,6 +1,6 @@
 # Progress
 
-**Milestone:** M2 · Accounts and checkout — **in progress** (M1 done 2026-12-06).
+**Milestone:** M3 · Voicollo integration — **next** (M2 done 2026-12-07, M1 done 2026-12-06).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
@@ -194,7 +194,7 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 </details>
 
-## M2 · Accounts and checkout (next)
+## M2 · Accounts and checkout
 
 - [x] Mock auth: `/login` with a persona picker (the fixture customers), `/signup`, `/forgot-password` and
       `/reset-password/[token]` through the outbox at `/lab/outbox`; scrypt passwords, signed httpOnly session
@@ -217,6 +217,25 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - [x] e2e: guest and logged-in purchases with each payment method; a declined card recovers; 3-D Secure; the lab
       settles QPay, transfers and held cards; no-JS card payment; access to other people's orders refused; tracking;
       axe on every step
+
+- [x] `pnpm shots` covers the account area, the pay panels, a paid result, the tracker and /lab/payments
+
+### How M2 was verified (2026-12-07)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `pnpm lint` | 0 problems |
+| Types | `pnpm typecheck` | 0 errors |
+| Format | `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 59 passed (M1's 45, plus message labels, the test cards, payment states, receipt sniffing and the upload cap) |
+| e2e | `pnpm build && pnpm test:e2e` | 81 passed: M1's 45 and 36 new — accounts (13); checkout (7); payments and tracking (16): each method as a guest and logged in, a declined card that recovers, 3-D Secure, the lab settling QPay, transfers and held cards, a card paid without JavaScript and from the keyboard alone, other people's orders refused, the API contract, tracking; axe on every step |
+| Repeat run | `playwright test e2e/payments.spec.ts --repeat-each=3` | 48 of 48 passed (the tests that wait on polling) |
+| Flaky unit test | `tests/unit/auth.test.ts`, 30 runs | 30 of 30 after the fix; the old tamper left the key unchanged in 6.3% of 100,000 trials |
+| Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.92, catalog 0.93, product 0.92; accessibility and best practices 1.00 on all three; SEO 0.66–0.69 by design |
+| Screenshots | `pnpm shots m2`, `pnpm shots m2 --corner=left` | 27 page states at 4 widths (the filter sheet and /lab at their own), 2 themes, 2 corners: 420 shots with no sideways scroll, no pinned UI in the widget lane, no console errors |
+| Upload cap | a 9 MB browser upload; a 10 MB chunked upload | both refused (the field error; 422) without keeping the body |
+| CI | GitHub Actions, 189aa9c | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
+| Docker | — | not run here (no Docker daemon in this environment); CI built the image |
 
 ## M3 · Voicollo integration (next)
 
