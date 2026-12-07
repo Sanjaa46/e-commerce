@@ -20,9 +20,10 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,
   // Native SQLite bindings stay outside the server bundle.
   serverExternalPackages: ["@libsql/client", "libsql"],
-  // Fixtures, migrations and Markdown content are read at runtime (seed, reset, help pages).
+  // Fixtures, migrations and Markdown content are read at runtime (seed, reset, help pages),
+  // and docs/05's playbook by /lab/scenarios.
   outputFileTracingIncludes: {
-    "/**": ["./data/**/*", "./drizzle/**/*", "./node_modules/@libsql/linux-*/**/*"],
+    "/**": ["./data/**/*", "./drizzle/**/*", "./node_modules/@libsql/linux-*/**/*", "./docs/05-test-playbook.md"],
   },
   // Pictures are resized once, at build time (lib/media/renditions.ts, D-019); Next's
   // runtime resizer is off and /_next/image answers 404. srcset widths = rendition widths.

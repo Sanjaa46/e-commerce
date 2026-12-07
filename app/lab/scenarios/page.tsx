@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { LabShell } from "@/components/lab/LabShell";
+import { Playbook } from "@/components/lab/Playbook";
 import { ScenarioFlash } from "@/components/lab/ScenarioFlash";
 import { currentCustomer } from "@/lib/auth/session";
 import { readCart } from "@/lib/cart/cart";
@@ -249,6 +250,7 @@ export default async function LabScenariosPage({
           </p>
         </Tile>
       </div>
+      <Playbook />
     </LabShell>
   );
 }

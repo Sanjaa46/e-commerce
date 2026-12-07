@@ -302,7 +302,7 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
       as Markdown, the size charts, care symbols and store map as pictures, and the widget logo (§1.1) (D-057)
 - [x] `docs/VOICOLLO-SETUP.md`: docs/03 §11's setup sheets, every value generated from `data/` and the site's
       configuration, with a test that keeps them in step; `/lab/setup` shows them with the server's own address (D-058)
-- [ ] `/lab` shortcuts for the docs/05 scenarios: each playbook row with the starting state the site can set in one
-      click, the page to open and what to check
+- [x] `/lab` shortcuts for the docs/05 scenarios: each playbook row with the starting state the site can set in one
+      click, the page to open and what to check (D-059)
 - [ ] Final help-centre and journal copy (mn + en) against what the playbook asks the bot
 - [ ] Verification and report

@@ -19,6 +19,8 @@ test.afterEach(async ({ page }) => {
   await scenario(page, { scenario: "return-policy", action: "restore" });
   await scenario(page, { scenario: "retire", topic: "belgiin-kart", action: "restore" });
   await scenario(page, { scenario: "retire", topic: "gishuunchlel", action: "restore" });
+  await scenario(page, { scenario: "identity", switch: "none" });
+  await scenario(page, { scenario: "inject", mode: "none" });
 });
 
 test.describe("/lab overview", () => {
@@ -197,6 +199,48 @@ test.describe("VoicolloBot's reads (docs/03 §0, N-01)", () => {
     await expect(page.getByTestId("crawl-sitemap")).not.toHaveText("уншаагүй");
     await expect(page.getByTestId("crawl-closed")).toContainText("/cart");
     await expect(page.getByTestId("crawl-recent")).toContainText("GET /help/khurgelt");
+    await expectAccessible(page);
+  });
+});
+
+test.describe("the playbook run sheet (docs/05)", () => {
+  test("lists every section; a row's shortcut sets its starting state and can be undone", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/scenarios");
+    const letters = await page
+      .locator("details.playbook-section")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+    expect(letters).toEqual("ABCDEFGHIJKL".split("").map((l) => `playbook-${l}`));
+    await page.getByTestId("playbook-B").locator("summary").click();
+    const row = page.getByTestId("row-I-03");
+    await expect(row).toContainText("Wrong secret");
+    await Promise.all([page.waitForURL(/done=identity-wrong-secret/), row.getByRole("button").first().click()]);
+    await expect(page.getByTestId("scenario-done")).toHaveAttribute("data-done", "identity-wrong-secret");
+    await page.goto("/lab/voicollo");
+    await expect(page.locator("#identity input[value=wrong_secret]")).toBeChecked();
+    await page.goto("/lab/scenarios");
+    await page.getByTestId("playbook-B").locator("summary").click();
+    await Promise.all([
+      page.waitForURL(/done=identity-none/),
+      page.getByTestId("row-I-03").getByRole("button", { name: "Токеныг засах" }).click(),
+    ]);
+    await page.goto("/lab/voicollo");
+    await expect(page.locator("#identity input[value=wrong_secret]")).not.toBeChecked();
+  });
+
+  test("webhook failure injection from X-02, and the sheet stays accessible with a section open", async ({ page }) => {
+    await labLogin(page);
+    await page.goto("/lab/scenarios");
+    await page.getByTestId("playbook-K").locator("summary").click();
+    await Promise.all([
+      page.waitForURL(/done=inject-500/),
+      page.getByTestId("row-X-02").getByRole("button", { name: "500 хариулах" }).click(),
+    ]);
+    await page.goto("/lab/webhooks");
+    await expect(page.locator('input[name=mode][value="500"]')).toBeChecked();
+    await page.goto("/lab/scenarios");
+    await page.getByTestId("playbook-L").locator("summary").click();
+    await expect(page.getByTestId("row-S-04")).toContainText("Only for Ulaanbaatar districts");
     await expectAccessible(page);
   });
 });

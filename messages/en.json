@@ -673,7 +673,26 @@
         "retire": "«{page}» retired: it now answers 410.",
         "restore": "«{page}» is back.",
         "feed": "Feed broken: {mode}.",
-        "feedFixed": "The feed is back to normal."
+        "feedFixed": "The feed is back to normal.",
+        "identity-wrong-secret": "The identity token is now signed with a wrong secret (I-03). Reload a shop page.",
+        "identity-expired": "The identity token now goes out expired (I-04). Reload a shop page.",
+        "identity-no-email": "The identity token now goes out without an e-mail.",
+        "identity-no-phone": "The identity token now goes out without a phone.",
+        "identity-omit": "No identity token goes out now.",
+        "identity-none": "The identity token is back to normal.",
+        "inject-500": "Webhooks now answer 500 (X-02). Watch Voicollo's retries in /lab/webhooks.",
+        "inject-timeout": "Webhooks now wait 12 seconds.",
+        "inject-none": "Webhooks answer normally again."
+      },
+      "playbook": {
+        "title": "The playbook (docs/05)",
+        "intro": "Every row of docs/05: the steps, what to expect, the starting state the site can set in one click, and the page to open. Rows that happen only in Voicollo have no buttons.",
+        "rows": "{n} rows",
+        "withShortcuts": "{n} with shortcuts",
+        "steps": "Steps",
+        "expected": "Expected",
+        "none": "docs/05 was not found.",
+        "shortcuts": "Starting state"
       }
     },
     "analytics": {

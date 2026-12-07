@@ -1,14 +1,13 @@
 import { eq } from "drizzle-orm";
-import { z } from "zod";
 import { hasLabAccess } from "@/lib/auth/lab-access";
 import { clearedSessionCookie, issueSession, sessionCookie } from "@/lib/auth/session";
 import { CART_COOKIE, ensureCart } from "@/lib/cart/cart";
-import { RETIRABLE_TOPICS, setHelpRetired, setReturnPolicyEdited } from "@/lib/content/overrides";
+import { setHelpRetired, setReturnPolicyEdited } from "@/lib/content/overrides";
 import { getDb } from "@/lib/db/client";
 import { customers } from "@/lib/db/schema";
-import { FEED_BREAKS } from "@/lib/feeds/respond";
 import { isHttps, isSameOrigin, safeNext, seeOther } from "@/lib/http/request";
-import { CART_TARGET_LIMITS, DEFAULT_CART_TARGET, LOGIN_PERSONAS, fillCartTo } from "@/lib/lab/scenarios";
+import { scenarioInput } from "@/lib/lab/scenario-input";
+import { fillCartTo } from "@/lib/lab/scenarios";
 import { LAB_SETTING, writeLabSetting } from "@/lib/lab/settings";
 
 /*
@@ -17,27 +16,6 @@ import { LAB_SETTING, writeLabSetting } from "@/lib/lab/settings";
  * page where the widget sees the result; the content and feed ones change the site
  * for everyone and return to the console.
  */
-
-const input = z.discriminatedUnion("scenario", [
-  z.object({
-    scenario: z.literal("fill-cart"),
-    target: z.coerce
-      .number()
-      .int()
-      .min(CART_TARGET_LIMITS.min)
-      .max(CART_TARGET_LIMITS.max)
-      .default(DEFAULT_CART_TARGET),
-  }),
-  z.object({ scenario: z.literal("login"), persona: z.enum(LOGIN_PERSONAS).default("batbold") }),
-  z.object({ scenario: z.literal("new-visitor") }),
-  z.object({ scenario: z.literal("return-policy"), action: z.enum(["edit", "restore"]).default("edit") }),
-  z.object({
-    scenario: z.literal("retire"),
-    topic: z.enum(RETIRABLE_TOPICS).default("belgiin-kart"),
-    action: z.enum(["retire", "restore"]).default("retire"),
-  }),
-  z.object({ scenario: z.literal("feed"), mode: z.enum(["none", ...FEED_BREAKS]).default("html") }),
-]);
 
 function fields(data: FormData | null): Record<string, string> {
   const out: Record<string, string> = {};
@@ -57,7 +35,7 @@ export async function POST(request: Request) {
   if (!(await hasLabAccess())) return new Response("Unauthorized", { status: 401 });
   const data = await request.formData().catch(() => null);
   const raw = fields(data);
-  const parsed = input.safeParse(raw);
+  const parsed = scenarioInput.safeParse(raw);
   if (!parsed.success) return new Response("Bad request", { status: 400 });
   const from = safeNext(raw.from, ["/lab"], "/lab");
   const s = parsed.data;
@@ -98,5 +76,11 @@ export async function POST(request: Request) {
     case "feed":
       await writeLabSetting(LAB_SETTING.feedBreak, s.mode === "none" ? null : s.mode);
       return back(from, s.mode === "none" ? "feed-fixed" : `feed-${s.mode}`);
+    case "identity":
+      await writeLabSetting(LAB_SETTING.identitySwitches, s.switch === "none" ? null : s.switch);
+      return back(from, s.switch === "none" ? "identity-none" : `identity-${s.switch.replace(/_/g, "-")}`);
+    case "inject":
+      await writeLabSetting(LAB_SETTING.webhookInject, s.mode === "none" ? null : s.mode);
+      return back(from, s.mode === "none" ? "inject-none" : `inject-${s.mode}`);
   }
 }

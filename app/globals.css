@@ -5318,3 +5318,91 @@
     color: var(--stone);
   }
 }
+
+/* /lab/scenarios: docs/05 as a run sheet */
+@layer components {
+  .playbook {
+    display: grid;
+    gap: 10px;
+  }
+  .playbook-section {
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--fleece);
+  }
+  .playbook-section > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    min-height: 44px;
+    padding: 12px 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .playbook-section > summary::-webkit-details-marker {
+    display: none;
+  }
+  .playbook-section > summary::before {
+    content: "+";
+    width: 1ch;
+    color: var(--camel-deep);
+    font: 600 16px/1 var(--font-mono-stack);
+  }
+  .playbook-section[open] > summary::before {
+    content: "−";
+  }
+  .playbook-section > summary:focus-visible {
+    outline: 2px solid var(--oyu);
+    outline-offset: 2px;
+  }
+  .playbook-title {
+    font-weight: 600;
+  }
+  .playbook-rows {
+    margin: 0;
+    padding: 0 16px 8px;
+    list-style: none;
+  }
+  .playbook-row {
+    display: grid;
+    gap: 8px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 16px;
+  }
+  .playbook-row:target {
+    background: color-mix(in oklab, var(--ochre) 10%, transparent);
+    box-shadow: 0 0 0 8px color-mix(in oklab, var(--ochre) 10%, transparent);
+  }
+  .playbook-name {
+    margin: 0;
+  }
+  .playbook-dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 16px;
+    margin: 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 768px) {
+    .playbook-dl {
+      grid-template-columns: 7rem minmax(0, 1fr);
+    }
+  }
+  .playbook-dl dt {
+    color: var(--stone);
+  }
+  .playbook-dl dd {
+    margin: 0;
+  }
+  .playbook-dl code {
+    font: 500 13px/1.5 var(--font-mono-stack);
+  }
+  .playbook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
