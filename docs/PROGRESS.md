@@ -22,8 +22,6 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - The desktop buy box is not sticky in windows shorter than about 810 px (890 px where it reaches the widget's
   corner): it stays in the page rather than pin part of itself out of reach (D-028).
 - next/font is patched (D-005) until Next handles Google's extension-less font URLs.
-- The Docker image still carries sharp's native libraries (about 37 MB), which nothing uses at run time since
-  D-019; trimming them belongs to M5.
 - Product pictures are generated drawings, not photographs (D-007); the list is below.
 - Цагаан сар 2027 dates are an assumption (D-013).
 - Unpaid orders are not cancelled automatically when their payment window ends: /admin/orders has a one-click
@@ -31,8 +29,6 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - The Caddyfile's new rule for receipt uploads (6 MB on `/api/pay/*/receipt`, 2 MB for the rest of `/api`) follows
   Caddy's documented matcher syntax but has not been run through Caddy here (no Docker or Caddy binary in this
   environment); `caddy validate` belongs to the deploy check (M5).
-- Login and the order tracker slow a miss down (300 ms and 400 ms) but have no per-address rate limit yet; M5's
-  hardening adds one.
 - The crawl log records pages as the middleware handed them on, not with the page's own status (a 404 for an
   unknown product shows as "→ page"); robots.txt, the sitemap and retired pages carry their real answers (D-056).
 - «Шинэ зочин» clears the widget's storage with `Clear-Site-Data` on its redirect: e2e shows Chromium honours it;
@@ -325,3 +321,14 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
 | Screenshots | `pnpm shots m4`, `pnpm shots m4 --corner=left` | 43 page states, 2 themes, 2 corners: 616 shots with no sideways scroll, no pinned UI in the widget lane, no console errors |
 | CI | GitHub Actions, 78d6157, 059efba, 30b95dd | lint, types, unit tests, Docker image (which now generates the knowledge files without system fonts), build, Playwright and Lighthouse green |
 | Live setup | — | not possible yet: the sheets are ready, the workspace and keys are not (Blockers) |
+
+## M5 · Full pass & polish (next)
+
+- [x] docs/05 run against the local stand-ins: `docs/runs/2026-12-07-local.md` (`pnpm run-sheet`) — every row with
+      the tests that prove the site's side and what only the live run can show; a unit test keeps every cited test
+      real (D-062). The one uncovered site behaviour, the site's own chat buttons (W-05), got its test
+- [x] Guessing stopped: wrong passwords per account and per address, unmatched order lookups per address (D-063)
+- [x] sharp and its libvips builds kept out of the standalone server: 92 → 55 MB of dependencies (D-064)
+- [ ] Final accessibility and performance pass
+- [ ] `docs/DEPLOY.md`, README run instructions; verification and the final report
+

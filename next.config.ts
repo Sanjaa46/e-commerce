@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/**": ["./data/**/*", "./drizzle/**/*", "./node_modules/@libsql/linux-*/**/*", "./docs/05-test-playbook.md"],
   },
+  // Nothing resizes pictures at run time (D-019), so sharp and its libvips builds (about
+  // 38 MB, glibc and musl) stay out of the standalone server that Next would trace them into.
+  outputFileTracingExcludes: {
+    // "next-server" is the key Next matches for its own server's trace, where sharp comes in.
+    "next-server": ["**/node_modules/sharp/**/*", "**/@img/**/*"],
+    "/**": ["**/node_modules/sharp/**/*", "**/@img/**/*"],
+  },
   // Pictures are resized once, at build time (lib/media/renditions.ts, D-019); Next's
   // runtime resizer is off and /_next/image answers 404. srcset widths = rendition widths.
   images: {
