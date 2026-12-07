@@ -36,8 +36,8 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   come back.
 - /lab's "origin allowed" light is inferred from the widget starting, not read from Voicollo (D-053).
 - An intermittent hydration error (React #418, "server rendered HTML didn't match the client") appeared once on the
-  bank-transfer pay page during the M5 screenshot run (360 px, widget on the left) and not in about 85 other loads
-  of that page, 54 of them aimed at it. Its cause is not known: no client component there renders from the clock,
+  bank-transfer pay page during the M5 screenshot run (360 px, widget on the left) and not in about 95 other loads
+  of that page (54 of them aimed at it, then a clean full re-run of the left-corner set). Its cause is not known: no client component there renders from the clock,
   storage or the window before hydrating. If it shows again, run the page with a development build to get React's
   full diff.
 - The Mongolian copy has not been read by a native speaker yet (docs/02 §12 asks for one); facts are checked by
@@ -348,8 +348,8 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
 | e2e | `pnpm build && pnpm test:e2e` | 164 passed: M4's 128 and 36 new — the accessibility sweep (30), the site's chat buttons (3), rate limits (3) |
 | Playbook, local | `pnpm run-sheet` → `docs/runs/2026-12-07-local.md` | 99 rows: 10 done here, 66 with the site's side proven and the live run pending, 23 inside Voicollo only |
 | Lighthouse (mobile) | `pnpm lhci` (5 runs, median, warm server) | performance home 0.92, catalog 0.93, product 0.92; accessibility and best practices 1.00 |
-| Screenshots | `pnpm shots m5`, `pnpm shots m5 --corner=left` | 43 page states, 2 themes, 2 corners: 616 shots with no sideways scroll and no pinned UI in the widget lane. One shot logged a console error: a React hydration error (#418) on the bank-transfer pay page at 360 px with the widget on the left, after which React re-rendered the page and dropped the corner the script had set. It did not come back in 54 further loads of that page (3 re-shoots and a 30-load stress run) — see Known issues |
+| Screenshots | `pnpm shots m5`, `pnpm shots m5 --corner=left` | 43 page states, 2 themes, 2 corners: 616 shots with no sideways scroll and no pinned UI in the widget lane. One shot logged a console error: a React hydration error (#418) on the bank-transfer pay page at 360 px with the widget on the left, after which React re-rendered the page and dropped the corner the script had set. It did not come back in 54 further loads of that page (3 re-shoots and a 30-load stress run) nor in a full re-run of the left-corner set — see Known issues |
 | Image size | standalone dependencies | 92 → 55 MB without sharp |
-| CI | GitHub Actions, 973ecef | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
+| CI | GitHub Actions, 973ecef and 6e91078 | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
 | Live pass | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |
 
