@@ -248,7 +248,9 @@ Thin slices, each with its contract tests (docs/03), /lab view and e2e:
 - [x] Product feeds (§2.2): JSON, Merchant RSS, Atom, CSV, Excel, stock, private (X-Feed-Token) and the four
       broken ones, in Voicollo's template columns where it has them; /lab/feeds with each address, its last reads,
       a show-once token and a switch that breaks the main feed (D-047)
-- [ ] WooCommerce-compatible API (§2.3) with its keys, and its signed outgoing product webhooks
+- [x] WooCommerce-compatible API (§2.3): products and variations with paging, `modified_after`, WooCommerce's
+      error shapes and read-only keys made in /lab; signed outgoing product webhooks (also with a wrong secret);
+      `/lab/woo` with both logs (D-048). Saves in /admin will send them (M3.7)
 - [ ] Tools API (§4): delivery quote, order status and the rest, every call logged in /lab → tool calls
 - [ ] Webhook receiver (§5) with signature checks; the Voicollo orders and bookings mirrors (§3, §7); the mock SMS
       gateway (§8)

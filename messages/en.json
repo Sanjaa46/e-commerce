@@ -119,7 +119,8 @@
       "outbox": "Outbox",
       "payments": "Payments",
       "voicollo": "Voicollo",
-      "feeds": "Feeds"
+      "feeds": "Feeds",
+      "woo": "WooCommerce"
     },
     "login": {
       "title": "Log in to the test console",
@@ -336,6 +337,56 @@
       "neverRead": "Not read yet.",
       "reads": "Latest reads",
       "noReads": "Nobody has read a feed yet."
+    },
+    "woo": {
+      "title": "WooCommerce",
+      "body": "Connects this site to Voicollo's WooCommerce source as if it were a WooCommerce shop (docs/03 §2.3): products and variations are read with read-only keys; saving a product in /admin sends a webhook.",
+      "saved": "Saved.",
+      "sent": {
+        "sent": "Webhook sent. See the answer below.",
+        "failed": "The webhook could not be sent. See the error below.",
+        "no_url": "Not sent: no webhook address is set.",
+        "no_secret": "Not sent: no webhook secret is set.",
+        "bad_url": "Not sent: the address is not https.",
+        "no_product": "Not sent: no such product."
+      },
+      "errors": {
+        "url": "The address starts with https:// (or http://localhost on this computer).",
+        "secret": "The secret has at least 8 characters and no spaces.",
+        "invalid": "This value is not valid."
+      },
+      "keys": "To enter in Voicollo",
+      "shop": "Shop address (no path)",
+      "consumerKey": "Consumer key",
+      "consumerSecret": "Consumer secret",
+      "revealNote": "New keys. Copy them now — they will not be shown again.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "source": {
+        "lab": "Made in the lab",
+        "env": "From .env",
+        "none": "Not set: the API answers 401 to everyone"
+      },
+      "rotate": "Make new keys",
+      "webhooks": "Product webhooks",
+      "webhooksNote": "Copy the address shown on the Voicollo source card (…/woocommerce/{source_id}) and its «Webhook secret» here.",
+      "url": "Webhook address",
+      "secret": "Webhook secret",
+      "secretHint": "Leave blank to keep the current one.",
+      "clearSecret": "Remove the secret saved in the lab",
+      "save": "Save",
+      "send": "Test webhook",
+      "product": "Product",
+      "topic": "Topic",
+      "wrongSecret": "Sign with a wrong secret (Voicollo must refuse it)",
+      "sendButton": "Send",
+      "deliveries": "Webhooks sent",
+      "reads": "API reads",
+      "none": "None yet.",
+      "signature": {
+        "signed": "with the right secret",
+        "wrong": "with a wrong secret"
+      }
     }
   },
   "catalog": {

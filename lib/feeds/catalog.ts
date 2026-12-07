@@ -16,9 +16,14 @@ export async function feedCatalog(): Promise<FeedProduct[]> {
     db.select().from(products).orderBy(asc(products.id)).all(),
     db.select().from(variants).orderBy(asc(variants.productId), asc(variants.sort), asc(variants.id)).all(),
     db.select().from(productImages).orderBy(asc(productImages.productId), asc(productImages.sort)).all(),
-    db.select({ slug: categories.slug, path: categories.pathMn }).from(categories).all(),
+    db
+      .select({ slug: categories.slug, path: categories.pathMn })
+      .from(categories)
+      .orderBy(asc(categories.sort), asc(categories.slug))
+      .all(),
   ]);
   const categoryPath = new Map(categoryRows.map((c) => [c.slug, c.path]));
+  const categoryId = new Map(categoryRows.map((c, i) => [c.slug, i + 1]));
   const variantsOf = new Map<number, typeof variantRows>();
   for (const v of variantRows) variantsOf.set(v.productId, [...(variantsOf.get(v.productId) ?? []), v]);
   const imagesOf = new Map<number, string[]>();
@@ -33,6 +38,8 @@ export async function feedCatalog(): Promise<FeedProduct[]> {
       name: p.nameMn,
       brand: p.brand,
       category: categoryPath.get(p.categorySlug) ?? p.categorySlug,
+      categorySlug: p.categorySlug,
+      categoryId: categoryId.get(p.categorySlug) ?? 0,
       description: p.descriptionMn,
       material: p.materialMn,
       url: absoluteUrl(`/product/${p.slug}`),

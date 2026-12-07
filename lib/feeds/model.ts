@@ -26,6 +26,9 @@ export type FeedProduct = {
   brand: string;
   /** «Эмэгтэй > Цамц» */
   category: string;
+  categorySlug: string;
+  /** A stable number for the category (its place in the category list), for the WooCommerce mock. */
+  categoryId: number;
   description: string;
   material: string;
   url: string;

@@ -20,6 +20,11 @@ export const LAB_SETTING = {
   feedToken: "secret.feed_token",
   /** How /feeds/products.json misbehaves on purpose ("" = it does not). */
   feedBreak: "feed.break",
+  /** WooCommerce mock keys made in /lab, and where Voicollo wants product webhooks (docs/03 §2.3). */
+  wooConsumerKey: "secret.woo_consumer_key",
+  wooConsumerSecret: "secret.woo_consumer_secret",
+  wooWebhookUrl: "woo.webhook_url",
+  wooWebhookSecret: "woo.webhook_secret",
   dataResetAt: "data.reset_at",
 } as const;
 export type LabSettingKey = (typeof LAB_SETTING)[keyof typeof LAB_SETTING];
