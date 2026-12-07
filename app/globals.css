@@ -288,9 +288,19 @@
     font: 600 18px/1.35 var(--font-ui-stack);
     margin-top: 1.6em;
   }
+  /* Tailwind's reset drops list markers; Markdown lists need them back (steps are numbered). */
   .prose-tal ul,
   .prose-tal ol {
     padding-inline-start: 1.25em;
+  }
+  .prose-tal ul {
+    list-style: disc;
+  }
+  .prose-tal ol {
+    list-style: decimal;
+  }
+  .prose-tal li::marker {
+    color: var(--camel-deep);
   }
   .prose-tal li + li {
     margin-top: 0.35em;
