@@ -344,7 +344,7 @@ export default async function LabOverviewPage({
           ) : null}
           <dl className="lab-dl">
             <dt>{t("src")}</dt>
-            <dd className="t-code">{plan.render ? plan.src : "—"}</dd>
+            <dd className="t-code">{plan.src}</dd>
             <dt>{t("key")}</dt>
             <dd className="t-code">{plan.render ? plan.key : t("notSet")}</dd>
             <dt>{t("apiUrl")}</dt>

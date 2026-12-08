@@ -1,5 +1,6 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
+import { apiBase } from "./config";
 
 /*
  * Sample events for /lab → Webhooks → «Тест event илгээх»: each goes through the real
@@ -19,7 +20,7 @@ export const SAMPLE_TYPES = [
 ] as const;
 export type SampleType = (typeof SAMPLE_TYPES)[number];
 
-const voicolloApp = () => (process.env.VOICOLLO_API_URL?.trim() || "https://api.voicollo.example").replace(/\/+$/, "");
+const voicolloApp = () => apiBase(process.env.VOICOLLO_API_URL) ?? "https://api.voicollo.example";
 
 export function sampleEnvelope(type: SampleType, now = new Date()) {
   const customer = { name: "Батболд Ганбаатар", phone: "99000012", email: "batbold@example.mn" };

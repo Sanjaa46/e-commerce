@@ -1,6 +1,7 @@
 import type { Fixtures } from "@/lib/fixtures/load";
 import { formatMnt } from "@/lib/i18n/format";
 import { TOOLS } from "@/lib/tools/catalog";
+import { DEFAULT_WIDGET_SRC } from "./widget-src";
 
 /*
  * docs/03 §11 as copy-paste setup sheets: everything a tester types into Voicollo, with
@@ -178,8 +179,9 @@ ${table(
 
 Then, in the site:
 
-1. Copy the widget's public key (\`pk_…\`) into \`${site}/lab/voicollo\` → widget key; the API address there is
-   Voicollo's \`PUBLIC_API_URL\`.
+1. Copy the widget's public key (\`pk_…\`) into \`${site}/lab/voicollo\` → widget key. The API address there is
+   Voicollo's \`PUBLIC_API_URL\`, with or without \`/public-api/v1\`. The widget script comes from
+   \`${DEFAULT_WIDGET_SRC}\` unless the widget address there says otherwise.
 2. Танигдсан харилцагчийн түлхүүр → **Харуулах**; paste it into \`${site}/lab/voicollo\` → identity secret.
 
 ### Proactive messages (Идэвхтэй мессеж)

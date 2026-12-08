@@ -25,8 +25,9 @@ Site: `https://shop-test.example.mn`
 
 Then, in the site:
 
-1. Copy the widget's public key (`pk_…`) into `https://shop-test.example.mn/lab/voicollo` → widget key; the API address there is
-   Voicollo's `PUBLIC_API_URL`.
+1. Copy the widget's public key (`pk_…`) into `https://shop-test.example.mn/lab/voicollo` → widget key. The API address there is
+   Voicollo's `PUBLIC_API_URL`, with or without `/public-api/v1`. The widget script comes from
+   `https://api.voicollo.com/widget.js` unless the widget address there says otherwise.
 2. Танигдсан харилцагчийн түлхүүр → **Харуулах**; paste it into `https://shop-test.example.mn/lab/voicollo` → identity secret.
 
 ### Proactive messages (Идэвхтэй мессеж)

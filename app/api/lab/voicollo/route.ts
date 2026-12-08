@@ -2,17 +2,8 @@ import { z } from "zod";
 import { hasLabAccess } from "@/lib/auth/lab-access";
 import { isSameOrigin, seeOther } from "@/lib/http/request";
 import { LAB_SETTING, writeLabSetting } from "@/lib/lab/settings";
+import { isUsableUrl } from "@/lib/voicollo/config";
 import { IDENTITY_SWITCHES } from "@/lib/voicollo/identity-claims";
-
-/** An https:// address, or http:// on this machine (the stub's development setup). */
-function usableUrl(value: string): boolean {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname));
-  } catch {
-    return false;
-  }
-}
 
 const noSpaces = /^\S*$/;
 const settingsInput = z.object({
@@ -20,7 +11,13 @@ const settingsInput = z.object({
     .string()
     .trim()
     .max(300)
-    .refine((v) => v === "" || usableUrl(v), "api_url"),
+    .refine((v) => v === "" || isUsableUrl(v), "api_url"),
+  // Blank falls back to VOICOLLO_WIDGET_URL, then Voicollo's own address (D-070).
+  widget_url: z
+    .string()
+    .trim()
+    .max(300)
+    .refine((v) => v === "" || isUsableUrl(v), "widget_url"),
   widget_key: z.string().trim().max(200).regex(noSpaces, "widget_key"),
   // Blank keeps the stored secret; it is never sent back to the page.
   identity_secret: z
@@ -60,6 +57,7 @@ export async function POST(request: Request) {
 
   const parsed = settingsInput.safeParse({
     api_url: String(data.get("api_url") ?? ""),
+    widget_url: String(data.get("widget_url") ?? ""),
     widget_key: String(data.get("widget_key") ?? ""),
     identity_secret: String(data.get("identity_secret") ?? ""),
     clear_identity_secret: data.get("clear_identity_secret") === "1",
@@ -69,8 +67,10 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return seeOther(`/lab/voicollo?error=${encodeURIComponent(parsed.error.issues[0]?.message ?? "invalid")}`);
   }
-  const { api_url, widget_key, identity_secret, clear_identity_secret, api_key, clear_api_key } = parsed.data;
+  const { api_url, widget_url, widget_key, identity_secret, clear_identity_secret, api_key, clear_api_key } =
+    parsed.data;
   await writeLabSetting(LAB_SETTING.voicolloApiUrl, api_url || null);
+  await writeLabSetting(LAB_SETTING.voicolloWidgetUrl, widget_url || null);
   await writeLabSetting(LAB_SETTING.voicolloWidgetKey, widget_key || null);
   if (clear_identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, null);
   else if (identity_secret) await writeLabSetting(LAB_SETTING.voicolloIdentitySecret, identity_secret);

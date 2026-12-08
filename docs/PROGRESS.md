@@ -55,6 +55,10 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   route).
 - `compose.named-tunnel.yaml` (a named tunnel, for when there is a domain) is untried; `pnpm serve` was run on Linux
   only.
+- The real widget was not loaded from here: this environment's network refuses Voicollo's hosts. Its address,
+  `https://api.voicollo.com/widget.js`, is the tester's (D-070). Which host serves the Public API
+  (`app.voicollo.com` or `api.voicollo.com`) is not confirmed; the site calls the one entered, with or without
+  `/public-api/v1`.
 
 ## M0 · Scaffold
 
@@ -399,3 +403,25 @@ No server and no domain yet, so the site can run on the tester's computer behind
 | Screenshots | Playwright, 360 and 1280 px | the address light green on the tunnel and red on a mismatch; no sideways scroll, no console errors |
 | A real tunnel | — | not possible from this environment (see Known issues): the first run on your computer is the check |
 
+
+## After M5 · The widget's address (2026-12-08)
+
+The first run behind the tunnel asked for `https://app.voicollo.com/public-api/v1/widget.js` and got a 404. The
+storefront built the script's address as `${VOICOLLO_API_URL}/widget.js`, and the API address had been entered as
+Voicollo shows it; the widget is at `https://api.voicollo.com/widget.js`.
+
+- [x] The widget script's address is a setting of its own: `/lab/voicollo` → widget address, then
+      `VOICOLLO_WIDGET_URL`, then `https://api.voicollo.com/widget.js`. `/lab` and `/lab/voicollo` show the address
+      the pages load (D-070)
+- [x] `VOICOLLO_API_URL` is the Public API's address, with or without `/public-api/v1`; the client no longer doubles
+      the path
+- [x] `.env.example`, docs/DEPLOY.md and docs/VOICOLLO-SETUP.md say so
+
+### How it was verified (2026-12-08)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint, types, format | `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 238 passed: 223 before and 15 new — the widget's address whatever the API address, the `.env` and `/lab` overrides, non-https addresses refused, the API base with and without `/public-api/v1`, and a call through a pasted `…/public-api/v1/` that is not doubled |
+| e2e, the specs the change touches | `pnpm build`, then `playwright test` on voicollo, lab, lab-console, shell, public-api and admin | 52 of 52. The new test enters the API address as `https://app.voicollo.com/public-api/v1` with a key: the storefront's script is `https://api.voicollo.com/widget.js` and the browser asks for exactly that (answered locally, nothing sent to Voicollo); an address saved in `/lab` replaces it; `ftp://` is refused; the stub is back afterwards |
+| The real widget | — | not loaded from here (this environment's network refuses Voicollo's hosts): the first storefront page on your computer is the check |

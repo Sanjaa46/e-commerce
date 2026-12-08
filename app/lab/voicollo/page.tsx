@@ -12,10 +12,11 @@ import { formatDateTime, formatMnt } from "@/lib/i18n/format";
 import { LAB_SETTING, labSetting, maskSecret } from "@/lib/lab/settings";
 import { labStatus } from "@/lib/lab/status";
 import { siteAddress } from "@/lib/site";
-import { widgetPlan } from "@/lib/voicollo/config";
+import { voicolloWidgetUrl, widgetPlan } from "@/lib/voicollo/config";
 import { identityFor, identitySecret, identitySwitches } from "@/lib/voicollo/identity";
 import { publicApi, signupCreatesCustomer } from "@/lib/voicollo/public-api";
 import { IDENTITY_SWITCHES } from "@/lib/voicollo/identity-claims";
+import { DEFAULT_WIDGET_SRC } from "@/lib/voicollo/widget-src";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +25,7 @@ export async function generateMetadata() {
   return { title: t("title") };
 }
 
-const ERRORS = ["api_url", "widget_key", "identity_secret", "api_key"];
+const ERRORS = ["api_url", "widget_url", "widget_key", "identity_secret", "api_key"];
 
 /** Whether Voicollo would accept the token: checked here with the same secret, HS256. */
 async function verdict(
@@ -84,6 +85,8 @@ export default async function LabVoicolloPage({
   // Voicollo is given, then the widget, origin, identity secret, API key and webhook secret.
   const preflight = (await labStatus(site, openedAt(await headers()))).lights.filter((l) => l.key !== "lastWebhook");
   const envApiUrl = process.env.VOICOLLO_API_URL?.trim() || null;
+  const widgetUrl = await voicolloWidgetUrl();
+  const envWidgetUrl = process.env.VOICOLLO_WIDGET_URL?.trim() || null;
   const envWidgetKey = process.env.VOICOLLO_WIDGET_KEY?.trim() || null;
   const sample = batbold ? await identityFor(batbold, plan) : null;
   const check = sample?.token ? await verdict(sample.token, secret.value) : null;
@@ -124,7 +127,9 @@ export default async function LabVoicolloPage({
           </p>
           <dl className="lab-dl">
             <dt>{t("script")}</dt>
-            <dd className="t-code">{plan.render ? plan.src : "—"}</dd>
+            <dd className="t-code" data-testid="widget-src">
+              {plan.src}
+            </dd>
             <dt>{t("key")}</dt>
             <dd className="t-code">{plan.render ? plan.key : "—"}</dd>
           </dl>
@@ -161,7 +166,23 @@ export default async function LabVoicolloPage({
                 aria-describedby="api_url-source"
               />
               <p id="api_url-source" className="field-hint">
-                {labApiUrl ? t("source.lab") : envApiUrl ? t("source.env") : t("source.none")}
+                {labApiUrl ? t("source.lab") : envApiUrl ? t("source.env") : t("source.none")} · {t("apiUrlHint")}
+              </p>
+            </div>
+            <div className="field">
+              <label htmlFor="widget_url">{t("widgetUrl")}</label>
+              <input
+                id="widget_url"
+                name="widget_url"
+                className="input"
+                inputMode="url"
+                autoComplete="off"
+                defaultValue={widgetUrl.source === "lab" ? widgetUrl.url : ""}
+                placeholder={envWidgetUrl ?? DEFAULT_WIDGET_SRC}
+                aria-describedby="widget_url-source"
+              />
+              <p id="widget_url-source" className="field-hint" data-testid="widget-url-source">
+                {t(`source.${widgetUrl.source}`)}
               </p>
             </div>
             <div className="field">

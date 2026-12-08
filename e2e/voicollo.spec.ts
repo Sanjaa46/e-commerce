@@ -152,3 +152,66 @@ test.describe("widget identity (M3.1, docs/03 §1.2)", () => {
     await expect(page.locator(".form-alert")).toContainText("16");
   });
 });
+
+/** /lab/voicollo's settings form: only the fields given are changed. */
+async function labSettings(page: Page, fields: { api_url?: string; widget_url?: string; widget_key?: string }) {
+  await page.goto("/lab/voicollo");
+  for (const [name, value] of Object.entries(fields)) await page.fill(`#${name}`, value);
+  await page.locator("form:has(#widget_url) button[type=submit]").click();
+}
+
+/** /lab's widget mode: "auto" puts the real widget on the pages once there is a key. */
+async function widgetModeTo(page: Page, mode: "auto" | "stub") {
+  await page.goto("/lab");
+  await page.selectOption("#widget_mode", mode);
+  await Promise.all([page.waitForURL(/saved=1/), page.click("form[action='/api/lab/settings'] button[type=submit]")]);
+}
+
+test.describe("where the widget comes from (D-070)", () => {
+  test("from Voicollo's widget address, not from the API address; /lab can point it elsewhere", async ({ page }) => {
+    // Nothing leaves this machine: the real addresses are answered here, and counted.
+    const fetched: string[] = [];
+    await page.route(/^https:\/\/(api\.voicollo\.com|cdn\.voicollo\.test)\//, (route) => {
+      fetched.push(route.request().url());
+      return route.fulfill({ status: 200, contentType: "application/javascript", body: "/* stand-in */" });
+    });
+    await labLogin(page);
+    try {
+      // The Public API's address as Voicollo shows it, which used to give
+      // https://app.voicollo.com/public-api/v1/widget.js (a 404).
+      await labSettings(page, { api_url: "https://app.voicollo.com/public-api/v1", widget_key: "pk_test_e2e" });
+      await expect(page).toHaveURL(/saved=settings/);
+      await widgetModeTo(page, "auto");
+      await page.goto("/lab/voicollo");
+      await expect(page.getByTestId("voicollo-widget")).toHaveAttribute("data-state", "live");
+      await expect(page.getByTestId("widget-src")).toHaveText("https://api.voicollo.com/widget.js");
+      await expect(page.getByTestId("widget-url-source")).toHaveText("Voicollo-ийн өөрийн хаяг");
+
+      await page.goto("/");
+      await expect(page.locator('script[data-key="pk_test_e2e"]')).toHaveAttribute(
+        "src",
+        "https://api.voicollo.com/widget.js",
+      );
+      await expect.poll(() => fetched).toContain("https://api.voicollo.com/widget.js");
+      expect(fetched.some((url) => url.includes("/public-api/"))).toBe(false);
+
+      // Another address, saved in the lab; one that is not https is refused.
+      await labSettings(page, { widget_url: "ftp://cdn.voicollo.test/widget.js" });
+      await expect(page).toHaveURL(/error=widget_url/);
+      await expect(page.locator(".form-alert")).toContainText("https://");
+      await labSettings(page, { widget_url: "https://cdn.voicollo.test/widget.js" });
+      await expect(page).toHaveURL(/saved=settings/);
+      await expect(page.getByTestId("widget-url-source")).toHaveText("Лабд хадгалсан");
+      await page.goto("/");
+      await expect(page.locator('script[data-key="pk_test_e2e"]')).toHaveAttribute(
+        "src",
+        "https://cdn.voicollo.test/widget.js",
+      );
+      await expect.poll(() => fetched).toContain("https://cdn.voicollo.test/widget.js");
+    } finally {
+      // Back to the stub with nothing saved, for the other tests.
+      await labSettings(page, { api_url: "", widget_url: "", widget_key: "" });
+      await widgetModeTo(page, "stub");
+    }
+  });
+});

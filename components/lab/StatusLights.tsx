@@ -30,7 +30,7 @@ export async function StatusLights({ lights, now = new Date() }: { lights: Light
           label: t(`widget.${light.state}`),
           detail:
             light.state === "off" && light.reason
-              ? tReason(light.reason as "no_key" | "no_api_url" | "bad_api_url" | "off")
+              ? tReason(light.reason as "no_key" | "bad_widget_url" | "off")
               : t(`widgetDetail.${light.state}`, { ago: ago(light.at) }),
         };
       case "origin":

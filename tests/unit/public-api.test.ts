@@ -207,3 +207,17 @@ describe("the log and the answers", () => {
     expect(api.readRows("not json", sent)).toEqual([]);
   });
 });
+
+describe("the address as Voicollo shows it (D-070)", () => {
+  it("takes the Public API's address with /public-api/v1 on the end and does not double it", async () => {
+    const base = process.env.VOICOLLO_API_URL!;
+    process.env.VOICOLLO_API_URL = `${base}/public-api/v1/`;
+    try {
+      const result = await api.patchOrderStatus("ord_2", "delivered");
+      expect(result.ok).toBe(true);
+      expect(seen.at(-1)).toMatchObject({ method: "PATCH", url: "/public-api/v1/orders/ord_2" });
+    } finally {
+      process.env.VOICOLLO_API_URL = base;
+    }
+  });
+});

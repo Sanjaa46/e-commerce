@@ -76,7 +76,8 @@ Environment variables (`.env.example` lists them all) with overrides saved from 
 | `LAB_PASSCODE`, `SESSION_SECRET` | yes | `/lab` and `/admin` access; signed session cookies |
 | `DATABASE_URL` | set in the image | `file:/data/tal.db` on the `tal-data` volume |
 | `UPLOADS_DIR` | no | Payment receipts; defaults to `uploads/` beside the database |
-| `VOICOLLO_API_URL`, `VOICOLLO_WIDGET_KEY`, `VOICOLLO_IDENTITY_SECRET`, `VOICOLLO_API_KEY`, `VOICOLLO_WEBHOOK_SECRET` | for Voicollo | Or paste them into `/lab/voicollo` and `/lab/webhooks` |
+| `VOICOLLO_API_URL`, `VOICOLLO_WIDGET_KEY`, `VOICOLLO_IDENTITY_SECRET`, `VOICOLLO_API_KEY`, `VOICOLLO_WEBHOOK_SECRET` | for Voicollo | Or paste them into `/lab/voicollo` and `/lab/webhooks`. The API address works with or without `/public-api/v1` |
+| `VOICOLLO_WIDGET_URL` | no | The widget script; defaults to `https://api.voicollo.com/widget.js`. Or set it in `/lab/voicollo` (D-070) |
 | `WOO_CONSUMER_KEY`, `WOO_CONSUMER_SECRET`, `WOO_WEBHOOK_URL`, `WOO_WEBHOOK_SECRET` | for the Woo path | Or make and paste them in `/lab/woo` |
 | `TOOLS_TOKEN`, `FEED_TOKEN`, `SMS_KEY` | for tools, the private feed, SMS | Or make them in `/lab` (shown once) |
 | `VOICOLLO_USE_STUB` | no | `1` loads the local widget stub instead of Voicollo's |

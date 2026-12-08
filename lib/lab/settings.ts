@@ -12,6 +12,8 @@ export const LAB_SETTING = {
   widgetMode: "widget.mode",
   widgetCorner: "widget.corner",
   voicolloApiUrl: "voicollo.api_url",
+  /** Where the widget script is loaded from; not derived from the API address (D-070). */
+  voicolloWidgetUrl: "voicollo.widget_url",
   voicolloWidgetKey: "voicollo.widget_key",
   voicolloIdentitySecret: "voicollo.identity_secret",
   /** Comma-separated test switches for the identity token (lib/voicollo/identity.ts). */

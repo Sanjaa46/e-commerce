@@ -150,8 +150,7 @@
       "notRendered": "Not shown on storefront pages",
       "reason": {
         "no_key": "No widget key. Set VOICOLLO_WIDGET_KEY in .env or on /lab/voicollo.",
-        "no_api_url": "VOICOLLO_API_URL is not set.",
-        "bad_api_url": "VOICOLLO_API_URL must be an https:// address.",
+        "bad_widget_url": "VOICOLLO_WIDGET_URL must be an https:// address.",
         "off": "Switched off here."
       },
       "src": "Script",
@@ -269,6 +268,7 @@
       "saved": "Saved.",
       "errors": {
         "api_url": "The API address starts with https:// (or http://localhost on this computer).",
+        "widget_url": "The widget address starts with https:// (or http://localhost on this computer).",
         "widget_key": "The key cannot contain spaces.",
         "identity_secret": "The secret has at least 16 characters and no spaces.",
         "invalid": "This value is not valid.",
@@ -281,8 +281,7 @@
       },
       "reason": {
         "no_key": "Not on the pages: no widget key",
-        "no_api_url": "Not on the pages: no API address",
-        "bad_api_url": "Not on the pages: the API address is not https",
+        "bad_widget_url": "Not on the pages: the widget address is not https",
         "off": "Not on the pages: switched off"
       },
       "script": "Script",
@@ -293,6 +292,8 @@
       "copied": "Copied",
       "settings": "Keys",
       "apiUrl": "Voicollo API address",
+      "apiUrlHint": "for the Public API; the site adds /public-api/v1 itself",
+      "widgetUrl": "Widget script address",
       "widgetKey": "Widget public key (pk_…)",
       "identitySecret": "Identified-customer secret",
       "identitySecretHint": "Voicollo → widget Settings → Identified-customer secret → Show. Leave blank to keep the current one.",
@@ -300,7 +301,8 @@
       "source": {
         "lab": "Saved in the lab",
         "env": "From .env",
-        "none": "Not set"
+        "none": "Not set",
+        "default": "Voicollo's own address"
       },
       "save": "Save",
       "identity": "Identity token tests",
