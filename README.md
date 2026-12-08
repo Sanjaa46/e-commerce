@@ -25,7 +25,7 @@ stock are mock, the data is seeded and can be reset in one click.
 | [Build prompt](docs/BUILD-PROMPT.md) | The prompt that builds the site from this plan, milestone by milestone |
 | [Progress](docs/PROGRESS.md) · [Decisions](docs/DECISIONS.md) | What is done, how it was verified, known issues; every deviation from the plan and why |
 | [Voicollo setup sheets](docs/VOICOLLO-SETUP.md) | Every value to enter in Voicollo, generated from the data (`/lab/setup` shows them with the live address) |
-| [Deploying](docs/DEPLOY.md) | Docker + Caddy on a server, the first-run checklist, a tunnel for laptop testing, other hosts |
+| [Deploying](docs/DEPLOY.md) | Docker + Caddy on a server; or your own computer behind a free Cloudflare quick tunnel; the first-run checklist, other hosts |
 | [Playbook runs](docs/runs/) | Each pass of docs/05: the local run, and the live run once Voicollo is connected |
 
 ## Building the site
@@ -67,7 +67,9 @@ pnpm build && pnpm test:e2e
 `pnpm shots <label>` (screenshots at 360/768/1280/1600 in both themes, checking sideways scroll, the widget's corner
 and console errors; `--corner=left` for the other corner), `pnpm lhci` (Lighthouse mobile on Home, Catalog and
 Product), `pnpm setup-sheet` and `pnpm run-sheet` (regenerate `docs/VOICOLLO-SETUP.md` and the local playbook run
-after changing `data/`), `pnpm db:reset` (restore the fixtures). To deploy, see [docs/DEPLOY.md](docs/DEPLOY.md).
+after changing `data/`), `pnpm db:reset` (restore the fixtures). To deploy, see [docs/DEPLOY.md](docs/DEPLOY.md);
+with no server or domain, it runs on your own computer behind a free Cloudflare quick tunnel
+(`docker compose -f compose.tunnel.yaml up -d --build`, or `pnpm serve` without Docker).
 
 ## At a glance
 

@@ -199,7 +199,11 @@
       "crawl": "VoicolloBot: {n} requests in 24 h · robots.txt {robots} · sitemap {sitemap}",
       "crawlNever": "not read",
       "crawlClosed": "{n} requests to closed paths",
-      "crawlMore": "Crawl details"
+      "crawlMore": "Crawl details",
+      "visitor": "Your address, as the site sees it",
+      "visitorUnknown": "unknown",
+      "visitorNote": "the login and order-tracker forms count wrong tries per address",
+      "visitorUnknownNote": "the site could not read one, so the per-address limits are off; the per-account limit still applies"
     },
     "glyphs": {
       "title": "Glyph check",
@@ -538,6 +542,23 @@
         "minutes": "{n} min ago",
         "hours": "{n} h ago",
         "days": "{n} days ago"
+      },
+      "address": {
+        "tunnel": "Address from the quick tunnel",
+        "env": "Address from SITE_URL",
+        "default": "No public address",
+        "example": "Address is the example",
+        "http": "Address is not https",
+        "mismatch": "Address does not match"
+      },
+      "addressDetail": {
+        "tunnel": "Links, feeds, the sitemap and /lab/setup use {site}. When cloudflared restarts the address changes: enter the new one in Voicollo from /lab/setup.",
+        "env": "Links, feeds, the sitemap and /lab/setup use {site}.",
+        "default": "SITE_URL is not set (or is not an http(s) address), so links use {site}, which Voicollo cannot reach. Set SITE_URL, or start the tunnel.",
+        "example": "SITE_URL is still the example from .env.example ({site}), so links, feeds and the sitemap point nowhere real. Set SITE_URL to this site's public address, or start the tunnel.",
+        "http": "Links use {site}; Voicollo's tools and WooCommerce source need an https:// address.",
+        "mismatch": "This page was opened at {opened}, but links, feeds, the sitemap and /lab/setup use {site}. Set SITE_URL to the address Voicollo should use and restart the site.",
+        "mismatchTunnel": "This page was opened at {opened}, but the quick tunnel reports {site}, and links, feeds, the sitemap and /lab/setup use that address. Give Voicollo {site}."
       },
       "widget": {
         "ready": "Widget ready",

@@ -1,12 +1,16 @@
 # Progress
 
 **Milestone:** all five built and verified locally (M5 done 2026-12-07). What remains is the live pass of docs/05,
-which waits on a public domain and a Voicollo test workspace (Blockers).
+which waits on a Voicollo test workspace (Blockers). It no longer needs a server: since 2026-12-08 the site runs on
+the tester's own computer behind a free Cloudflare quick tunnel (docs/DEPLOY.md, D-065).
 Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 
 ## Blockers
 
-- **Public domain and server access** — needed only for the live deploy (Docker + Caddy are ready).
+- ~~Public domain and server access~~ — no longer blocking: `compose.tunnel.yaml` (or `pnpm serve`) runs the site on
+  the tester's computer behind a Cloudflare quick tunnel, free and without a domain. A server with a domain (Docker
+  + Caddy, ready) is still the steadier home: the quick tunnel's address changes whenever cloudflared restarts, and
+  Voicollo's settings must then be entered again.
 - **Voicollo credentials** (widget key, identity secret, API key, webhook secret) and a test workspace — needed for
   M3's live acceptance (widget connects, identified visitor shows by name, feed and Woo imports succeed, tools
   answer, webhooks verified); they go into `.env` or /lab, never into chat. Until then the local widget stub and the
@@ -42,6 +46,15 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
   full diff.
 - The Mongolian copy has not been read by a native speaker yet (docs/02 §12 asks for one); facts are checked by
   tests, wording is not.
+- The quick-tunnel setup was checked here against a stand-in for cloudflared's metrics server and requests shaped
+  like Cloudflare's; a real tunnel could not be opened from this environment (its network refuses cloudflared's
+  lookup), and Cloudflare's documentation could not be read from it. That Cloudflare's edge puts the visitor's
+  address last in `X-Forwarded-For` is therefore unconfirmed here: `/lab` shows the address the site sees, so the
+  first real run settles it. cloudflared's current source shows that it forwards the Host header unchanged, adds no
+  `X-Forwarded-For` of its own, and answers `/quicktunnel` with `{"hostname":…}` (the 2026.12.0 binary has that
+  route).
+- `compose.named-tunnel.yaml` (a named tunnel, for when there is a domain) is untried; `pnpm serve` was run on Linux
+  only.
 
 ## M0 · Scaffold
 
@@ -352,4 +365,37 @@ Done when a tester sets up Voicollo from the sheets alone, without asking (docs/
 | Image size | standalone dependencies | 92 → 55 MB without sharp |
 | CI | GitHub Actions, 973ecef and 6e91078 | lint, types, unit tests, Docker image, build, Playwright and Lighthouse green |
 | Live pass | — | not possible yet: needs the public domain and Voicollo keys (Blockers) |
+
+## After M5 · Running on your own computer (2026-12-08)
+
+No server and no domain yet, so the site can run on the tester's computer behind a free Cloudflare quick tunnel.
+
+- [x] The site follows the quick tunnel's changing address by itself: cloudflared's metrics server reports it at
+      `/quicktunnel`; links, feeds, the sitemap, Open Graph, JSON-LD and `/lab/setup` use it instead of `SITE_URL`
+      (D-065)
+- [x] `/lab`, `/lab/voicollo` and `/lab/setup` show an address light: where the address comes from, amber for the
+      localhost default, the `.env.example` example or plain http, red when the page was opened at another public
+      address; the overview shows the visitor's address as the rate limits see it (D-065, D-068)
+- [x] `compose.tunnel.yaml`: the app and `cloudflare/cloudflared:2026.12.0`, no Caddy, the app on `127.0.0.1` only;
+      `compose.named-tunnel.yaml` for later, with a domain (untried)
+- [x] `pnpm serve` runs the built site without Docker, reading `.env` (D-067)
+- [x] The data volume is named `tal-data`, so the backup command finds it (D-066)
+- [x] D-063's premise corrected: without a proxy, Next fills `X-Forwarded-For` with the connection's address, so the
+      per-address limits count the connection instead of being skipped (D-069)
+- [x] docs/DEPLOY.md "On your own computer", README, `.env.example`
+
+### How it was verified (2026-12-08)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint, types, format | `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 223 passed: M5's 209 and 14 new — the tunnel's address, the site address, the address light, the request helpers (13), the light's place in the status (1) |
+| e2e | `pnpm build && pnpm test:e2e` | 165 tests (M5's 164 and the tunnel test): 164 passed; the one failure was this change's own new expectation that `/lab` shows no visitor address without a proxy — wrong, because Next fills `X-Forwarded-For` with the connection's address (D-069). Corrected, the lab console spec passed 17 of 17 on the final build |
+| Compose files | `docker compose -f … config` (no daemon here) | both valid; the tunnel file resolves to the app (with `TUNNEL_METRICS_URL`, `127.0.0.1:3000` only, volume `tal-data`) and cloudflared; the named-tunnel override refuses to start without `TUNNEL_TOKEN` |
+| cloudflared image | Docker Hub | `cloudflare/cloudflared:2026.12.0` exists for amd64 and arm64 (pushed 2026-12-03) |
+| Behind a tunnel, simulated | `pnpm serve` with a stand-in for cloudflared's metrics server; requests with the tunnel's Host, `X-Forwarded-For` and `X-Forwarded-Proto` | 16 of 16: health; robots.txt, 192 sitemap locations, 348 feed URLs, product Open Graph and JSON-LD all on the tunnel's address; add to cart with a Secure cookie; a cross-site write refused (403); lab login with a Secure, HttpOnly cookie; `/lab` light "tunnel" and the visitor's address; `/lab/setup` values on the tunnel; red light when opened at another address; the 31st wrong password from one visitor refused (429) while another visitor behind the same tunnel is not |
+| Address changes | the stand-in reports an address, then a new one, then stops answering | the site switched within 5 s of the first address and 28 s of the second (it asks every 30 s once it has one), and kept the last address when cloudflared went silent, logging it once |
+| `pnpm serve` | no `.env`, no `DATABASE_URL` | warned about `.env`, created and seeded `.data/local/tal.db` |
+| Screenshots | Playwright, 360 and 1280 px | the address light green on the tunnel and red on a mismatch; no sideways scroll, no console errors |
+| A real tunnel | — | not possible from this environment (see Known issues): the first run on your computer is the check |
 

@@ -13,6 +13,18 @@ export async function StatusLights({ lights, now = new Date() }: { lights: Light
   };
   const describe = (light: Light): { label: string; detail: string } => {
     switch (light.key) {
+      case "address":
+        return {
+          label: t(`address.${light.state}`),
+          // Behind the quick tunnel SITE_URL does not decide the address, so the advice differs.
+          detail: t(
+            `addressDetail.${light.state === "mismatch" && light.source === "tunnel" ? "mismatchTunnel" : light.state}`,
+            {
+              site: light.site,
+              opened: light.opened ?? "—",
+            },
+          ),
+        };
       case "widget":
         return {
           label: t(`widget.${light.state}`),

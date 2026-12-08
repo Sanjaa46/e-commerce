@@ -48,13 +48,22 @@ export function resetRateLimits() {
 }
 
 /**
- * The client's address. Caddy (docs/DEPLOY.md) appends the address it saw to
- * X-Forwarded-For and does not trust a client's own, so the last entry is the real one.
- * Without a proxy there is nothing trustworthy: "unknown", and callers skip per-address
- * limits then — one shared bucket would let a few wrong guesses lock everyone out.
+ * The client's address: the last X-Forwarded-For entry. Caddy (docs/DEPLOY.md) writes the
+ * address it saw there and does not trust a client's own; Cloudflare's edge appends the
+ * visitor's address and cloudflared passes the header on unchanged (compose.tunnel.yaml).
+ * When a request has no such header, Next's server fills it with the connection's address
+ * (next/dist/server/base-server.js), so without a proxy the limits count the connection —
+ * but a client that reaches the app directly can also send its own header and dodge the
+ * per-address limit (the per-account one still holds): keep a proxy in front (D-069).
+ * Anything that is not an IP address is "unknown", and callers skip per-address limits then
+ * rather than share one bucket. /lab shows the address the site sees.
  */
 export function clientAddress(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
+  return clientAddressFrom(request.headers);
+}
+
+export function clientAddressFrom(headers: Headers): string {
+  const forwarded = headers.get("x-forwarded-for");
   const last = forwarded?.split(",").at(-1)?.trim();
   return last && /^[0-9a-fA-F:.]{2,45}$/.test(last) ? last : "unknown";
 }

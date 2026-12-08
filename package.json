@@ -12,6 +12,7 @@
     "dev": "pnpm media && next dev",
     "build": "pnpm media && next build && node scripts/prepare-standalone.mjs",
     "start": "node .next/standalone/server.js",
+    "serve": "node scripts/serve.mjs",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

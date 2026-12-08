@@ -1,15 +1,17 @@
 import { desc, eq, like } from "drizzle-orm";
 import { decodeJwt, decodeProtectedHeader, jwtVerify } from "jose";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
 import { StatusLights } from "@/components/lab/StatusLights";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { getDb } from "@/lib/db/client";
 import { contextLogs, customers, outboundCalls } from "@/lib/db/schema";
+import { openedAt } from "@/lib/http/request";
 import { formatDateTime, formatMnt } from "@/lib/i18n/format";
 import { LAB_SETTING, labSetting, maskSecret } from "@/lib/lab/settings";
 import { labStatus } from "@/lib/lab/status";
-import { siteUrl } from "@/lib/site";
+import { siteAddress } from "@/lib/site";
 import { widgetPlan } from "@/lib/voicollo/config";
 import { identityFor, identitySecret, identitySwitches } from "@/lib/voicollo/identity";
 import { publicApi, signupCreatesCustomer } from "@/lib/voicollo/public-api";
@@ -76,9 +78,11 @@ export default async function LabVoicolloPage({
     ? (await db.select({ name: customers.name }).from(customers).where(eq(customers.id, lastContext.identity)).get())
         ?.name
     : null;
-  const origin = new URL(siteUrl()).origin;
-  // The playbook's first check (docs/05): these five green before any scenario.
-  const preflight = (await labStatus(origin)).lights.filter((l) => l.key !== "lastWebhook");
+  const site = siteAddress();
+  const origin = new URL(site.url).origin;
+  // The playbook's first check (docs/05): these green before any scenario — the address
+  // Voicollo is given, then the widget, origin, identity secret, API key and webhook secret.
+  const preflight = (await labStatus(site, openedAt(await headers()))).lights.filter((l) => l.key !== "lastWebhook");
   const envApiUrl = process.env.VOICOLLO_API_URL?.trim() || null;
   const envWidgetKey = process.env.VOICOLLO_WIDGET_KEY?.trim() || null;
   const sample = batbold ? await identityFor(batbold, plan) : null;

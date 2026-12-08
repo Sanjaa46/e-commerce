@@ -395,7 +395,21 @@ describe("last events", () => {
 
 describe("status lights", () => {
   const origin = "https://shop-test.example.mn";
-  const light = async (key: string) => (await labStatus(origin)).lights.find((l) => l.key === key)!;
+  const site = { url: origin, source: "env" as const };
+  const light = async (key: string) => (await labStatus(site, origin)).lights.find((l) => l.key === key)!;
+
+  it("starts with the address Voicollo is given", async () => {
+    const lights = (await labStatus(site, origin)).lights;
+    // The test SITE_URL is .env.example's example domain: usable for tests, not for Voicollo.
+    expect(lights[0]).toMatchObject({ key: "address", state: "example", tone: "warn", site: origin });
+    const live = { url: "https://shop.tal-test.mn", source: "env" as const };
+    expect((await labStatus(live, live.url)).lights[0]).toMatchObject({ key: "address", state: "env", tone: "ok" });
+    expect((await labStatus(site, "https://warm-felt.trycloudflare.com")).lights[0]).toMatchObject({
+      key: "address",
+      state: "mismatch",
+      tone: "bad",
+    });
+  });
 
   it("with nothing set up, the widget is off and the keys are missing", async () => {
     expect(await light("widget")).toMatchObject({ state: "off", tone: "warn", reason: "no_key" });
@@ -420,7 +434,7 @@ describe("status lights", () => {
     await report(true, "load");
     expect(await light("widget")).toMatchObject({ state: "ready", tone: "ok" });
     expect(await light("origin")).toMatchObject({ state: "allowed", tone: "ok" });
-    const status = await labStatus(origin);
+    const status = await labStatus(site, origin);
     expect(status.context).toMatchObject({ cartValue: 250_000, path: "/cart" });
     expect(status.identityName).toBeNull();
   });
@@ -434,7 +448,7 @@ describe("status lights", () => {
     await getDb()
       .insert(schema.contextLogs)
       .values({ at: new Date(), cartValue: 0, path: "/", reason: "load", widgetReady: true, identity: batbold.id });
-    expect((await labStatus(origin)).identityName).toBe(batbold.name);
+    expect((await labStatus(site, origin)).identityName).toBe(batbold.name);
   });
 
   it("reads the API key's light from the last public-API answer", async () => {

@@ -32,6 +32,9 @@ services:
       - caddy-config:/config
 
 volumes:
+  # A fixed name, not <project>_tal-data: the backup command in docs/DEPLOY.md and
+  # compose.tunnel.yaml both refer to it as tal-data.
   tal-data:
+    name: tal-data
   caddy-data:
   caddy-config:

@@ -2,6 +2,7 @@ import "server-only";
 import { desc, eq, isNotNull, like, and } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { contextLogs, customers, outboundCalls, voicolloEvents } from "@/lib/db/schema";
+import type { SiteAddress } from "@/lib/site";
 import { widgetPlan, type WidgetPlan } from "@/lib/voicollo/config";
 import { identitySecret } from "@/lib/voicollo/identity";
 import { publicApi } from "@/lib/voicollo/public-api";
@@ -16,6 +17,14 @@ import { webhookSecret } from "@/lib/voicollo/webhooks";
 export type Tone = "ok" | "warn" | "bad" | "idle";
 
 export type Light =
+  | {
+      key: "address";
+      tone: Tone;
+      state: "tunnel" | "env" | "default" | "example" | "http" | "mismatch";
+      source: SiteAddress["source"];
+      site: string;
+      opened: string | null;
+    }
   | { key: "widget"; tone: Tone; state: "ready" | "timeout" | "waiting" | "off"; at: Date | null; reason?: string }
   | { key: "origin"; tone: Tone; state: "allowed" | "blocked" | "unknown" | "stub" | "off"; origin: string }
   | { key: "identity"; tone: Tone; state: "set" | "stub" | "missing" }
@@ -54,9 +63,42 @@ function originLight(plan: WidgetPlan, widget: Light, origin: string): Light {
   return { key: "origin", tone: "idle", state: "unknown", origin };
 }
 
+const LOCAL_HOST = /^(?:localhost|127(?:\.\d{1,3}){3}|\[::1\]|0\.0\.0\.0)(?::\d+)?$/i;
+/** .env.example's shop-test.example.mn and the names reserved for examples (RFC 2606). */
+const EXAMPLE_HOST = /(?:^|\.)(?:example\.(?:mn|com|net|org)|example|test|invalid)(?::\d+)?$/i;
+
+function hostOf(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).host.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The address Voicollo is given — links, feeds, the sitemap and every value on /lab/setup.
+ * Wrong when this page was opened at another public host (a stale SITE_URL behind a tunnel),
+ * unusable when it is the localhost default, still .env.example's example, or plain http
+ * (Voicollo's tools and WooCommerce source need https). Opening the console on the computer
+ * itself (localhost) is not a mismatch.
+ */
+export function addressLight(site: SiteAddress, opened: string | null): Light {
+  const base = { key: "address" as const, source: site.source, site: site.url, opened };
+  const openedHost = hostOf(opened);
+  if (openedHost && !LOCAL_HOST.test(openedHost) && openedHost !== hostOf(site.url))
+    return { ...base, tone: "bad", state: "mismatch" };
+  if (site.source === "default") return { ...base, tone: "warn", state: "default" };
+  if (EXAMPLE_HOST.test(hostOf(site.url) ?? "")) return { ...base, tone: "warn", state: "example" };
+  if (!site.url.startsWith("https://")) return { ...base, tone: "warn", state: "http" };
+  return { ...base, tone: "ok", state: site.source };
+}
+
 export async function labStatus(
-  origin: string,
+  site: SiteAddress,
+  opened: string | null,
 ): Promise<{ lights: Light[]; context: ContextSent | null; identityName: string | null }> {
+  const origin = new URL(site.url).origin;
   const db = getDb();
   const [plan, lastContext, api, secret, identity, lastApiCall, lastWebhook] = await Promise.all([
     widgetPlan(),
@@ -95,6 +137,7 @@ export async function labStatus(
       ? { key: "identity", tone: "idle", state: "stub" }
       : { key: "identity", tone: "warn", state: "missing" };
   const lights: Light[] = [
+    addressLight(site, opened),
     widget,
     originLight(plan, widget, origin),
     identityLight,

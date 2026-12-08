@@ -1,8 +1,12 @@
 import { Marked } from "marked";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
+import { StatusLights } from "@/components/lab/StatusLights";
 import { loadFixtures } from "@/lib/fixtures/load";
-import { siteUrl } from "@/lib/site";
+import { openedAt } from "@/lib/http/request";
+import { addressLight } from "@/lib/lab/status";
+import { siteAddress } from "@/lib/site";
 import { setupSheet } from "@/lib/voicollo/setup-sheet";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +35,8 @@ function sheetHtml(markdown: string, tableLabel: (n: number) => string): string 
 /** /lab/setup — docs/03 §11 with this server's own address in every value (docs/VOICOLLO-SETUP.md). */
 export default async function LabSetupPage() {
   const t = await getTranslations("lab.setup");
-  const html = sheetHtml(setupSheet(loadFixtures(), siteUrl()), (n) => t("table", { n }));
+  const site = siteAddress();
+  const html = sheetHtml(setupSheet(loadFixtures(), site.url), (n) => t("table", { n }));
   return (
     <LabShell active="setup">
       <header className="lab-head">
@@ -40,9 +45,12 @@ export default async function LabSetupPage() {
         <p>
           {t("site")}:{" "}
           <span className="t-code" data-testid="setup-site">
-            {siteUrl()}
+            {site.url}
           </span>
         </p>
+        <div data-testid="setup-address">
+          <StatusLights lights={[addressLight(site, openedAt(await headers()))]} />
+        </div>
       </header>
       <article className="prose-tal setup-sheet" data-testid="setup-sheet" dangerouslySetInnerHTML={{ __html: html }} />
     </LabShell>

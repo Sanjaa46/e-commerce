@@ -1,4 +1,5 @@
 import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { LabShell } from "@/components/lab/LabShell";
@@ -8,13 +9,15 @@ import { contentScenarioState } from "@/lib/content/overrides";
 import { getDb } from "@/lib/db/client";
 import { customers, orders, products, variants, voicolloEvents } from "@/lib/db/schema";
 import { feedBreak } from "@/lib/feeds/respond";
+import { clientAddressFrom } from "@/lib/http/rate-limit";
+import { openedAt } from "@/lib/http/request";
 import { formatClock, formatDateTime, formatMnt } from "@/lib/i18n/format";
 import { crawlStats } from "@/lib/lab/crawl";
 import { lastEvents, type LabEvent } from "@/lib/lab/events";
 import { DEFAULT_CART_TARGET } from "@/lib/lab/scenarios";
 import { LAB_SETTING, labSetting } from "@/lib/lab/settings";
 import { labStatus } from "@/lib/lab/status";
-import { siteUrl } from "@/lib/site";
+import { siteAddress } from "@/lib/site";
 import { widgetCorner, widgetMode, widgetPlan } from "@/lib/voicollo/config";
 import { handoffLink } from "@/lib/voicollo/webhook-data";
 
@@ -93,14 +96,15 @@ export default async function LabOverviewPage({
   const params = await searchParams;
   const db = getDb();
   const now = new Date();
-  const origin = new URL(siteUrl()).origin;
+  const requestHeaders = await headers();
+  const visitor = clientAddressFrom(requestHeaders);
   const [plan, mode, corner, resetAt, status, events, content, broken, handoffs, counts, batbold, crawl] =
     await Promise.all([
       widgetPlan(),
       widgetMode(),
       widgetCorner(),
       labSetting(LAB_SETTING.dataResetAt),
-      labStatus(origin),
+      labStatus(siteAddress(), openedAt(requestHeaders)),
       lastEvents(12),
       contentScenarioState(),
       feedBreak(),
@@ -211,6 +215,14 @@ export default async function LabOverviewPage({
           ) : (
             <span className="lab-muted">{t("contextNone")}</span>
           )}
+        </p>
+        <p className="lab-context" data-testid="visitor-address" data-known={visitor === "unknown" ? "0" : "1"}>
+          <span className="lab-muted">{t("visitor")}:</span>{" "}
+          <span className="t-code">{visitor === "unknown" ? t("visitorUnknown") : visitor}</span>
+          <span className="lab-muted">
+            {" · "}
+            {visitor === "unknown" ? t("visitorUnknownNote") : t("visitorNote")}
+          </span>
         </p>
       </section>
 

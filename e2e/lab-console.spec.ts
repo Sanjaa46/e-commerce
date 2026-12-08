@@ -30,6 +30,12 @@ test.describe("/lab overview", () => {
     await page.request.get("/feeds/stock.json");
     await labLogin(page);
     const status = page.getByTestId("voicollo-status");
+    // The e2e server's SITE_URL is http://localhost:3200: fine for the stub, not for Voicollo.
+    await expect(status.locator("li[data-light]").first()).toHaveAttribute("data-light", "address");
+    await expect(status.locator("[data-light=address]")).toHaveAttribute("data-state", "http");
+    // No proxy in front: Next's server fills X-Forwarded-For with the connection's own address.
+    await expect(page.getByTestId("visitor-address")).toHaveAttribute("data-known", "1");
+    await expect(page.getByTestId("visitor-address")).toContainText(/127\.0\.0\.1|::1/);
     await expect(status.locator("[data-light=widget]")).toHaveAttribute("data-state", "ready");
     await expect(status.locator("[data-light=origin]")).toHaveAttribute("data-state", "stub");
     await expect(status.locator("[data-light=lastWebhook]")).toBeVisible();
@@ -45,8 +51,29 @@ test.describe("/lab overview", () => {
     await labLogin(page);
     await page.goto("/lab/voicollo");
     const lights = page.getByTestId("preflight").locator("li[data-light]");
-    await expect(lights).toHaveCount(5);
+    await expect(lights).toHaveCount(6);
+    await expect(lights.first()).toHaveAttribute("data-light", "address");
     await expect(page.getByTestId("preflight").locator("[data-light=identity]")).toHaveAttribute("data-state", "stub");
+  });
+
+  test("behind a tunnel: shows the visitor's address and flags a page opened at another address", async ({ page }) => {
+    await labLogin(page);
+    // What Cloudflare's edge and cloudflared pass on: the visitor's address last in
+    // X-Forwarded-For, and the public host the page was opened at.
+    await page.setExtraHTTPHeaders({
+      "x-forwarded-for": "198.51.100.1, 203.0.113.7",
+      "x-forwarded-host": "warm-felt-river.trycloudflare.com",
+      "x-forwarded-proto": "https",
+    });
+    await page.goto("/lab");
+    await expect(page.getByTestId("visitor-address")).toHaveAttribute("data-known", "1");
+    await expect(page.getByTestId("visitor-address")).toContainText("203.0.113.7");
+    const address = page.getByTestId("voicollo-status").locator("[data-light=address]");
+    await expect(address).toHaveAttribute("data-state", "mismatch");
+    await expect(address).toHaveAttribute("data-tone", "bad");
+    await expect(address).toContainText("https://warm-felt-river.trycloudflare.com");
+    await expect(address).toContainText("http://localhost:3200");
+    await expectAccessible(page);
   });
 });
 
@@ -254,6 +281,11 @@ test.describe("/lab/setup (docs/03 §11)", () => {
     await expect(sheet).toContainText("http://localhost:3200/media/docs/tal-une-2026.pdf");
     await expect(sheet).not.toContainText("shop-test.example.mn/api");
     await expect(sheet.locator(".setup-table")).toHaveCount(10);
+    // The address light says these values are not usable by Voicollo as they are (plain http).
+    await expect(page.getByTestId("setup-address").locator("[data-light=address]")).toHaveAttribute(
+      "data-state",
+      "http",
+    );
     await expectAccessible(page);
   });
 });

@@ -7,6 +7,7 @@ import { cartLines, carts, productImages, products, promoCodes, variants } from 
 import { variantLabel } from "@/lib/catalog/labels";
 import type { Locale } from "@/lib/i18n/config";
 import { evaluatePromo, normalizePromoCode } from "@/lib/pricing/promo";
+import { siteUrl } from "@/lib/site";
 import { EMPTY_CART, FREE_DELIVERY_FROM_MNT, MAX_LINE_QTY, type CartLineView, type CartView } from "./types";
 
 /*
@@ -40,7 +41,7 @@ export async function ensureCart(): Promise<string> {
     sameSite: "lax",
     path: "/",
     maxAge: CART_MAX_AGE,
-    secure: process.env.NODE_ENV === "production" && (process.env.SITE_URL ?? "").startsWith("https://"),
+    secure: process.env.NODE_ENV === "production" && siteUrl().startsWith("https://"),
   });
   return id;
 }
