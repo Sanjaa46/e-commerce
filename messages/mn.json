@@ -1658,15 +1658,15 @@
     },
     "sync": {
       "title": "Синк",
-      "body": "Voicollo-ийн нийтийн API руу илгээнэ: бүх каталог (дуудлага бүрт 500 хүртэл, Idempotency-Key-тэй), зөвхөн үлдэгдэл, эсвэл FAQ (docs/03 §2.4, §6.2).",
+      "body": "Voicollo-ийн нийтийн API руу илгээнэ: бүх каталог (дуудлага бүрт 500 хүртэл, Idempotency-Key-тэй), зөвхөн үлдэгдэл, эсвэл FAQ-г монгол, англиар (docs/03 §2.4, §6.2). Илгээх бүрийг Voicollo-ийн өөрийн API баримтаар шалгасан (docs/voicollo-public-api.json).",
       "notReady": "Voicollo API хаяг эсвэл түлхүүр тохируулаагүй: /lab/voicollo-д оруулна уу.",
       "catalog": "Бүх каталог илгээх",
       "stock": "Зөвхөн үлдэгдэл илгээх",
       "faq": "FAQ илгээх",
       "result": "Үр дүн",
-      "faqResult": "FAQ: Voicollo {status} хариулав.",
+      "faqResult": "{items} хариулт, монгол ба англи, {calls} дуудлага.",
       "pushResult": "{items} бараа, {calls} дуудлага.",
-      "rows": "Мөр: {ok} амжилттай, {failed} алдаатай.",
+      "totals": "Шинэ {created}, шинэчилсэн {updated}, өөрчлөлтгүй {unchanged}, алдаатай {errors}.",
       "calls": "Сүүлийн дуудлагууд",
       "none": "Одоохондоо алга."
     },

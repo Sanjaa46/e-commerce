@@ -25,7 +25,8 @@ const voicolloApp = () => apiBase(process.env.VOICOLLO_API_URL) ?? "https://api.
 export function sampleEnvelope(type: SampleType, now = new Date()) {
   const customer = { name: "Батболд Ганбаатар", phone: "99000012", email: "batbold@example.mn" };
   const order = {
-    id: "ord_test_cb10001",
+    // Voicollo's orders are uuids (OrderOut.id), and PATCH /orders/{order_id} takes nothing else.
+    id: "7c1e4b2a-9d3f-4e8a-b5c6-cb0000010001",
     number: "CB-10001",
     status: "new",
     payment_status: "unpaid",

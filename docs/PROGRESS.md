@@ -56,9 +56,18 @@ Decisions and deviations: [DECISIONS.md](DECISIONS.md).
 - `compose.named-tunnel.yaml` (a named tunnel, for when there is a domain) is untried; `pnpm serve` was run on Linux
   only.
 - The real widget was not loaded from here: this environment's network refuses Voicollo's hosts. Its address,
-  `https://api.voicollo.com/widget.js`, is the tester's (D-070). Which host serves the Public API
-  (`app.voicollo.com` or `api.voicollo.com`) is not confirmed; the site calls the one entered, with or without
-  `/public-api/v1`.
+  `https://api.voicollo.com/widget.js`, is the tester's (D-070). The Public API address entered in /lab does reach
+  Voicollo: on 2026-12-09 it answered the FAQ push with its own validation error (D-071).
+- Voicollo's API cannot record a signup's marketing choice: CustomerCreate has no `marketing_opt_out`. The choice
+  goes into `attributes.marketing_consent`, and a consenting customer gets the tag `marketing-consent`. Broadcasts
+  (H-04) reach only the right people if their segment picks that tag (D-071).
+- Whether the widget identity (`sub` = the site's id) lands on the customer made at signup depends on Voicollo
+  matching it by e-mail, phone or `attributes.external_id`. The document does not say which; I-07 shows it.
+- A stock-only push sends a variant as `{ sku, stock }`. The document says that only the fields sent change for a
+  product; it does not say the same of a variant's price and options. Check one product in Voicollo after the first
+  stock push.
+- The webhook documents (order, booking, customer) are still read as docs/03 guessed them (D-050). Voicollo's API
+  document does not describe webhooks.
 
 ## M0 · Scaffold
 
@@ -425,3 +434,32 @@ Voicollo shows it; the widget is at `https://api.voicollo.com/widget.js`.
 | Unit tests | `pnpm test` | 238 passed: 223 before and 15 new — the widget's address whatever the API address, the `.env` and `/lab` overrides, non-https addresses refused, the API base with and without `/public-api/v1`, and a call through a pasted `…/public-api/v1/` that is not doubled |
 | e2e, the specs the change touches | `pnpm build`, then `playwright test` on voicollo, lab, lab-console, shell, public-api and admin | 52 of 52. The new test enters the API address as `https://app.voicollo.com/public-api/v1` with a key: the storefront's script is `https://api.voicollo.com/widget.js` and the browser asks for exactly that (answered locally, nothing sent to Voicollo); an address saved in `/lab` replaces it; `ftp://` is refused; the stub is back afterwards |
 | The real widget | — | not loaded from here (this environment's network refuses Voicollo's hosts): the first storefront page on your computer is the check |
+
+## After M5 · The Public API's real contract (2026-12-09)
+
+The first FAQ push from the tunnel was refused with `422`, once per click. Voicollo's Public API document showed
+why: every request body forbids any field it does not name, and the FAQ body carried three such fields
+(`external_id`, `topic`, `translations`). The customer body and two of the chat-order statuses had the same
+problem; no call had reached Voicollo before, so nothing had shown it.
+
+- [x] `docs/voicollo-public-api.json` holds the four operations the site calls, cut from Voicollo's document by
+      `pnpm voicollo-contract <file>` (D-071). Run it again whenever the API changes
+- [x] FAQ: `{ question, answer, status }` and nothing else: the 40 answers in Mongolian, then in English (80)
+- [x] Customers: CustomerCreate, with the site's id and the marketing choice in `attributes`, and the tag
+      `marketing-consent` for those who agreed
+- [x] Chat orders: OrderStatusIn's statuses (`paid`, `fulfilling` and `canceled` are new; `packing` and `cancelled`
+      are gone); the /lab sample order has a uuid, as Voicollo's orders do
+- [x] Answers are read as BulkOut (counts, and per row `key`, `action`, `error_code`, `error_params`). A refusal
+      says why on /admin/sync, on the chat-order page and in the log line: FastAPI's first 422 mistake, or a
+      problem's `code` and `detail`
+- [x] The unit tests check every request against the contract; their stand-in refuses what FastAPI refuses.
+      An e2e test does the same for /admin/sync's FAQ push and its error display
+
+### How it was verified (2026-12-09)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint, types, format | `pnpm lint`, `pnpm typecheck`, `pnpm format:check` | clean |
+| Unit tests | `pnpm test` | 245 passed (238 before). The Public API file has 18 tests, 11 before. Its stand-in checks every request against the contract and answers BulkOut, CustomerOut, OrderOut, a 409, a 422 or a problem. Every request the client sends fits the contract, and so does every answer the stand-in gives. The old FAQ body gets the 422 the tester saw (`body.items.0.external_id: Extra inputs are not permitted`). Putting `external_id` back into the FAQ items fails three tests |
+| e2e, the specs the change touches | `pnpm build`, then `playwright test` on admin, public-api, webhooks and lab-console | 28 of 28. The new test pushes the FAQ from /admin/sync to a stand-in that checks the body against the contract. The page shows Voicollo's counts (`Шинэ 79, …, алдаатай 1.`) and the row error with its parameters. A catalog push refused with 403 shows `insufficient_scope: …` in the result and in the log line. The signup's customer is held to CustomerCreate |
+| Against Voicollo | — | not from here (this environment's network refuses Voicollo's hosts): the next FAQ push from your computer is the check |

@@ -17,5 +17,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!parsed.success || !/^[\w-]{1,100}$/.test(id)) return new Response("Bad request", { status: 400 });
   const result = await patchOrderStatus(id, parsed.data);
   const outcome = result.status !== null ? String(result.status) : (result.error ?? "failed");
-  return seeOther(`/admin/voicollo-orders?patched=${encodeURIComponent(id)}&status=${encodeURIComponent(outcome)}`);
+  const reason = result.reason ? `&reason=${encodeURIComponent(result.reason)}` : "";
+  return seeOther(
+    `/admin/voicollo-orders?patched=${encodeURIComponent(id)}&status=${encodeURIComponent(outcome)}${reason}`,
+  );
 }

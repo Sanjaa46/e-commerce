@@ -1658,15 +1658,15 @@
     },
     "sync": {
       "title": "Sync",
-      "body": "Sends to Voicollo's public API: the whole catalog (up to 500 per call, with an Idempotency-Key), stock only, or the FAQ (docs/03 §2.4, §6.2).",
+      "body": "Sends to Voicollo's public API: the whole catalog (up to 500 per call, with an Idempotency-Key), stock only, or the FAQ in Mongolian and English (docs/03 §2.4, §6.2). Every body is held to Voicollo's own API document (docs/voicollo-public-api.json).",
       "notReady": "No Voicollo API address or key set: enter them in /lab/voicollo.",
       "catalog": "Send the whole catalog",
       "stock": "Send stock only",
       "faq": "Send the FAQ",
       "result": "Result",
-      "faqResult": "FAQ: Voicollo answered {status}.",
+      "faqResult": "{items} answers, Mongolian and English, in {calls} calls.",
       "pushResult": "{items} products in {calls} calls.",
-      "rows": "Rows: {ok} accepted, {failed} with errors.",
+      "totals": "Created {created}, updated {updated}, unchanged {unchanged}, with errors {errors}.",
       "calls": "Latest calls",
       "none": "None yet."
     },

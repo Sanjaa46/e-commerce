@@ -279,7 +279,8 @@ ${table(
   KNOWLEDGE_FILES.pictures.map((p) => [p.what, `\`${site}${p.path}\``, p.tags]),
 )}
 
-4. The FAQ can also be pushed from \`${site}/admin/sync\` (an API key with \`knowledge:write\`, section 8).
+4. The FAQ can also be pushed from \`${site}/admin/sync\` (an API key with \`knowledge:write\`, section 8): 80 answers,
+   the 40 in Mongolian and the same 40 in English, approved, so the bot uses them at once.
 
 ## 6. Tools
 

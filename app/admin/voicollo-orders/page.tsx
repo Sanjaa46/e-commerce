@@ -33,6 +33,14 @@ export default async function AdminVoicolloOrdersPage({
         {params.patched ? (
           <p className="lab-flash" role="status" data-testid="admin-flash" data-status={params.status ?? ""}>
             {t("chatOrders.patched", { id: params.patched, status: params.status ?? "—" })}
+            {params.reason ? (
+              <>
+                {" "}
+                <span className="t-code" data-testid="admin-flash-reason">
+                  {params.reason}
+                </span>
+              </>
+            ) : null}
           </p>
         ) : null}
       </header>

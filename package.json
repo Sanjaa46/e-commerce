@@ -29,7 +29,8 @@
     "lhci": "lhci autorun",
     "db:check": "tsx scripts/db.ts check",
     "setup-sheet": "tsx scripts/setup-sheet.ts",
-    "run-sheet": "tsx scripts/run-sheet.ts"
+    "run-sheet": "tsx scripts/run-sheet.ts",
+    "voicollo-contract": "tsx scripts/voicollo-contract.ts"
   },
   "dependencies": {
     "@libsql/client": "0.18.0",
